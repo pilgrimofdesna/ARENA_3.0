@@ -1,0 +1,5624 @@
+{
+ "questions": [
+  {
+   "id": 0,
+   "neuron": 2697,
+   "effect": "끄기·확률",
+   "text": "무엇을",
+   "options": [
+    753,
+    1391,
+    2335,
+    2697
+   ],
+   "answer": 3,
+   "up": [
+    " we",
+    " on",
+    " by",
+    " placed",
+    " ,",
+    " .",
+    " authors",
+    " about",
+    " tax",
+    " .\n"
+   ],
+   "down": [
+    " to",
+    " suggest",
+    " it",
+    " the",
+    " found",
+    " studies",
+    " show",
+    " in",
+    " realize",
+    " of"
+   ]
+  },
+  {
+   "id": 1,
+   "neuron": 1155,
+   "effect": "끄기·확률",
+   "text": "무엇을",
+   "options": [
+    2884,
+    1155,
+    1864,
+    555
+   ],
+   "answer": 1,
+   "up": [
+    ",",
+    " as",
+    " but",
+    " when",
+    " since",
+    " although",
+    " while",
+    " because",
+    " if",
+    " for"
+   ],
+   "down": [
+    " was",
+    " and",
+    " this",
+    " she",
+    " also",
+    " that",
+    " .",
+    " both",
+    " they",
+    " these"
+   ]
+  },
+  {
+   "id": 2,
+   "neuron": 1526,
+   "effect": "끄기·확률",
+   "text": "무엇을",
+   "options": [
+    1526,
+    1278,
+    2463,
+    1327
+   ],
+   "answer": 0,
+   "up": [
+    " have",
+    " advantages",
+    " the",
+    " of",
+    " his",
+    " playing",
+    " deal",
+    " several",
+    " it",
+    " received"
+   ],
+   "down": [
+    " he",
+    " than",
+    " that",
+    " came",
+    " ,",
+    " for",
+    " occurred",
+    " a",
+    " not",
+    " also"
+   ]
+  },
+  {
+   "id": 3,
+   "neuron": 1786,
+   "effect": "끄기·확률",
+   "text": "무엇을",
+   "options": [
+    2879,
+    1786,
+    1864,
+    2884
+   ],
+   "answer": 1,
+   "up": [
+    "al",
+    " headquarters",
+    " commander",
+    " level",
+    " champion",
+    " center",
+    " -",
+    " total",
+    " Conference",
+    " winning"
+   ],
+   "down": [
+    " artillery",
+    " receptions",
+    "'s",
+    " side",
+    " area",
+    " in",
+    " to",
+    " .",
+    " ",
+    " moved"
+   ]
+  },
+  {
+   "id": 4,
+   "neuron": 1926,
+   "effect": "끄기·확률",
+   "text": "무엇을",
+   "options": [
+    1567,
+    2335,
+    1926,
+    1391
+   ],
+   "answer": 2,
+   "up": [
+    " disappeared",
+    " hospital",
+    " a",
+    " at",
+    " period",
+    " not",
+    " displaced",
+    " out",
+    " un",
+    " his"
+   ],
+   "down": [
+    " in",
+    " London",
+    " history",
+    " killed",
+    " moved",
+    " loyal",
+    " performing",
+    " died",
+    " with",
+    " active"
+   ]
+  },
+  {
+   "id": 5,
+   "neuron": 578,
+   "effect": "끄기·확률",
+   "text": "무엇을",
+   "options": [
+    578,
+    2879,
+    555,
+    1864
+   ],
+   "answer": 0,
+   "up": [
+    "s",
+    "e",
+    " ,",
+    " fossils",
+    " were",
+    " designs",
+    " hull",
+    " evolution",
+    " in",
+    " phy"
+   ],
+   "down": [
+    " is",
+    " relationships",
+    " Hed",
+    " -",
+    " ",
+    " included",
+    " inter",
+    " includes",
+    " also",
+    "\n"
+   ]
+  },
+  {
+   "id": 6,
+   "neuron": 247,
+   "effect": "끄기·확률",
+   "text": "무엇을",
+   "options": [
+    1567,
+    753,
+    1391,
+    247
+   ],
+   "answer": 3,
+   "up": [
+    " and",
+    ",",
+    ".",
+    ".\n\n",
+    " during",
+    " rise",
+    " significant",
+    " in",
+    " various",
+    " driven"
+   ],
+   "down": [
+    ".\n",
+    " (",
+    "\n",
+    " is",
+    " was",
+    " with",
+    " as",
+    " a",
+    " for",
+    "?"
+   ]
+  },
+  {
+   "id": 7,
+   "neuron": 2884,
+   "effect": "끄기·확률",
+   "text": "무엇을",
+   "options": [
+    1560,
+    2989,
+    869,
+    2884
+   ],
+   "answer": 3,
+   "up": [
+    " ",
+    "-",
+    "1",
+    "7",
+    "6",
+    "9",
+    "0",
+    "8",
+    "T",
+    " days"
+   ],
+   "down": [
+    ",",
+    " W",
+    " FM",
+    "th",
+    " channel",
+    "Photo",
+    " Channel",
+    ".",
+    " Buffalo",
+    " the"
+   ]
+  },
+  {
+   "id": 8,
+   "neuron": 1560,
+   "effect": "끄기·확률",
+   "text": "무엇을",
+   "options": [
+    2972,
+    2463,
+    1327,
+    1560
+   ],
+   "answer": 3,
+   "up": [
+    " them",
+    " it",
+    " could",
+    " through",
+    " sustaining",
+    " bear",
+    " handle",
+    " ends",
+    " be",
+    " flew"
+   ],
+   "down": [
+    " the",
+    " give",
+    " not",
+    " should",
+    " for",
+    " a",
+    " only",
+    " would",
+    " provide",
+    " to"
+   ]
+  },
+  {
+   "id": 9,
+   "neuron": 1327,
+   "effect": "끄기·확률",
+   "text": "무엇을",
+   "options": [
+    2221,
+    2697,
+    1926,
+    1327
+   ],
+   "answer": 3,
+   "up": [
+    " it",
+    " ships",
+    " on",
+    " its",
+    " vessels",
+    " launched",
+    " in",
+    " to",
+    " war",
+    " publication"
+   ],
+   "down": [
+    " the",
+    " well",
+    " followed",
+    " like",
+    " as",
+    " a",
+    " if",
+    " was",
+    " built",
+    " once"
+   ]
+  },
+  {
+   "id": 10,
+   "neuron": 869,
+   "effect": "끄기·확률",
+   "text": "무엇을",
+   "options": [
+    1327,
+    1278,
+    869,
+    2972
+   ],
+   "answer": 2,
+   "up": [
+    " single",
+    " insect",
+    "2",
+    " Wolverine",
+    "1",
+    "3",
+    " number",
+    " record",
+    " four",
+    " three"
+   ],
+   "down": [
+    " arb",
+    " school",
+    "5",
+    " ",
+    " one",
+    " in",
+    " North",
+    " Michigan",
+    " NCAA",
+    " the"
+   ]
+  },
+  {
+   "id": 11,
+   "neuron": 2335,
+   "effect": "끄기·확률",
+   "text": "무엇을",
+   "options": [
+    1155,
+    2335,
+    1786,
+    534
+   ],
+   "answer": 1,
+   "up": [
+    " on",
+    " the",
+    " Americans",
+    " among",
+    " with",
+    " to",
+    " batteries",
+    " of",
+    " our",
+    " American"
+   ],
+   "down": [
+    " .",
+    " were",
+    " a",
+    " from",
+    " positions",
+    " increased",
+    " and",
+    " ,",
+    " US",
+    " speed"
+   ]
+  },
+  {
+   "id": 12,
+   "neuron": 555,
+   "effect": "끄기·확률",
+   "text": "무엇을",
+   "options": [
+    1560,
+    1526,
+    555,
+    869
+   ],
+   "answer": 2,
+   "up": [
+    "ga",
+    "à",
+    "nu",
+    "ko",
+    "ν",
+    "s",
+    "ji",
+    "sen",
+    "er",
+    " but"
+   ],
+   "down": [
+    "scar",
+    "bu",
+    "ax",
+    "o",
+    "g",
+    " la",
+    "á",
+    "ā",
+    "ta",
+    "aj"
+   ]
+  },
+  {
+   "id": 13,
+   "neuron": 534,
+   "effect": "끄기·확률",
+   "text": "무엇을",
+   "options": [
+    2879,
+    534,
+    555,
+    2884
+   ],
+   "answer": 1,
+   "up": [
+    " the",
+    " and",
+    " one",
+    " ",
+    " his",
+    " to",
+    " their",
+    " The",
+    " Met",
+    " two"
+   ],
+   "down": [
+    " but",
+    " while",
+    " which",
+    " then",
+    " with",
+    " including",
+    " \"",
+    " ethics",
+    " history",
+    " both"
+   ]
+  },
+  {
+   "id": 14,
+   "neuron": 2221,
+   "effect": "끄기·확률",
+   "text": "무엇을",
+   "options": [
+    2335,
+    753,
+    2221,
+    1567
+   ],
+   "answer": 2,
+   "up": [
+    " NK",
+    " the",
+    " ",
+    " baseball",
+    " Britain",
+    " track",
+    "7",
+    " vessels",
+    " homes",
+    " ships"
+   ],
+   "down": [
+    " and",
+    " to",
+    "ing",
+    " which",
+    " it",
+    " space",
+    "1",
+    " Conf",
+    "MC",
+    " buildings"
+   ]
+  },
+  {
+   "id": 15,
+   "neuron": 2879,
+   "effect": "끄기·확률",
+   "text": "무엇을",
+   "options": [
+    1526,
+    2989,
+    869,
+    2879
+   ],
+   "answer": 3,
+   "up": [
+    " of",
+    " use",
+    " rh",
+    " this",
+    " to",
+    " the",
+    " member",
+    " attack",
+    " agree",
+    " fully"
+   ],
+   "down": [
+    " be",
+    " ship",
+    " completed",
+    " day",
+    " all",
+    " iron",
+    " week",
+    " damage",
+    " like",
+    " British"
+   ]
+  },
+  {
+   "id": 16,
+   "neuron": 2463,
+   "effect": "끄기·확률",
+   "text": "무엇을",
+   "options": [
+    2463,
+    2221,
+    1926,
+    247
+   ],
+   "answer": 0,
+   "up": [
+    " -",
+    "-",
+    "-s",
+    "-size",
+    "-bl",
+    "ering",
+    " blood",
+    " .",
+    "-l",
+    " screw"
+   ],
+   "down": [
+    "-sized",
+    " mounts",
+    " Great",
+    "5",
+    " ,",
+    "-h",
+    " eng",
+    " war",
+    " ships",
+    " a"
+   ]
+  },
+  {
+   "id": 17,
+   "neuron": 2972,
+   "effect": "끄기·확률",
+   "text": "무엇을",
+   "options": [
+    247,
+    2697,
+    1926,
+    2972
+   ],
+   "answer": 3,
+   "up": [
+    " the",
+    " with",
+    " ranked",
+    " favored",
+    " adapted",
+    " to",
+    " days",
+    " minutes",
+    " without",
+    " will"
+   ],
+   "down": [
+    " wounded",
+    " a",
+    " voted",
+    " passed",
+    " out",
+    " be",
+    " from",
+    " were",
+    " of",
+    " people"
+   ]
+  },
+  {
+   "id": 18,
+   "neuron": 1278,
+   "effect": "끄기·확률",
+   "text": "무엇을",
+   "options": [
+    2221,
+    2697,
+    1278,
+    247
+   ],
+   "answer": 2,
+   "up": [
+    " ",
+    " trees",
+    " the",
+    " few",
+    " they",
+    " all",
+    " tons",
+    " number",
+    " about",
+    " some"
+   ],
+   "down": [
+    " pounds",
+    " a",
+    " British",
+    " one",
+    " two",
+    " he",
+    " an",
+    " was",
+    " Sergeant",
+    " General"
+   ]
+  },
+  {
+   "id": 19,
+   "neuron": 1391,
+   "effect": "끄기·확률",
+   "text": "무엇을",
+   "options": [
+    1155,
+    1786,
+    1391,
+    578
+   ],
+   "answer": 2,
+   "up": [
+    ".",
+    " )",
+    " A",
+    " mm",
+    ",@",
+    ")",
+    ".,",
+    "7",
+    "ae",
+    " meters"
+   ],
+   "down": [
+    " ,",
+    " ",
+    " @",
+    " -",
+    " to",
+    "@",
+    " and",
+    " '",
+    "m",
+    "-"
+   ]
+  },
+  {
+   "id": 20,
+   "neuron": 1567,
+   "effect": "끄기·확률",
+   "text": "무엇을",
+   "options": [
+    534,
+    1786,
+    578,
+    1567
+   ],
+   "answer": 3,
+   "up": [
+    " the",
+    " Mich",
+    " miles",
+    " MI",
+    "8",
+    " a",
+    " kilometers",
+    " is",
+    " kilometres",
+    " in"
+   ],
+   "down": [
+    " times",
+    " he",
+    " ",
+    " Du",
+    "9",
+    " where",
+    " battle",
+    " for",
+    " they",
+    " from"
+   ]
+  },
+  {
+   "id": 21,
+   "neuron": 2989,
+   "effect": "끄기·확률",
+   "text": "무엇을",
+   "options": [
+    1278,
+    2463,
+    2972,
+    2989
+   ],
+   "answer": 3,
+   "up": [
+    " men",
+    " ",
+    " officers",
+    " crew",
+    " personnel",
+    " sailors",
+    " pilots",
+    " two",
+    "1",
+    " many"
+   ],
+   "down": [
+    " the",
+    " supplies",
+    " fuel",
+    " lives",
+    " ammunition",
+    "0",
+    " a",
+    " crews",
+    " equipment",
+    " word"
+   ]
+  },
+  {
+   "id": 22,
+   "neuron": 753,
+   "effect": "끄기·확률",
+   "text": "무엇을",
+   "options": [
+    753,
+    578,
+    1155,
+    534
+   ],
+   "answer": 0,
+   "up": [
+    ".",
+    " ,",
+    "#",
+    " km",
+    "9",
+    ".)",
+    " #",
+    " miles",
+    "%",
+    "/"
+   ],
+   "down": [
+    "@",
+    " ",
+    " @",
+    " and",
+    " kg",
+    " on",
+    ",@",
+    "8",
+    "0",
+    " G"
+   ]
+  },
+  {
+   "id": 23,
+   "neuron": 1864,
+   "effect": "끄기·확률",
+   "text": "무엇을",
+   "options": [
+    1526,
+    1864,
+    1560,
+    2989
+   ],
+   "answer": 1,
+   "up": [
+    " advantage",
+    " out",
+    " catch",
+    " superior",
+    " decisive",
+    " race",
+    " inferior",
+    "1",
+    " .",
+    " and"
+   ],
+   "down": [
+    " footh",
+    " with",
+    " obsolete",
+    " build",
+    " by",
+    " battle",
+    "7",
+    " role",
+    " impact",
+    "0"
+   ]
+  },
+  {
+   "id": 24,
+   "neuron": 1864,
+   "effect": "끄기·확률",
+   "text": "언제",
+   "options": [
+    1526,
+    1560,
+    1864,
+    2989
+   ],
+   "answer": 2,
+   "up": [
+    " advantage",
+    " out",
+    " catch",
+    " superior",
+    " decisive",
+    " race",
+    " inferior",
+    "1",
+    " .",
+    " and"
+   ],
+   "down": [
+    " footh",
+    " with",
+    " obsolete",
+    " build",
+    " by",
+    " battle",
+    "7",
+    " role",
+    " impact",
+    "0"
+   ]
+  },
+  {
+   "id": 25,
+   "neuron": 2221,
+   "effect": "끄기·확률",
+   "text": "언제",
+   "options": [
+    753,
+    2221,
+    1567,
+    2335
+   ],
+   "answer": 1,
+   "up": [
+    " NK",
+    " the",
+    " ",
+    " baseball",
+    " Britain",
+    " track",
+    "7",
+    " vessels",
+    " homes",
+    " ships"
+   ],
+   "down": [
+    " and",
+    " to",
+    "ing",
+    " which",
+    " it",
+    " space",
+    "1",
+    " Conf",
+    "MC",
+    " buildings"
+   ]
+  },
+  {
+   "id": 26,
+   "neuron": 578,
+   "effect": "끄기·확률",
+   "text": "언제",
+   "options": [
+    1864,
+    2879,
+    578,
+    555
+   ],
+   "answer": 2,
+   "up": [
+    "s",
+    "e",
+    " ,",
+    " fossils",
+    " were",
+    " designs",
+    " hull",
+    " evolution",
+    " in",
+    " phy"
+   ],
+   "down": [
+    " is",
+    " relationships",
+    " Hed",
+    " -",
+    " ",
+    " included",
+    " inter",
+    " includes",
+    " also",
+    "\n"
+   ]
+  },
+  {
+   "id": 27,
+   "neuron": 1560,
+   "effect": "끄기·확률",
+   "text": "언제",
+   "options": [
+    2972,
+    1560,
+    1327,
+    2463
+   ],
+   "answer": 1,
+   "up": [
+    " them",
+    " it",
+    " could",
+    " through",
+    " sustaining",
+    " bear",
+    " handle",
+    " ends",
+    " be",
+    " flew"
+   ],
+   "down": [
+    " the",
+    " give",
+    " not",
+    " should",
+    " for",
+    " a",
+    " only",
+    " would",
+    " provide",
+    " to"
+   ]
+  },
+  {
+   "id": 28,
+   "neuron": 2697,
+   "effect": "끄기·확률",
+   "text": "언제",
+   "options": [
+    2335,
+    753,
+    2697,
+    1391
+   ],
+   "answer": 2,
+   "up": [
+    " we",
+    " on",
+    " by",
+    " placed",
+    " ,",
+    " .",
+    " authors",
+    " about",
+    " tax",
+    " .\n"
+   ],
+   "down": [
+    " to",
+    " suggest",
+    " it",
+    " the",
+    " found",
+    " studies",
+    " show",
+    " in",
+    " realize",
+    " of"
+   ]
+  },
+  {
+   "id": 29,
+   "neuron": 2463,
+   "effect": "끄기·확률",
+   "text": "언제",
+   "options": [
+    2463,
+    2221,
+    247,
+    1926
+   ],
+   "answer": 0,
+   "up": [
+    " -",
+    "-",
+    "-s",
+    "-size",
+    "-bl",
+    "ering",
+    " blood",
+    " .",
+    "-l",
+    " screw"
+   ],
+   "down": [
+    "-sized",
+    " mounts",
+    " Great",
+    "5",
+    " ,",
+    "-h",
+    " eng",
+    " war",
+    " ships",
+    " a"
+   ]
+  },
+  {
+   "id": 30,
+   "neuron": 2335,
+   "effect": "끄기·확률",
+   "text": "언제",
+   "options": [
+    534,
+    1155,
+    1786,
+    2335
+   ],
+   "answer": 3,
+   "up": [
+    " on",
+    " the",
+    " Americans",
+    " among",
+    " with",
+    " to",
+    " batteries",
+    " of",
+    " our",
+    " American"
+   ],
+   "down": [
+    " .",
+    " were",
+    " a",
+    " from",
+    " positions",
+    " increased",
+    " and",
+    " ,",
+    " US",
+    " speed"
+   ]
+  },
+  {
+   "id": 31,
+   "neuron": 1926,
+   "effect": "끄기·확률",
+   "text": "언제",
+   "options": [
+    1567,
+    1391,
+    1926,
+    2335
+   ],
+   "answer": 2,
+   "up": [
+    " disappeared",
+    " hospital",
+    " a",
+    " at",
+    " period",
+    " not",
+    " displaced",
+    " out",
+    " un",
+    " his"
+   ],
+   "down": [
+    " in",
+    " London",
+    " history",
+    " killed",
+    " moved",
+    " loyal",
+    " performing",
+    " died",
+    " with",
+    " active"
+   ]
+  },
+  {
+   "id": 32,
+   "neuron": 1155,
+   "effect": "끄기·확률",
+   "text": "언제",
+   "options": [
+    2884,
+    1864,
+    1155,
+    555
+   ],
+   "answer": 2,
+   "up": [
+    ",",
+    " as",
+    " but",
+    " when",
+    " since",
+    " although",
+    " while",
+    " because",
+    " if",
+    " for"
+   ],
+   "down": [
+    " was",
+    " and",
+    " this",
+    " she",
+    " also",
+    " that",
+    " .",
+    " both",
+    " they",
+    " these"
+   ]
+  },
+  {
+   "id": 33,
+   "neuron": 1391,
+   "effect": "끄기·확률",
+   "text": "언제",
+   "options": [
+    1155,
+    578,
+    1391,
+    1786
+   ],
+   "answer": 2,
+   "up": [
+    ".",
+    " )",
+    " A",
+    " mm",
+    ",@",
+    ")",
+    ".,",
+    "7",
+    "ae",
+    " meters"
+   ],
+   "down": [
+    " ,",
+    " ",
+    " @",
+    " -",
+    " to",
+    "@",
+    " and",
+    " '",
+    "m",
+    "-"
+   ]
+  },
+  {
+   "id": 34,
+   "neuron": 247,
+   "effect": "끄기·확률",
+   "text": "언제",
+   "options": [
+    1391,
+    753,
+    247,
+    1567
+   ],
+   "answer": 2,
+   "up": [
+    " and",
+    ",",
+    ".",
+    ".\n\n",
+    " during",
+    " rise",
+    " significant",
+    " in",
+    " various",
+    " driven"
+   ],
+   "down": [
+    ".\n",
+    " (",
+    "\n",
+    " is",
+    " was",
+    " with",
+    " as",
+    " a",
+    " for",
+    "?"
+   ]
+  },
+  {
+   "id": 35,
+   "neuron": 2989,
+   "effect": "끄기·확률",
+   "text": "언제",
+   "options": [
+    2463,
+    2989,
+    1278,
+    2972
+   ],
+   "answer": 1,
+   "up": [
+    " men",
+    " ",
+    " officers",
+    " crew",
+    " personnel",
+    " sailors",
+    " pilots",
+    " two",
+    "1",
+    " many"
+   ],
+   "down": [
+    " the",
+    " supplies",
+    " fuel",
+    " lives",
+    " ammunition",
+    "0",
+    " a",
+    " crews",
+    " equipment",
+    " word"
+   ]
+  },
+  {
+   "id": 36,
+   "neuron": 869,
+   "effect": "끄기·확률",
+   "text": "언제",
+   "options": [
+    1327,
+    1278,
+    2972,
+    869
+   ],
+   "answer": 3,
+   "up": [
+    " single",
+    " insect",
+    "2",
+    " Wolverine",
+    "1",
+    "3",
+    " number",
+    " record",
+    " four",
+    " three"
+   ],
+   "down": [
+    " arb",
+    " school",
+    "5",
+    " ",
+    " one",
+    " in",
+    " North",
+    " Michigan",
+    " NCAA",
+    " the"
+   ]
+  },
+  {
+   "id": 37,
+   "neuron": 2884,
+   "effect": "끄기·확률",
+   "text": "언제",
+   "options": [
+    1560,
+    2989,
+    869,
+    2884
+   ],
+   "answer": 3,
+   "up": [
+    " ",
+    "-",
+    "1",
+    "7",
+    "6",
+    "9",
+    "0",
+    "8",
+    "T",
+    " days"
+   ],
+   "down": [
+    ",",
+    " W",
+    " FM",
+    "th",
+    " channel",
+    "Photo",
+    " Channel",
+    ".",
+    " Buffalo",
+    " the"
+   ]
+  },
+  {
+   "id": 38,
+   "neuron": 534,
+   "effect": "끄기·확률",
+   "text": "언제",
+   "options": [
+    2884,
+    2879,
+    555,
+    534
+   ],
+   "answer": 3,
+   "up": [
+    " the",
+    " and",
+    " one",
+    " ",
+    " his",
+    " to",
+    " their",
+    " The",
+    " Met",
+    " two"
+   ],
+   "down": [
+    " but",
+    " while",
+    " which",
+    " then",
+    " with",
+    " including",
+    " \"",
+    " ethics",
+    " history",
+    " both"
+   ]
+  },
+  {
+   "id": 39,
+   "neuron": 1278,
+   "effect": "끄기·확률",
+   "text": "언제",
+   "options": [
+    1278,
+    2697,
+    2221,
+    247
+   ],
+   "answer": 0,
+   "up": [
+    " ",
+    " trees",
+    " the",
+    " few",
+    " they",
+    " all",
+    " tons",
+    " number",
+    " about",
+    " some"
+   ],
+   "down": [
+    " pounds",
+    " a",
+    " British",
+    " one",
+    " two",
+    " he",
+    " an",
+    " was",
+    " Sergeant",
+    " General"
+   ]
+  },
+  {
+   "id": 40,
+   "neuron": 753,
+   "effect": "끄기·확률",
+   "text": "언제",
+   "options": [
+    753,
+    1155,
+    534,
+    578
+   ],
+   "answer": 0,
+   "up": [
+    ".",
+    " ,",
+    "#",
+    " km",
+    "9",
+    ".)",
+    " #",
+    " miles",
+    "%",
+    "/"
+   ],
+   "down": [
+    "@",
+    " ",
+    " @",
+    " and",
+    " kg",
+    " on",
+    ",@",
+    "8",
+    "0",
+    " G"
+   ]
+  },
+  {
+   "id": 41,
+   "neuron": 1567,
+   "effect": "끄기·확률",
+   "text": "언제",
+   "options": [
+    578,
+    1567,
+    1786,
+    534
+   ],
+   "answer": 1,
+   "up": [
+    " the",
+    " Mich",
+    " miles",
+    " MI",
+    "8",
+    " a",
+    " kilometers",
+    " is",
+    " kilometres",
+    " in"
+   ],
+   "down": [
+    " times",
+    " he",
+    " ",
+    " Du",
+    "9",
+    " where",
+    " battle",
+    " for",
+    " they",
+    " from"
+   ]
+  },
+  {
+   "id": 42,
+   "neuron": 1327,
+   "effect": "끄기·확률",
+   "text": "언제",
+   "options": [
+    2697,
+    1926,
+    1327,
+    2221
+   ],
+   "answer": 2,
+   "up": [
+    " it",
+    " ships",
+    " on",
+    " its",
+    " vessels",
+    " launched",
+    " in",
+    " to",
+    " war",
+    " publication"
+   ],
+   "down": [
+    " the",
+    " well",
+    " followed",
+    " like",
+    " as",
+    " a",
+    " if",
+    " was",
+    " built",
+    " once"
+   ]
+  },
+  {
+   "id": 43,
+   "neuron": 555,
+   "effect": "끄기·확률",
+   "text": "언제",
+   "options": [
+    555,
+    1526,
+    1560,
+    869
+   ],
+   "answer": 0,
+   "up": [
+    "ga",
+    "à",
+    "nu",
+    "ko",
+    "ν",
+    "s",
+    "ji",
+    "sen",
+    "er",
+    " but"
+   ],
+   "down": [
+    "scar",
+    "bu",
+    "ax",
+    "o",
+    "g",
+    " la",
+    "á",
+    "ā",
+    "ta",
+    "aj"
+   ]
+  },
+  {
+   "id": 44,
+   "neuron": 1786,
+   "effect": "끄기·확률",
+   "text": "언제",
+   "options": [
+    1786,
+    2884,
+    2879,
+    1864
+   ],
+   "answer": 0,
+   "up": [
+    "al",
+    " headquarters",
+    " commander",
+    " level",
+    " champion",
+    " center",
+    " -",
+    " total",
+    " Conference",
+    " winning"
+   ],
+   "down": [
+    " artillery",
+    " receptions",
+    "'s",
+    " side",
+    " area",
+    " in",
+    " to",
+    " .",
+    " ",
+    " moved"
+   ]
+  },
+  {
+   "id": 45,
+   "neuron": 1526,
+   "effect": "끄기·확률",
+   "text": "언제",
+   "options": [
+    1278,
+    1327,
+    1526,
+    2463
+   ],
+   "answer": 2,
+   "up": [
+    " have",
+    " advantages",
+    " the",
+    " of",
+    " his",
+    " playing",
+    " deal",
+    " several",
+    " it",
+    " received"
+   ],
+   "down": [
+    " he",
+    " than",
+    " that",
+    " came",
+    " ,",
+    " for",
+    " occurred",
+    " a",
+    " not",
+    " also"
+   ]
+  },
+  {
+   "id": 46,
+   "neuron": 2879,
+   "effect": "끄기·확률",
+   "text": "언제",
+   "options": [
+    2989,
+    2879,
+    869,
+    1526
+   ],
+   "answer": 1,
+   "up": [
+    " of",
+    " use",
+    " rh",
+    " this",
+    " to",
+    " the",
+    " member",
+    " attack",
+    " agree",
+    " fully"
+   ],
+   "down": [
+    " be",
+    " ship",
+    " completed",
+    " day",
+    " all",
+    " iron",
+    " week",
+    " damage",
+    " like",
+    " British"
+   ]
+  },
+  {
+   "id": 47,
+   "neuron": 2972,
+   "effect": "끄기·확률",
+   "text": "언제",
+   "options": [
+    2972,
+    2697,
+    247,
+    1926
+   ],
+   "answer": 0,
+   "up": [
+    " the",
+    " with",
+    " ranked",
+    " favored",
+    " adapted",
+    " to",
+    " days",
+    " minutes",
+    " without",
+    " will"
+   ],
+   "down": [
+    " wounded",
+    " a",
+    " voted",
+    " passed",
+    " out",
+    " be",
+    " from",
+    " were",
+    " of",
+    " people"
+   ]
+  },
+  {
+   "id": 48,
+   "neuron": 534,
+   "effect": "끄기·logit",
+   "text": "무엇을",
+   "options": [
+    534,
+    2884,
+    2879,
+    555
+   ],
+   "answer": 0,
+   "up": [
+    "）\r\n",
+    "issions",
+    "änner",
+    "ội",
+    "roles",
+    "了一系列",
+    " diseñador",
+    "illions",
+    ")frame",
+    "-fly"
+   ],
+   "down": [
+    " stating",
+    " comparing",
+    " commenting",
+    " describing",
+    " thanking",
+    " saying",
+    " explaining",
+    " implying",
+    " praising",
+    " suggesting"
+   ]
+  },
+  {
+   "id": 49,
+   "neuron": 2463,
+   "effect": "끄기·logit",
+   "text": "무엇을",
+   "options": [
+    1926,
+    247,
+    2463,
+    2221
+   ],
+   "answer": 2,
+   "up": [
+    "-face",
+    "底",
+    "窗",
+    "-bg",
+    "-front",
+    "龛",
+    "-sidebar",
+    "胸",
+    "顶",
+    "ขาด"
+   ],
+   "down": [
+    " Hansen",
+    " Odd",
+    " Ir",
+    " Uns",
+    "iques",
+    " Mik",
+    " Andersen",
+    " Fletcher",
+    " Blond",
+    " Sheldon"
+   ]
+  },
+  {
+   "id": 50,
+   "neuron": 869,
+   "effect": "끄기·logit",
+   "text": "무엇을",
+   "options": [
+    869,
+    1278,
+    1327,
+    2972
+   ],
+   "answer": 0,
+   "up": [
+    "​\n\n",
+    "♪\n\n",
+    "ȯ",
+    "第十",
+    "!”\n\n",
+    " Liber",
+    "​​",
+    "Variable",
+    "\"id",
+    "lease"
+   ],
+   "down": [
+    "ечен",
+    "ستان",
+    "holds",
+    "uden",
+    "ussion",
+    "anian",
+    "lements",
+    "ufen",
+    "acists",
+    ")|"
+   ]
+  },
+  {
+   "id": 51,
+   "neuron": 247,
+   "effect": "끄기·logit",
+   "text": "무엇을",
+   "options": [
+    753,
+    247,
+    1391,
+    1567
+   ],
+   "answer": 1,
+   "up": [
+    " democrat",
+    " intern",
+    " exacerb",
+    " lever",
+    " transitioning",
+    " interconnected",
+    " exempl",
+    " emerg",
+    " post",
+    " bacter"
+   ],
+   "down": [
+    "е�",
+    "＆",
+    "其他的",
+    "Whilst",
+    "其它",
+    "Otherwise",
+    "Lets",
+    "\",\"",
+    "别的",
+    "Lots"
+   ]
+  },
+  {
+   "id": 52,
+   "neuron": 2697,
+   "effect": "끄기·logit",
+   "text": "무엇을",
+   "options": [
+    753,
+    2697,
+    1391,
+    2335
+   ],
+   "answer": 1,
+   "up": [
+    " rejecting",
+    " *)\n",
+    " altering",
+    " dissent",
+    " revised",
+    "rejected",
+    "不同意",
+    " *)",
+    " disagree",
+    " altered"
+   ],
+   "down": [
+    "-eff",
+    "/console",
+    "/query",
+    "-target",
+    "gtest",
+    "/target",
+    "/channel",
+    "/examples",
+    "Pt",
+    "(wait"
+   ]
+  },
+  {
+   "id": 53,
+   "neuron": 1278,
+   "effect": "끄기·logit",
+   "text": "무엇을",
+   "options": [
+    1278,
+    2697,
+    2221,
+    247
+   ],
+   "answer": 0,
+   "up": [
+    " thousands",
+    " theaters",
+    "actories",
+    " tens",
+    " fewer",
+    "沿海",
+    ".newArrayList",
+    "那些",
+    " concentrations",
+    "几千"
+   ],
+   "down": [
+    "一名",
+    "这名",
+    "此人",
+    " Himself",
+    "PERSON",
+    "一人",
+    "另一位",
+    "person",
+    "的儿子",
+    "的妻子"
+   ]
+  },
+  {
+   "id": 54,
+   "neuron": 578,
+   "effect": "끄기·logit",
+   "text": "무엇을",
+   "options": [
+    578,
+    2879,
+    1864,
+    555
+   ],
+   "answer": 0,
+   "up": [
+    " physiology",
+    " stabilization",
+    "嘴里",
+    " herself",
+    "身上",
+    " preparation",
+    " Biology",
+    "başı",
+    " consolidation",
+    " biology"
+   ],
+   "down": [
+    "oted",
+    "agraph",
+    "eenth",
+    "adratic",
+    "pard",
+    "chte",
+    "万欧元",
+    "中国传统",
+    "British",
+    " Scottish"
+   ]
+  },
+  {
+   "id": 55,
+   "neuron": 753,
+   "effect": "끄기·logit",
+   "text": "무엇을",
+   "options": [
+    534,
+    1155,
+    578,
+    753
+   ],
+   "answer": 3,
+   "up": [
+    "最好是",
+    ".#",
+    "Cfg",
+    "問題",
+    "西藏",
+    "ABCDEFG",
+    "問",
+    "__).",
+    "名称",
+    "FFFF"
+   ],
+   "down": [
+    "ieres",
+    "ultipart",
+    "iere",
+    " arou",
+    "lü",
+    "ining",
+    " failing",
+    "orial",
+    "iner",
+    "umps"
+   ]
+  },
+  {
+   "id": 56,
+   "neuron": 555,
+   "effect": "끄기·logit",
+   "text": "무엇을",
+   "options": [
+    1560,
+    555,
+    1526,
+    869
+   ],
+   "answer": 1,
+   "up": [
+    "ây",
+    "ýt",
+    "če",
+    "召",
+    "ăn",
+    "相关",
+    "сы",
+    "ｒ",
+    "ᾶ",
+    "ért"
+   ],
+   "down": [
+    "uite",
+    " Mits",
+    " Mant",
+    "];\n",
+    ".TimeUnit",
+    "\">-->\n",
+    " Sik",
+    ";*/\n",
+    "]?",
+    ".setMax"
+   ]
+  },
+  {
+   "id": 57,
+   "neuron": 1391,
+   "effect": "끄기·logit",
+   "text": "무엇을",
+   "options": [
+    1155,
+    1786,
+    1391,
+    578
+   ],
+   "answer": 2,
+   "up": [
+    "atti",
+    "лез",
+    "anten",
+    "akk",
+    "ickers",
+    "偁",
+    "fillType",
+    "icker",
+    "({...",
+    "iculos"
+   ],
+   "down": [
+    " Physicians",
+    "=http",
+    " nues",
+    "?):",
+    "过高",
+    "或其他",
+    "建设和",
+    " too",
+    " Saving",
+    " uy"
+   ]
+  },
+  {
+   "id": 58,
+   "neuron": 2879,
+   "effect": "끄기·logit",
+   "text": "무엇을",
+   "options": [
+    869,
+    1526,
+    2879,
+    2989
+   ],
+   "answer": 2,
+   "up": [
+    "(case",
+    " Case",
+    " Batch",
+    " Cases",
+    " Example",
+    " Apply",
+    " Instance",
+    " Implement",
+    "Batch",
+    " Sample"
+   ],
+   "down": [
+    "-comments",
+    "_comments",
+    "很重要的",
+    "-important",
+    "重要的",
+    "做的事情",
+    "ord",
+    "大事",
+    "-private",
+    "stractions"
+   ]
+  },
+  {
+   "id": 59,
+   "neuron": 1155,
+   "effect": "끄기·logit",
+   "text": "무엇을",
+   "options": [
+    555,
+    2884,
+    1155,
+    1864
+   ],
+   "answer": 2,
+   "up": [
+    ",json",
+    ",!",
+    "喔",
+    ",len",
+    "哦",
+    ",true",
+    ",list",
+    ",O",
+    ",start",
+    "吗"
+   ],
+   "down": [
+    " Became",
+    " Requires",
+    " Allowed",
+    " Needed",
+    " Includes",
+    " Gives",
+    "Required",
+    "Needed",
+    "Its",
+    "Produces"
+   ]
+  },
+  {
+   "id": 60,
+   "neuron": 1786,
+   "effect": "끄기·logit",
+   "text": "무엇을",
+   "options": [
+    2879,
+    1864,
+    1786,
+    2884
+   ],
+   "answer": 2,
+   "up": [
+    "-wide",
+    " average",
+    "overall",
+    "average",
+    " averages",
+    "-average",
+    " averaging",
+    " leader",
+    "_average",
+    "总的"
+   ],
+   "down": [
+    "ḣ",
+    "ported",
+    "landers",
+    " Feinstein",
+    "bidden",
+    "reten",
+    " Kushner",
+    "Included",
+    " présence",
+    "Needed"
+   ]
+  },
+  {
+   "id": 61,
+   "neuron": 1526,
+   "effect": "끄기·logit",
+   "text": "무엇을",
+   "options": [
+    1327,
+    1278,
+    1526,
+    2463
+   ],
+   "answer": 2,
+   "up": [
+    " challenges",
+    "面临的",
+    " unique",
+    "挑战",
+    " influencing",
+    " challenging",
+    " adapting",
+    "Unique",
+    "allenges",
+    " DIFF"
+   ],
+   "down": [
+    "umes",
+    "umber",
+    "bulk",
+    "cuts",
+    " Statements",
+    "flow",
+    "endtime",
+    "滚滚",
+    "finally",
+    "logan"
+   ]
+  },
+  {
+   "id": 62,
+   "neuron": 1864,
+   "effect": "끄기·logit",
+   "text": "무엇을",
+   "options": [
+    2989,
+    1526,
+    1864,
+    1560
+   ],
+   "answer": 2,
+   "up": [
+    "差距",
+    "超越",
+    "优势",
+    " superiority",
+    "เหน",
+    "竞争优势",
+    "قا",
+    ".SDK",
+    "[edge",
+    " Superior"
+   ],
+   "down": [
+    " fixation",
+    "镣",
+    " Fixes",
+    "透露",
+    " donations",
+    "fixed",
+    " visas",
+    " rental",
+    "固定的",
+    "oub"
+   ]
+  },
+  {
+   "id": 63,
+   "neuron": 1567,
+   "effect": "끄기·logit",
+   "text": "무엇을",
+   "options": [
+    1786,
+    578,
+    534,
+    1567
+   ],
+   "answer": 3,
+   "up": [
+    " Ky",
+    "-Year",
+    " Thousand",
+    " Sisters",
+    "erde",
+    " Lia",
+    "ania",
+    " Área",
+    " Son",
+    "eria"
+   ],
+   "down": [
+    "'):\r\n",
+    "\"):\r\n",
+    "####",
+    "')\r\n",
+    "####\n",
+    "\r\n",
+    "\"},{\"",
+    "'>\r\n",
+    "\")\r\n",
+    " ')\r\n"
+   ]
+  },
+  {
+   "id": 64,
+   "neuron": 2989,
+   "effect": "끄기·logit",
+   "text": "무엇을",
+   "options": [
+    2972,
+    2989,
+    1278,
+    2463
+   ],
+   "answer": 1,
+   "up": [
+    "perienced",
+    "毕业生",
+    " Experienced",
+    "精通",
+    " Clerk",
+    "资深",
+    "年轻的",
+    "军官",
+    " talented",
+    "医生"
+   ],
+   "down": [
+    "rijk",
+    " ponto",
+    "PointSize",
+    "BoundingBox",
+    "ContentSize",
+    ".getItemId",
+    "itemid",
+    "万辆",
+    " stadiums",
+    "%!"
+   ]
+  },
+  {
+   "id": 65,
+   "neuron": 1327,
+   "effect": "끄기·logit",
+   "text": "무엇을",
+   "options": [
+    2697,
+    2221,
+    1926,
+    1327
+   ],
+   "answer": 3,
+   "up": [
+    "运输",
+    "航行",
+    "乘坐",
+    " sailing",
+    " transport",
+    ".transport",
+    " sailed",
+    " shipping",
+    " transportation",
+    " ENTRY"
+   ],
+   "down": [
+    "僵尸",
+    " şikayet",
+    " Zombie",
+    "畸",
+    "severity",
+    "锈",
+    "zą",
+    "壞",
+    "诅",
+    " apoptosis"
+   ]
+  },
+  {
+   "id": 66,
+   "neuron": 2335,
+   "effect": "끄기·logit",
+   "text": "무엇을",
+   "options": [
+    2335,
+    1155,
+    1786,
+    534
+   ],
+   "answer": 0,
+   "up": [
+    "双方",
+    "农民",
+    " OWNER",
+    "中国企业",
+    "中国人",
+    "男方",
+    "说着",
+    "村村民",
+    "两家",
+    "女方"
+   ],
+   "down": [
+    " computation",
+    " lubric",
+    "润滑",
+    " tape",
+    "=logging",
+    " computations",
+    " ledger",
+    " surgery",
+    " bitcoins",
+    " cerebral"
+   ]
+  },
+  {
+   "id": 67,
+   "neuron": 2884,
+   "effect": "끄기·logit",
+   "text": "무엇을",
+   "options": [
+    869,
+    2884,
+    2989,
+    1560
+   ],
+   "answer": 1,
+   "up": [
+    "電話",
+    "/contact",
+    "电话",
+    "(contact",
+    " kontakt",
+    "_contacts",
+    " firstname",
+    "Telephone",
+    " telefon",
+    "<Contact"
+   ],
+   "down": [
+    "ком",
+    " Moderate",
+    "秕",
+    "公顷",
+    "OLS",
+    "단",
+    "절",
+    " OWN",
+    "大盘",
+    "사이"
+   ]
+  },
+  {
+   "id": 68,
+   "neuron": 1560,
+   "effect": "끄기·logit",
+   "text": "무엇을",
+   "options": [
+    2463,
+    1327,
+    1560,
+    2972
+   ],
+   "answer": 2,
+   "up": [
+    " continued",
+    "continued",
+    " continue",
+    " continues",
+    "继续",
+    "持续",
+    "繼續",
+    " Continued",
+    "Contin",
+    " continuing"
+   ],
+   "down": [
+    "浪费",
+    "资源优势",
+    "-password",
+    "笑声",
+    "优惠",
+    "ergic",
+    "-cost",
+    "节约",
+    "-trigger",
+    "削弱"
+   ]
+  },
+  {
+   "id": 69,
+   "neuron": 1926,
+   "effect": "끄기·logit",
+   "text": "무엇을",
+   "options": [
+    2335,
+    1926,
+    1567,
+    1391
+   ],
+   "answer": 1,
+   "up": [
+    "无人",
+    "空白",
+    " unknown",
+    " absence",
+    "不明",
+    "无",
+    "未知",
+    "无知",
+    " undefined",
+    "Unknown"
+   ],
+   "down": [
+    ".AppCompatActivity",
+    "richt",
+    " principales",
+    "throp",
+    "&p",
+    "骅",
+    "越来越好",
+    " AppCompatActivity",
+    "ioned",
+    "OSH"
+   ]
+  },
+  {
+   "id": 70,
+   "neuron": 2221,
+   "effect": "끄기·logit",
+   "text": "무엇을",
+   "options": [
+    753,
+    1567,
+    2335,
+    2221
+   ],
+   "answer": 3,
+   "up": [
+    "_VALUES",
+    "它的",
+    "_values",
+    "几种",
+    "plement",
+    "他们的",
+    "-value",
+    "一些",
+    "的是",
+    "ẢN"
+   ],
+   "down": [
+    "however",
+    " meanwhile",
+    " pictured",
+    "{},",
+    " preferably",
+    "currently",
+    "including",
+    " diagnosed",
+    " nicknamed",
+    " however"
+   ]
+  },
+  {
+   "id": 71,
+   "neuron": 2972,
+   "effect": "끄기·logit",
+   "text": "무엇을",
+   "options": [
+    1926,
+    247,
+    2972,
+    2697
+   ],
+   "answer": 2,
+   "up": [
+    " Ferguson",
+    "ектив",
+    "Memcpy",
+    "IOC",
+    "pgsql",
+    "HashCode",
+    " assigns",
+    " McInt",
+    " Beckham",
+    "iagnostics"
+   ],
+   "down": [
+    "โด",
+    "站立",
+    ".sleep",
+    "ตนเอง",
+    "体",
+    "饮用",
+    "蹈",
+    "받",
+    "他们的",
+    " �"
+   ]
+  },
+  {
+   "id": 72,
+   "neuron": 2221,
+   "effect": "끄기·logit",
+   "text": "언제",
+   "options": [
+    753,
+    2221,
+    2335,
+    1567
+   ],
+   "answer": 1,
+   "up": [
+    "_VALUES",
+    "它的",
+    "_values",
+    "几种",
+    "plement",
+    "他们的",
+    "-value",
+    "一些",
+    "的是",
+    "ẢN"
+   ],
+   "down": [
+    "however",
+    " meanwhile",
+    " pictured",
+    "{},",
+    " preferably",
+    "currently",
+    "including",
+    " diagnosed",
+    " nicknamed",
+    " however"
+   ]
+  },
+  {
+   "id": 73,
+   "neuron": 534,
+   "effect": "끄기·logit",
+   "text": "언제",
+   "options": [
+    2884,
+    534,
+    555,
+    2879
+   ],
+   "answer": 1,
+   "up": [
+    "）\r\n",
+    "issions",
+    "änner",
+    "ội",
+    "roles",
+    "了一系列",
+    " diseñador",
+    "illions",
+    ")frame",
+    "-fly"
+   ],
+   "down": [
+    " stating",
+    " comparing",
+    " commenting",
+    " describing",
+    " thanking",
+    " saying",
+    " explaining",
+    " implying",
+    " praising",
+    " suggesting"
+   ]
+  },
+  {
+   "id": 74,
+   "neuron": 753,
+   "effect": "끄기·logit",
+   "text": "언제",
+   "options": [
+    753,
+    1155,
+    534,
+    578
+   ],
+   "answer": 0,
+   "up": [
+    "最好是",
+    ".#",
+    "Cfg",
+    "問題",
+    "西藏",
+    "ABCDEFG",
+    "問",
+    "__).",
+    "名称",
+    "FFFF"
+   ],
+   "down": [
+    "ieres",
+    "ultipart",
+    "iere",
+    " arou",
+    "lü",
+    "ining",
+    " failing",
+    "orial",
+    "iner",
+    "umps"
+   ]
+  },
+  {
+   "id": 75,
+   "neuron": 1864,
+   "effect": "끄기·logit",
+   "text": "언제",
+   "options": [
+    1864,
+    1560,
+    2989,
+    1526
+   ],
+   "answer": 0,
+   "up": [
+    "差距",
+    "超越",
+    "优势",
+    " superiority",
+    "เหน",
+    "竞争优势",
+    "قا",
+    ".SDK",
+    "[edge",
+    " Superior"
+   ],
+   "down": [
+    " fixation",
+    "镣",
+    " Fixes",
+    "透露",
+    " donations",
+    "fixed",
+    " visas",
+    " rental",
+    "固定的",
+    "oub"
+   ]
+  },
+  {
+   "id": 76,
+   "neuron": 2972,
+   "effect": "끄기·logit",
+   "text": "언제",
+   "options": [
+    2972,
+    1926,
+    247,
+    2697
+   ],
+   "answer": 0,
+   "up": [
+    " Ferguson",
+    "ектив",
+    "Memcpy",
+    "IOC",
+    "pgsql",
+    "HashCode",
+    " assigns",
+    " McInt",
+    " Beckham",
+    "iagnostics"
+   ],
+   "down": [
+    "โด",
+    "站立",
+    ".sleep",
+    "ตนเอง",
+    "体",
+    "饮用",
+    "蹈",
+    "받",
+    "他们的",
+    " �"
+   ]
+  },
+  {
+   "id": 77,
+   "neuron": 247,
+   "effect": "끄기·logit",
+   "text": "언제",
+   "options": [
+    1391,
+    1567,
+    247,
+    753
+   ],
+   "answer": 2,
+   "up": [
+    " democrat",
+    " intern",
+    " exacerb",
+    " lever",
+    " transitioning",
+    " interconnected",
+    " exempl",
+    " emerg",
+    " post",
+    " bacter"
+   ],
+   "down": [
+    "е�",
+    "＆",
+    "其他的",
+    "Whilst",
+    "其它",
+    "Otherwise",
+    "Lets",
+    "\",\"",
+    "别的",
+    "Lots"
+   ]
+  },
+  {
+   "id": 78,
+   "neuron": 2335,
+   "effect": "끄기·logit",
+   "text": "언제",
+   "options": [
+    2335,
+    1155,
+    534,
+    1786
+   ],
+   "answer": 0,
+   "up": [
+    "双方",
+    "农民",
+    " OWNER",
+    "中国企业",
+    "中国人",
+    "男方",
+    "说着",
+    "村村民",
+    "两家",
+    "女方"
+   ],
+   "down": [
+    " computation",
+    " lubric",
+    "润滑",
+    " tape",
+    "=logging",
+    " computations",
+    " ledger",
+    " surgery",
+    " bitcoins",
+    " cerebral"
+   ]
+  },
+  {
+   "id": 79,
+   "neuron": 1155,
+   "effect": "끄기·logit",
+   "text": "언제",
+   "options": [
+    1155,
+    1864,
+    2884,
+    555
+   ],
+   "answer": 0,
+   "up": [
+    ",json",
+    ",!",
+    "喔",
+    ",len",
+    "哦",
+    ",true",
+    ",list",
+    ",O",
+    ",start",
+    "吗"
+   ],
+   "down": [
+    " Became",
+    " Requires",
+    " Allowed",
+    " Needed",
+    " Includes",
+    " Gives",
+    "Required",
+    "Needed",
+    "Its",
+    "Produces"
+   ]
+  },
+  {
+   "id": 80,
+   "neuron": 1526,
+   "effect": "끄기·logit",
+   "text": "언제",
+   "options": [
+    1526,
+    1327,
+    2463,
+    1278
+   ],
+   "answer": 0,
+   "up": [
+    " challenges",
+    "面临的",
+    " unique",
+    "挑战",
+    " influencing",
+    " challenging",
+    " adapting",
+    "Unique",
+    "allenges",
+    " DIFF"
+   ],
+   "down": [
+    "umes",
+    "umber",
+    "bulk",
+    "cuts",
+    " Statements",
+    "flow",
+    "endtime",
+    "滚滚",
+    "finally",
+    "logan"
+   ]
+  },
+  {
+   "id": 81,
+   "neuron": 578,
+   "effect": "끄기·logit",
+   "text": "언제",
+   "options": [
+    555,
+    578,
+    2879,
+    1864
+   ],
+   "answer": 1,
+   "up": [
+    " physiology",
+    " stabilization",
+    "嘴里",
+    " herself",
+    "身上",
+    " preparation",
+    " Biology",
+    "başı",
+    " consolidation",
+    " biology"
+   ],
+   "down": [
+    "oted",
+    "agraph",
+    "eenth",
+    "adratic",
+    "pard",
+    "chte",
+    "万欧元",
+    "中国传统",
+    "British",
+    " Scottish"
+   ]
+  },
+  {
+   "id": 82,
+   "neuron": 2884,
+   "effect": "끄기·logit",
+   "text": "언제",
+   "options": [
+    2989,
+    869,
+    1560,
+    2884
+   ],
+   "answer": 3,
+   "up": [
+    "電話",
+    "/contact",
+    "电话",
+    "(contact",
+    " kontakt",
+    "_contacts",
+    " firstname",
+    "Telephone",
+    " telefon",
+    "<Contact"
+   ],
+   "down": [
+    "ком",
+    " Moderate",
+    "秕",
+    "公顷",
+    "OLS",
+    "단",
+    "절",
+    " OWN",
+    "大盘",
+    "사이"
+   ]
+  },
+  {
+   "id": 83,
+   "neuron": 1391,
+   "effect": "끄기·logit",
+   "text": "언제",
+   "options": [
+    1391,
+    1786,
+    1155,
+    578
+   ],
+   "answer": 0,
+   "up": [
+    "atti",
+    "лез",
+    "anten",
+    "akk",
+    "ickers",
+    "偁",
+    "fillType",
+    "icker",
+    "({...",
+    "iculos"
+   ],
+   "down": [
+    " Physicians",
+    "=http",
+    " nues",
+    "?):",
+    "过高",
+    "或其他",
+    "建设和",
+    " too",
+    " Saving",
+    " uy"
+   ]
+  },
+  {
+   "id": 84,
+   "neuron": 1926,
+   "effect": "끄기·logit",
+   "text": "언제",
+   "options": [
+    2335,
+    1567,
+    1926,
+    1391
+   ],
+   "answer": 2,
+   "up": [
+    "无人",
+    "空白",
+    " unknown",
+    " absence",
+    "不明",
+    "无",
+    "未知",
+    "无知",
+    " undefined",
+    "Unknown"
+   ],
+   "down": [
+    ".AppCompatActivity",
+    "richt",
+    " principales",
+    "throp",
+    "&p",
+    "骅",
+    "越来越好",
+    " AppCompatActivity",
+    "ioned",
+    "OSH"
+   ]
+  },
+  {
+   "id": 85,
+   "neuron": 1327,
+   "effect": "끄기·logit",
+   "text": "언제",
+   "options": [
+    1327,
+    2697,
+    2221,
+    1926
+   ],
+   "answer": 0,
+   "up": [
+    "运输",
+    "航行",
+    "乘坐",
+    " sailing",
+    " transport",
+    ".transport",
+    " sailed",
+    " shipping",
+    " transportation",
+    " ENTRY"
+   ],
+   "down": [
+    "僵尸",
+    " şikayet",
+    " Zombie",
+    "畸",
+    "severity",
+    "锈",
+    "zą",
+    "壞",
+    "诅",
+    " apoptosis"
+   ]
+  },
+  {
+   "id": 86,
+   "neuron": 1786,
+   "effect": "끄기·logit",
+   "text": "언제",
+   "options": [
+    2879,
+    1786,
+    1864,
+    2884
+   ],
+   "answer": 1,
+   "up": [
+    "-wide",
+    " average",
+    "overall",
+    "average",
+    " averages",
+    "-average",
+    " averaging",
+    " leader",
+    "_average",
+    "总的"
+   ],
+   "down": [
+    "ḣ",
+    "ported",
+    "landers",
+    " Feinstein",
+    "bidden",
+    "reten",
+    " Kushner",
+    "Included",
+    " présence",
+    "Needed"
+   ]
+  },
+  {
+   "id": 87,
+   "neuron": 1278,
+   "effect": "끄기·logit",
+   "text": "언제",
+   "options": [
+    2221,
+    247,
+    1278,
+    2697
+   ],
+   "answer": 2,
+   "up": [
+    " thousands",
+    " theaters",
+    "actories",
+    " tens",
+    " fewer",
+    "沿海",
+    ".newArrayList",
+    "那些",
+    " concentrations",
+    "几千"
+   ],
+   "down": [
+    "一名",
+    "这名",
+    "此人",
+    " Himself",
+    "PERSON",
+    "一人",
+    "另一位",
+    "person",
+    "的儿子",
+    "的妻子"
+   ]
+  },
+  {
+   "id": 88,
+   "neuron": 2697,
+   "effect": "끄기·logit",
+   "text": "언제",
+   "options": [
+    753,
+    2697,
+    1391,
+    2335
+   ],
+   "answer": 1,
+   "up": [
+    " rejecting",
+    " *)\n",
+    " altering",
+    " dissent",
+    " revised",
+    "rejected",
+    "不同意",
+    " *)",
+    " disagree",
+    " altered"
+   ],
+   "down": [
+    "-eff",
+    "/console",
+    "/query",
+    "-target",
+    "gtest",
+    "/target",
+    "/channel",
+    "/examples",
+    "Pt",
+    "(wait"
+   ]
+  },
+  {
+   "id": 89,
+   "neuron": 1560,
+   "effect": "끄기·logit",
+   "text": "언제",
+   "options": [
+    1327,
+    2463,
+    1560,
+    2972
+   ],
+   "answer": 2,
+   "up": [
+    " continued",
+    "continued",
+    " continue",
+    " continues",
+    "继续",
+    "持续",
+    "繼續",
+    " Continued",
+    "Contin",
+    " continuing"
+   ],
+   "down": [
+    "浪费",
+    "资源优势",
+    "-password",
+    "笑声",
+    "优惠",
+    "ergic",
+    "-cost",
+    "节约",
+    "-trigger",
+    "削弱"
+   ]
+  },
+  {
+   "id": 90,
+   "neuron": 555,
+   "effect": "끄기·logit",
+   "text": "언제",
+   "options": [
+    869,
+    1560,
+    1526,
+    555
+   ],
+   "answer": 3,
+   "up": [
+    "ây",
+    "ýt",
+    "če",
+    "召",
+    "ăn",
+    "相关",
+    "сы",
+    "ｒ",
+    "ᾶ",
+    "ért"
+   ],
+   "down": [
+    "uite",
+    " Mits",
+    " Mant",
+    "];\n",
+    ".TimeUnit",
+    "\">-->\n",
+    " Sik",
+    ";*/\n",
+    "]?",
+    ".setMax"
+   ]
+  },
+  {
+   "id": 91,
+   "neuron": 2989,
+   "effect": "끄기·logit",
+   "text": "언제",
+   "options": [
+    1278,
+    2989,
+    2463,
+    2972
+   ],
+   "answer": 1,
+   "up": [
+    "perienced",
+    "毕业生",
+    " Experienced",
+    "精通",
+    " Clerk",
+    "资深",
+    "年轻的",
+    "军官",
+    " talented",
+    "医生"
+   ],
+   "down": [
+    "rijk",
+    " ponto",
+    "PointSize",
+    "BoundingBox",
+    "ContentSize",
+    ".getItemId",
+    "itemid",
+    "万辆",
+    " stadiums",
+    "%!"
+   ]
+  },
+  {
+   "id": 92,
+   "neuron": 2879,
+   "effect": "끄기·logit",
+   "text": "언제",
+   "options": [
+    2879,
+    1526,
+    2989,
+    869
+   ],
+   "answer": 0,
+   "up": [
+    "(case",
+    " Case",
+    " Batch",
+    " Cases",
+    " Example",
+    " Apply",
+    " Instance",
+    " Implement",
+    "Batch",
+    " Sample"
+   ],
+   "down": [
+    "-comments",
+    "_comments",
+    "很重要的",
+    "-important",
+    "重要的",
+    "做的事情",
+    "ord",
+    "大事",
+    "-private",
+    "stractions"
+   ]
+  },
+  {
+   "id": 93,
+   "neuron": 869,
+   "effect": "끄기·logit",
+   "text": "언제",
+   "options": [
+    1327,
+    1278,
+    869,
+    2972
+   ],
+   "answer": 2,
+   "up": [
+    "​\n\n",
+    "♪\n\n",
+    "ȯ",
+    "第十",
+    "!”\n\n",
+    " Liber",
+    "​​",
+    "Variable",
+    "\"id",
+    "lease"
+   ],
+   "down": [
+    "ечен",
+    "ستان",
+    "holds",
+    "uden",
+    "ussion",
+    "anian",
+    "lements",
+    "ufen",
+    "acists",
+    ")|"
+   ]
+  },
+  {
+   "id": 94,
+   "neuron": 1567,
+   "effect": "끄기·logit",
+   "text": "언제",
+   "options": [
+    578,
+    1786,
+    1567,
+    534
+   ],
+   "answer": 2,
+   "up": [
+    " Ky",
+    "-Year",
+    " Thousand",
+    " Sisters",
+    "erde",
+    " Lia",
+    "ania",
+    " Área",
+    " Son",
+    "eria"
+   ],
+   "down": [
+    "'):\r\n",
+    "\"):\r\n",
+    "####",
+    "')\r\n",
+    "####\n",
+    "\r\n",
+    "\"},{\"",
+    "'>\r\n",
+    "\")\r\n",
+    " ')\r\n"
+   ]
+  },
+  {
+   "id": 95,
+   "neuron": 2463,
+   "effect": "끄기·logit",
+   "text": "언제",
+   "options": [
+    1926,
+    2463,
+    2221,
+    247
+   ],
+   "answer": 1,
+   "up": [
+    "-face",
+    "底",
+    "窗",
+    "-bg",
+    "-front",
+    "龛",
+    "-sidebar",
+    "胸",
+    "顶",
+    "ขาด"
+   ],
+   "down": [
+    " Hansen",
+    " Odd",
+    " Ir",
+    " Uns",
+    "iques",
+    " Mik",
+    " Andersen",
+    " Fletcher",
+    " Blond",
+    " Sheldon"
+   ]
+  },
+  {
+   "id": 96,
+   "neuron": 869,
+   "effect": "심기·logit",
+   "text": "무엇을",
+   "options": [
+    869,
+    2972,
+    1278,
+    1327
+   ],
+   "answer": 0,
+   "up": [
+    "MenuItem",
+    " ingredient",
+    "的那一",
+    "的一部分",
+    " MenuItem",
+    " parts",
+    " part",
+    ".MenuItem",
+    "的一面",
+    "一角"
+   ],
+   "down": [
+    "ysi",
+    "allis",
+    "百科",
+    "ierarchy",
+    "/context",
+    "ederation",
+    " globalization",
+    ".context",
+    " invaded",
+    "FileSystem"
+   ]
+  },
+  {
+   "id": 97,
+   "neuron": 1278,
+   "effect": "심기·logit",
+   "text": "무엇을",
+   "options": [
+    1278,
+    2697,
+    2221,
+    247
+   ],
+   "answer": 0,
+   "up": [
+    "那些",
+    "們",
+    "们",
+    "们的",
+    "了大量的",
+    "多样化",
+    "些",
+    "沿海",
+    "湖区",
+    "群岛"
+   ],
+   "down": [
+    " Himself",
+    "另一位",
+    "这位",
+    "一名",
+    "一位",
+    "GRADE",
+    "OWNER",
+    " himself",
+    "这名",
+    "“He"
+   ]
+  },
+  {
+   "id": 98,
+   "neuron": 555,
+   "effect": "심기·logit",
+   "text": "무엇을",
+   "options": [
+    1526,
+    1560,
+    869,
+    555
+   ],
+   "answer": 3,
+   "up": [
+    "ssé",
+    "ठ",
+    "́",
+    "ér",
+    "avour",
+    "’es",
+    "ś",
+    "<header",
+    "的缘故",
+    " pamię"
+   ],
+   "down": [
+    "idia",
+    " Taliban",
+    " jihad",
+    "ussen",
+    "伊斯兰",
+    "oen",
+    "汉族",
+    "cling",
+    "razil",
+    "uslim"
+   ]
+  },
+  {
+   "id": 99,
+   "neuron": 753,
+   "effect": "심기·logit",
+   "text": "무엇을",
+   "options": [
+    1155,
+    753,
+    578,
+    534
+   ],
+   "answer": 1,
+   "up": [
+    "Description",
+    "ocode",
+    ".Description",
+    "StatusCode",
+    "@author",
+    "说是",
+    "ationale",
+    ".or",
+    "Op",
+    "/code"
+   ],
+   "down": [
+    "riba",
+    " impover",
+    "iner",
+    " Kasich",
+    " submerged",
+    "ös",
+    "?!\n\n",
+    "?\n",
+    "inous",
+    "nings"
+   ]
+  },
+  {
+   "id": 100,
+   "neuron": 1391,
+   "effect": "심기·logit",
+   "text": "무엇을",
+   "options": [
+    1391,
+    1786,
+    578,
+    1155
+   ],
+   "answer": 0,
+   "up": [
+    "ippet",
+    "ございます",
+    "ืน",
+    "ัน",
+    "ably",
+    "тип",
+    "ョン",
+    "istically",
+    "acket",
+    " finally"
+   ],
+   "down": [
+    "Relations",
+    "Modern",
+    "Mu",
+    " Machines",
+    "Ms",
+    "Contracts",
+    "Negative",
+    "Sol",
+    " Relationships",
+    " Invasion"
+   ]
+  },
+  {
+   "id": 101,
+   "neuron": 1864,
+   "effect": "심기·logit",
+   "text": "무엇을",
+   "options": [
+    1526,
+    1560,
+    1864,
+    2989
+   ],
+   "answer": 2,
+   "up": [
+    " Compar",
+    " competition",
+    " comparison",
+    " Comparator",
+    " Competition",
+    " Comparison",
+    " comparisons",
+    ".compare",
+    "竞争",
+    " Compare"
+   ],
+   "down": [
+    "Purpose",
+    "目的",
+    "只想",
+    "客户提供",
+    "odings",
+    " attaches",
+    "用户提供",
+    "的目的",
+    "伸出",
+    "purpose"
+   ]
+  },
+  {
+   "id": 102,
+   "neuron": 2989,
+   "effect": "심기·logit",
+   "text": "무엇을",
+   "options": [
+    2989,
+    2463,
+    2972,
+    1278
+   ],
+   "answer": 0,
+   "up": [
+    "那位",
+    "军官",
+    "飞行员",
+    "这位",
+    " Officers",
+    " Professionals",
+    "此人",
+    " officers",
+    " interns",
+    "毕业生"
+   ],
+   "down": [
+    "нии",
+    "velopment",
+    "cation",
+    "esy",
+    "igation",
+    "//\n",
+    "+\n",
+    "opoly",
+    " arbitrary",
+    "网络传播"
+   ]
+  },
+  {
+   "id": 103,
+   "neuron": 1560,
+   "effect": "심기·logit",
+   "text": "무엇을",
+   "options": [
+    2972,
+    1560,
+    2463,
+    1327
+   ],
+   "answer": 1,
+   "up": [
+    "Continue",
+    " continue",
+    "continue",
+    "}>\n",
+    " continued",
+    "ghi",
+    " survives",
+    "continued",
+    "akh",
+    " continues"
+   ],
+   "down": [
+    "失望",
+    "尴尬",
+    " disappointment",
+    "所提供的",
+    "自卑",
+    "不幸",
+    "insic",
+    "香味",
+    "\"default",
+    "或者是"
+   ]
+  },
+  {
+   "id": 104,
+   "neuron": 2463,
+   "effect": "심기·logit",
+   "text": "무엇을",
+   "options": [
+    2463,
+    2221,
+    247,
+    1926
+   ],
+   "answer": 0,
+   "up": [
+    "-sidebar",
+    " pillows",
+    "-fed",
+    "笑容",
+    "-foot",
+    " breasts",
+    " Tears",
+    " pedestal",
+    " sided",
+    " pillow"
+   ],
+   "down": [
+    "任何时候",
+    "好事",
+    "…)",
+    ":len",
+    "早晚",
+    "\"){",
+    ");*/\n",
+    "ners",
+    " Matth",
+    ":)"
+   ]
+  },
+  {
+   "id": 105,
+   "neuron": 1926,
+   "effect": "심기·logit",
+   "text": "무엇을",
+   "options": [
+    2335,
+    1391,
+    1926,
+    1567
+   ],
+   "answer": 2,
+   "up": [
+    "空白",
+    " unknown",
+    " absent",
+    " undefined",
+    " unnoticed",
+    "无人",
+    " nonexistent",
+    " Unknown",
+    "无声",
+    " undef"
+   ],
+   "down": [
+    ")>=",
+    ">Main",
+    "richt",
+    " richt",
+    "\\Active",
+    ">=",
+    "ocity",
+    ".bp",
+    "))*(",
+    "nEnter"
+   ]
+  },
+  {
+   "id": 106,
+   "neuron": 2221,
+   "effect": "심기·logit",
+   "text": "무엇을",
+   "options": [
+    2335,
+    753,
+    2221,
+    1567
+   ],
+   "answer": 2,
+   "up": [
+    "了他的",
+    "她的",
+    "它的",
+    " theirs",
+    "了自己的",
+    " its",
+    "她是",
+    " стал",
+    "ностей",
+    "她在"
+   ],
+   "down": [
+    ".{",
+    "Currently",
+    ":{",
+    ".Can",
+    ".'));\n",
+    " and",
+    ".',",
+    "currently",
+    "Removing",
+    ".`"
+   ]
+  },
+  {
+   "id": 107,
+   "neuron": 1155,
+   "effect": "심기·logit",
+   "text": "무엇을",
+   "options": [
+    1864,
+    1155,
+    2884,
+    555
+   ],
+   "answer": 1,
+   "up": [
+    ",np",
+    ",but",
+    ",x",
+    ",O",
+    ",string",
+    ",char",
+    ",new",
+    ",u",
+    ",b",
+    ",double"
+   ],
+   "down": [
+    ".\";\n\n",
+    ".\";",
+    ".\");\n\n",
+    ".\n\n",
+    " .\n\n",
+    "\";\n\n",
+    " ();\n\n",
+    ".\";\n",
+    "\".\n\n",
+    " ()."
+   ]
+  },
+  {
+   "id": 108,
+   "neuron": 1786,
+   "effect": "심기·logit",
+   "text": "무엇을",
+   "options": [
+    1864,
+    1786,
+    2879,
+    2884
+   ],
+   "answer": 1,
+   "up": [
+    "-average",
+    "OTHER",
+    "others",
+    "-wide",
+    "overall",
+    "整体",
+    " averages",
+    " OTHER",
+    " EACH",
+    "-other"
+   ],
+   "down": [
+    "删除成功",
+    "��",
+    "适用于",
+    "填补",
+    " onSuccess",
+    "vido",
+    "必要的",
+    " replacing",
+    "这些东西",
+    " yaptır"
+   ]
+  },
+  {
+   "id": 109,
+   "neuron": 1327,
+   "effect": "심기·logit",
+   "text": "무엇을",
+   "options": [
+    1926,
+    2221,
+    2697,
+    1327
+   ],
+   "answer": 3,
+   "up": [
+    "乘车",
+    "乘坐",
+    "航行",
+    "出行",
+    "搭乘",
+    "航线",
+    "船只",
+    " travels",
+    " sailed",
+    " sailing"
+   ],
+   "down": [
+    " negativity",
+    "锈",
+    "etten",
+    "失调",
+    "阐",
+    "密度",
+    "畸",
+    "악",
+    "变异",
+    " sạch"
+   ]
+  },
+  {
+   "id": 110,
+   "neuron": 534,
+   "effect": "심기·logit",
+   "text": "무엇을",
+   "options": [
+    555,
+    2879,
+    534,
+    2884
+   ],
+   "answer": 2,
+   "up": [
+    "ierte",
+    "ierten",
+    "erial",
+    "quiries",
+    " roles",
+    " Roles",
+    "neys",
+    " screenings",
+    "izers",
+    "?):"
+   ],
+   "down": [
+    " /",
+    " or",
+    " comparing",
+    "VS",
+    "/dat",
+    " either",
+    " /\n",
+    "/device",
+    "either",
+    "坼"
+   ]
+  },
+  {
+   "id": 111,
+   "neuron": 247,
+   "effect": "심기·logit",
+   "text": "무엇을",
+   "options": [
+    753,
+    247,
+    1567,
+    1391
+   ],
+   "answer": 1,
+   "up": [
+    "ittal",
+    "/releases",
+    "uilder",
+    "metic",
+    "lica",
+    " functionalities",
+    " intervening",
+    "-au",
+    " conceptual",
+    "issance"
+   ],
+   "down": [
+    " '=",
+    " ']",
+    " Equality",
+    "='<?",
+    " '#",
+    " '('",
+    " ==(",
+    "'<",
+    " '='",
+    "叫我"
+   ]
+  },
+  {
+   "id": 112,
+   "neuron": 2884,
+   "effect": "심기·logit",
+   "text": "무엇을",
+   "options": [
+    869,
+    2884,
+    1560,
+    2989
+   ],
+   "answer": 1,
+   "up": [
+    "联系电话",
+    "電話",
+    "电话",
+    " phone",
+    " email",
+    " telephone",
+    "(contact",
+    " telefon",
+    " contacted",
+    " phoneNumber"
+   ],
+   "down": [
+    "-motion",
+    "Piece",
+    "骓",
+    ".TabPage",
+    " BrowserAnimationsModule",
+    ".BindingSource",
+    "EndInit",
+    "Completion",
+    "中式",
+    "BeginInit"
+   ]
+  },
+  {
+   "id": 113,
+   "neuron": 2697,
+   "effect": "심기·logit",
+   "text": "무엇을",
+   "options": [
+    753,
+    1391,
+    2697,
+    2335
+   ],
+   "answer": 2,
+   "up": [
+    " suspicions",
+    "谴责",
+    " disagree",
+    " predictions",
+    "判决",
+    " conclusions",
+    "裁定",
+    " suspicion",
+    " decisions",
+    " interpretations"
+   ],
+   "down": [
+    "网球",
+    "织",
+    "(substr",
+    "性能",
+    "orative",
+    "/examples",
+    "ntax",
+    "：\n",
+    "钢琴",
+    "/work"
+   ]
+  },
+  {
+   "id": 114,
+   "neuron": 2972,
+   "effect": "심기·logit",
+   "text": "무엇을",
+   "options": [
+    247,
+    1926,
+    2697,
+    2972
+   ],
+   "answer": 3,
+   "up": [
+    " assigning",
+    " treating",
+    "将其",
+    "的任务",
+    " assign",
+    "-task",
+    " manipulating",
+    " discovering",
+    " approach",
+    "的眼光"
+   ],
+   "down": [
+    "学生们",
+    "村民们",
+    "村民",
+    "用户提供",
+    "民众",
+    " residents",
+    "玩家们",
+    "老百姓",
+    "孩子们",
+    " villagers"
+   ]
+  },
+  {
+   "id": 115,
+   "neuron": 2879,
+   "effect": "심기·logit",
+   "text": "무엇을",
+   "options": [
+    2989,
+    869,
+    1526,
+    2879
+   ],
+   "answer": 3,
+   "up": [
+    " Trial",
+    " Prototype",
+    " Batch",
+    " Application",
+    " Implementation",
+    " Fake",
+    " Implement",
+    " Trials",
+    " Parameter",
+    " Case"
+   ],
+   "down": [
+    " concerns",
+    "-important",
+    " concern",
+    " interests",
+    "-that",
+    "-io",
+    "做的事",
+    "-direction",
+    "大臣",
+    " concerned"
+   ]
+  },
+  {
+   "id": 116,
+   "neuron": 2335,
+   "effect": "심기·logit",
+   "text": "무엇을",
+   "options": [
+    1155,
+    534,
+    1786,
+    2335
+   ],
+   "answer": 3,
+   "up": [
+    " theirs",
+    "同志们",
+    "他们会",
+    "双方",
+    "甲方",
+    "男方",
+    "学生们",
+    "时代中国",
+    "他们",
+    "caller"
+   ],
+   "down": [
+    " Amsterdam",
+    "illac",
+    "PLICATION",
+    " coffin",
+    "odka",
+    "婕",
+    " Spec",
+    " Burlington",
+    "plorer",
+    "ANCES"
+   ]
+  },
+  {
+   "id": 117,
+   "neuron": 1567,
+   "effect": "심기·logit",
+   "text": "무엇을",
+   "options": [
+    1786,
+    1567,
+    534,
+    578
+   ],
+   "answer": 1,
+   "up": [
+    " Korea",
+    " Ukraine",
+    " Hun",
+    " Serbia",
+    " Vietnam",
+    " China",
+    " Germany",
+    " Duis",
+    " Mongolia",
+    " Shir"
+   ],
+   "down": [
+    "####\n",
+    "在他的",
+    "€“",
+    "在玩家",
+    "',$",
+    " firstly",
+    "'),'",
+    "而不是",
+    " {?}",
+    " pomi"
+   ]
+  },
+  {
+   "id": 118,
+   "neuron": 1526,
+   "effect": "심기·logit",
+   "text": "무엇을",
+   "options": [
+    1327,
+    1278,
+    1526,
+    2463
+   ],
+   "answer": 2,
+   "up": [
+    " challenges",
+    " advantages",
+    " adapting",
+    " challenging",
+    " differences",
+    "面临的",
+    " DIFF",
+    " techniques",
+    " comparisons",
+    " difficulties"
+   ],
+   "down": [
+    "完了",
+    "лом",
+    "ahoo",
+    "说完",
+    " cały",
+    "umber",
+    " kısmı",
+    "一万",
+    "撤",
+    "完"
+   ]
+  },
+  {
+   "id": 119,
+   "neuron": 578,
+   "effect": "심기·logit",
+   "text": "무엇을",
+   "options": [
+    2879,
+    578,
+    1864,
+    555
+   ],
+   "answer": 1,
+   "up": [
+    " Assurance",
+    " anyhow",
+    " Recovery",
+    " Repair",
+    "到底",
+    "anio",
+    " Cleanup",
+    " Basket",
+    "-specific",
+    " Parenthood"
+   ],
+   "down": [
+    "ISED",
+    "ILED",
+    "ONS",
+    "россий",
+    "ул",
+    "SEG",
+    "ELSE",
+    "USH",
+    "IVE",
+    "世纪"
+   ]
+  },
+  {
+   "id": 120,
+   "neuron": 578,
+   "effect": "심기·logit",
+   "text": "언제",
+   "options": [
+    578,
+    2879,
+    555,
+    1864
+   ],
+   "answer": 0,
+   "up": [
+    " Assurance",
+    " anyhow",
+    " Recovery",
+    " Repair",
+    "到底",
+    "anio",
+    " Cleanup",
+    " Basket",
+    "-specific",
+    " Parenthood"
+   ],
+   "down": [
+    "ISED",
+    "ILED",
+    "ONS",
+    "россий",
+    "ул",
+    "SEG",
+    "ELSE",
+    "USH",
+    "IVE",
+    "世纪"
+   ]
+  },
+  {
+   "id": 121,
+   "neuron": 2335,
+   "effect": "심기·logit",
+   "text": "언제",
+   "options": [
+    1786,
+    1155,
+    534,
+    2335
+   ],
+   "answer": 3,
+   "up": [
+    " theirs",
+    "同志们",
+    "他们会",
+    "双方",
+    "甲方",
+    "男方",
+    "学生们",
+    "时代中国",
+    "他们",
+    "caller"
+   ],
+   "down": [
+    " Amsterdam",
+    "illac",
+    "PLICATION",
+    " coffin",
+    "odka",
+    "婕",
+    " Spec",
+    " Burlington",
+    "plorer",
+    "ANCES"
+   ]
+  },
+  {
+   "id": 122,
+   "neuron": 555,
+   "effect": "심기·logit",
+   "text": "언제",
+   "options": [
+    1526,
+    1560,
+    869,
+    555
+   ],
+   "answer": 3,
+   "up": [
+    "ssé",
+    "ठ",
+    "́",
+    "ér",
+    "avour",
+    "’es",
+    "ś",
+    "<header",
+    "的缘故",
+    " pamię"
+   ],
+   "down": [
+    "idia",
+    " Taliban",
+    " jihad",
+    "ussen",
+    "伊斯兰",
+    "oen",
+    "汉族",
+    "cling",
+    "razil",
+    "uslim"
+   ]
+  },
+  {
+   "id": 123,
+   "neuron": 1278,
+   "effect": "심기·logit",
+   "text": "언제",
+   "options": [
+    2221,
+    247,
+    2697,
+    1278
+   ],
+   "answer": 3,
+   "up": [
+    "那些",
+    "們",
+    "们",
+    "们的",
+    "了大量的",
+    "多样化",
+    "些",
+    "沿海",
+    "湖区",
+    "群岛"
+   ],
+   "down": [
+    " Himself",
+    "另一位",
+    "这位",
+    "一名",
+    "一位",
+    "GRADE",
+    "OWNER",
+    " himself",
+    "这名",
+    "“He"
+   ]
+  },
+  {
+   "id": 124,
+   "neuron": 1391,
+   "effect": "심기·logit",
+   "text": "언제",
+   "options": [
+    1391,
+    1155,
+    578,
+    1786
+   ],
+   "answer": 0,
+   "up": [
+    "ippet",
+    "ございます",
+    "ืน",
+    "ัน",
+    "ably",
+    "тип",
+    "ョン",
+    "istically",
+    "acket",
+    " finally"
+   ],
+   "down": [
+    "Relations",
+    "Modern",
+    "Mu",
+    " Machines",
+    "Ms",
+    "Contracts",
+    "Negative",
+    "Sol",
+    " Relationships",
+    " Invasion"
+   ]
+  },
+  {
+   "id": 125,
+   "neuron": 2884,
+   "effect": "심기·logit",
+   "text": "언제",
+   "options": [
+    869,
+    2884,
+    1560,
+    2989
+   ],
+   "answer": 1,
+   "up": [
+    "联系电话",
+    "電話",
+    "电话",
+    " phone",
+    " email",
+    " telephone",
+    "(contact",
+    " telefon",
+    " contacted",
+    " phoneNumber"
+   ],
+   "down": [
+    "-motion",
+    "Piece",
+    "骓",
+    ".TabPage",
+    " BrowserAnimationsModule",
+    ".BindingSource",
+    "EndInit",
+    "Completion",
+    "中式",
+    "BeginInit"
+   ]
+  },
+  {
+   "id": 126,
+   "neuron": 1926,
+   "effect": "심기·logit",
+   "text": "언제",
+   "options": [
+    2335,
+    1391,
+    1926,
+    1567
+   ],
+   "answer": 2,
+   "up": [
+    "空白",
+    " unknown",
+    " absent",
+    " undefined",
+    " unnoticed",
+    "无人",
+    " nonexistent",
+    " Unknown",
+    "无声",
+    " undef"
+   ],
+   "down": [
+    ")>=",
+    ">Main",
+    "richt",
+    " richt",
+    "\\Active",
+    ">=",
+    "ocity",
+    ".bp",
+    "))*(",
+    "nEnter"
+   ]
+  },
+  {
+   "id": 127,
+   "neuron": 534,
+   "effect": "심기·logit",
+   "text": "언제",
+   "options": [
+    2879,
+    2884,
+    555,
+    534
+   ],
+   "answer": 3,
+   "up": [
+    "ierte",
+    "ierten",
+    "erial",
+    "quiries",
+    " roles",
+    " Roles",
+    "neys",
+    " screenings",
+    "izers",
+    "?):"
+   ],
+   "down": [
+    " /",
+    " or",
+    " comparing",
+    "VS",
+    "/dat",
+    " either",
+    " /\n",
+    "/device",
+    "either",
+    "坼"
+   ]
+  },
+  {
+   "id": 128,
+   "neuron": 1155,
+   "effect": "심기·logit",
+   "text": "언제",
+   "options": [
+    2884,
+    1864,
+    1155,
+    555
+   ],
+   "answer": 2,
+   "up": [
+    ",np",
+    ",but",
+    ",x",
+    ",O",
+    ",string",
+    ",char",
+    ",new",
+    ",u",
+    ",b",
+    ",double"
+   ],
+   "down": [
+    ".\";\n\n",
+    ".\";",
+    ".\");\n\n",
+    ".\n\n",
+    " .\n\n",
+    "\";\n\n",
+    " ();\n\n",
+    ".\";\n",
+    "\".\n\n",
+    " ()."
+   ]
+  },
+  {
+   "id": 129,
+   "neuron": 2463,
+   "effect": "심기·logit",
+   "text": "언제",
+   "options": [
+    2221,
+    1926,
+    2463,
+    247
+   ],
+   "answer": 2,
+   "up": [
+    "-sidebar",
+    " pillows",
+    "-fed",
+    "笑容",
+    "-foot",
+    " breasts",
+    " Tears",
+    " pedestal",
+    " sided",
+    " pillow"
+   ],
+   "down": [
+    "任何时候",
+    "好事",
+    "…)",
+    ":len",
+    "早晚",
+    "\"){",
+    ");*/\n",
+    "ners",
+    " Matth",
+    ":)"
+   ]
+  },
+  {
+   "id": 130,
+   "neuron": 753,
+   "effect": "심기·logit",
+   "text": "언제",
+   "options": [
+    578,
+    753,
+    534,
+    1155
+   ],
+   "answer": 1,
+   "up": [
+    "Description",
+    "ocode",
+    ".Description",
+    "StatusCode",
+    "@author",
+    "说是",
+    "ationale",
+    ".or",
+    "Op",
+    "/code"
+   ],
+   "down": [
+    "riba",
+    " impover",
+    "iner",
+    " Kasich",
+    " submerged",
+    "ös",
+    "?!\n\n",
+    "?\n",
+    "inous",
+    "nings"
+   ]
+  },
+  {
+   "id": 131,
+   "neuron": 869,
+   "effect": "심기·logit",
+   "text": "언제",
+   "options": [
+    1278,
+    1327,
+    869,
+    2972
+   ],
+   "answer": 2,
+   "up": [
+    "MenuItem",
+    " ingredient",
+    "的那一",
+    "的一部分",
+    " MenuItem",
+    " parts",
+    " part",
+    ".MenuItem",
+    "的一面",
+    "一角"
+   ],
+   "down": [
+    "ysi",
+    "allis",
+    "百科",
+    "ierarchy",
+    "/context",
+    "ederation",
+    " globalization",
+    ".context",
+    " invaded",
+    "FileSystem"
+   ]
+  },
+  {
+   "id": 132,
+   "neuron": 1567,
+   "effect": "심기·logit",
+   "text": "언제",
+   "options": [
+    1567,
+    578,
+    1786,
+    534
+   ],
+   "answer": 0,
+   "up": [
+    " Korea",
+    " Ukraine",
+    " Hun",
+    " Serbia",
+    " Vietnam",
+    " China",
+    " Germany",
+    " Duis",
+    " Mongolia",
+    " Shir"
+   ],
+   "down": [
+    "####\n",
+    "在他的",
+    "€“",
+    "在玩家",
+    "',$",
+    " firstly",
+    "'),'",
+    "而不是",
+    " {?}",
+    " pomi"
+   ]
+  },
+  {
+   "id": 133,
+   "neuron": 1560,
+   "effect": "심기·logit",
+   "text": "언제",
+   "options": [
+    1327,
+    1560,
+    2972,
+    2463
+   ],
+   "answer": 1,
+   "up": [
+    "Continue",
+    " continue",
+    "continue",
+    "}>\n",
+    " continued",
+    "ghi",
+    " survives",
+    "continued",
+    "akh",
+    " continues"
+   ],
+   "down": [
+    "失望",
+    "尴尬",
+    " disappointment",
+    "所提供的",
+    "自卑",
+    "不幸",
+    "insic",
+    "香味",
+    "\"default",
+    "或者是"
+   ]
+  },
+  {
+   "id": 134,
+   "neuron": 2697,
+   "effect": "심기·logit",
+   "text": "언제",
+   "options": [
+    1391,
+    2335,
+    2697,
+    753
+   ],
+   "answer": 2,
+   "up": [
+    " suspicions",
+    "谴责",
+    " disagree",
+    " predictions",
+    "判决",
+    " conclusions",
+    "裁定",
+    " suspicion",
+    " decisions",
+    " interpretations"
+   ],
+   "down": [
+    "网球",
+    "织",
+    "(substr",
+    "性能",
+    "orative",
+    "/examples",
+    "ntax",
+    "：\n",
+    "钢琴",
+    "/work"
+   ]
+  },
+  {
+   "id": 135,
+   "neuron": 1864,
+   "effect": "심기·logit",
+   "text": "언제",
+   "options": [
+    1560,
+    1864,
+    2989,
+    1526
+   ],
+   "answer": 1,
+   "up": [
+    " Compar",
+    " competition",
+    " comparison",
+    " Comparator",
+    " Competition",
+    " Comparison",
+    " comparisons",
+    ".compare",
+    "竞争",
+    " Compare"
+   ],
+   "down": [
+    "Purpose",
+    "目的",
+    "只想",
+    "客户提供",
+    "odings",
+    " attaches",
+    "用户提供",
+    "的目的",
+    "伸出",
+    "purpose"
+   ]
+  },
+  {
+   "id": 136,
+   "neuron": 2989,
+   "effect": "심기·logit",
+   "text": "언제",
+   "options": [
+    1278,
+    2989,
+    2972,
+    2463
+   ],
+   "answer": 1,
+   "up": [
+    "那位",
+    "军官",
+    "飞行员",
+    "这位",
+    " Officers",
+    " Professionals",
+    "此人",
+    " officers",
+    " interns",
+    "毕业生"
+   ],
+   "down": [
+    "нии",
+    "velopment",
+    "cation",
+    "esy",
+    "igation",
+    "//\n",
+    "+\n",
+    "opoly",
+    " arbitrary",
+    "网络传播"
+   ]
+  },
+  {
+   "id": 137,
+   "neuron": 1786,
+   "effect": "심기·logit",
+   "text": "언제",
+   "options": [
+    2884,
+    1786,
+    2879,
+    1864
+   ],
+   "answer": 1,
+   "up": [
+    "-average",
+    "OTHER",
+    "others",
+    "-wide",
+    "overall",
+    "整体",
+    " averages",
+    " OTHER",
+    " EACH",
+    "-other"
+   ],
+   "down": [
+    "删除成功",
+    "��",
+    "适用于",
+    "填补",
+    " onSuccess",
+    "vido",
+    "必要的",
+    " replacing",
+    "这些东西",
+    " yaptır"
+   ]
+  },
+  {
+   "id": 138,
+   "neuron": 2879,
+   "effect": "심기·logit",
+   "text": "언제",
+   "options": [
+    2879,
+    2989,
+    869,
+    1526
+   ],
+   "answer": 0,
+   "up": [
+    " Trial",
+    " Prototype",
+    " Batch",
+    " Application",
+    " Implementation",
+    " Fake",
+    " Implement",
+    " Trials",
+    " Parameter",
+    " Case"
+   ],
+   "down": [
+    " concerns",
+    "-important",
+    " concern",
+    " interests",
+    "-that",
+    "-io",
+    "做的事",
+    "-direction",
+    "大臣",
+    " concerned"
+   ]
+  },
+  {
+   "id": 139,
+   "neuron": 1327,
+   "effect": "심기·logit",
+   "text": "언제",
+   "options": [
+    2221,
+    1926,
+    1327,
+    2697
+   ],
+   "answer": 2,
+   "up": [
+    "乘车",
+    "乘坐",
+    "航行",
+    "出行",
+    "搭乘",
+    "航线",
+    "船只",
+    " travels",
+    " sailed",
+    " sailing"
+   ],
+   "down": [
+    " negativity",
+    "锈",
+    "etten",
+    "失调",
+    "阐",
+    "密度",
+    "畸",
+    "악",
+    "变异",
+    " sạch"
+   ]
+  },
+  {
+   "id": 140,
+   "neuron": 1526,
+   "effect": "심기·logit",
+   "text": "언제",
+   "options": [
+    1278,
+    1526,
+    1327,
+    2463
+   ],
+   "answer": 1,
+   "up": [
+    " challenges",
+    " advantages",
+    " adapting",
+    " challenging",
+    " differences",
+    "面临的",
+    " DIFF",
+    " techniques",
+    " comparisons",
+    " difficulties"
+   ],
+   "down": [
+    "完了",
+    "лом",
+    "ahoo",
+    "说完",
+    " cały",
+    "umber",
+    " kısmı",
+    "一万",
+    "撤",
+    "完"
+   ]
+  },
+  {
+   "id": 141,
+   "neuron": 2221,
+   "effect": "심기·logit",
+   "text": "언제",
+   "options": [
+    2335,
+    753,
+    2221,
+    1567
+   ],
+   "answer": 2,
+   "up": [
+    "了他的",
+    "她的",
+    "它的",
+    " theirs",
+    "了自己的",
+    " its",
+    "她是",
+    " стал",
+    "ностей",
+    "她在"
+   ],
+   "down": [
+    ".{",
+    "Currently",
+    ":{",
+    ".Can",
+    ".'));\n",
+    " and",
+    ".',",
+    "currently",
+    "Removing",
+    ".`"
+   ]
+  },
+  {
+   "id": 142,
+   "neuron": 2972,
+   "effect": "심기·logit",
+   "text": "언제",
+   "options": [
+    2697,
+    247,
+    2972,
+    1926
+   ],
+   "answer": 2,
+   "up": [
+    " assigning",
+    " treating",
+    "将其",
+    "的任务",
+    " assign",
+    "-task",
+    " manipulating",
+    " discovering",
+    " approach",
+    "的眼光"
+   ],
+   "down": [
+    "学生们",
+    "村民们",
+    "村民",
+    "用户提供",
+    "民众",
+    " residents",
+    "玩家们",
+    "老百姓",
+    "孩子们",
+    " villagers"
+   ]
+  },
+  {
+   "id": 143,
+   "neuron": 247,
+   "effect": "심기·logit",
+   "text": "언제",
+   "options": [
+    1391,
+    1567,
+    247,
+    753
+   ],
+   "answer": 2,
+   "up": [
+    "ittal",
+    "/releases",
+    "uilder",
+    "metic",
+    "lica",
+    " functionalities",
+    " intervening",
+    "-au",
+    " conceptual",
+    "issance"
+   ],
+   "down": [
+    " '=",
+    " ']",
+    " Equality",
+    "='<?",
+    " '#",
+    " '('",
+    " ==(",
+    "'<",
+    " '='",
+    "叫我"
+   ]
+  }
+ ],
+ "A": [
+  0,
+  1,
+  0,
+  1,
+  2,
+  2,
+  0,
+  3,
+  3,
+  0,
+  2,
+  1,
+  2,
+  1,
+  2,
+  0,
+  0,
+  2,
+  2,
+  2,
+  2,
+  2,
+  0,
+  0,
+  2,
+  2,
+  2,
+  1,
+  0,
+  0,
+  3,
+  2,
+  2,
+  1,
+  2,
+  3,
+  3,
+  3,
+  1,
+  1,
+  0,
+  0,
+  1,
+  0,
+  0,
+  2,
+  0,
+  0,
+  3,
+  2,
+  0,
+  0,
+  1,
+  0,
+  0,
+  1,
+  1,
+  2,
+  3,
+  2,
+  2,
+  2,
+  2,
+  1,
+  0,
+  1,
+  0,
+  1,
+  2,
+  1,
+  3,
+  0,
+  1,
+  2,
+  3,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  3,
+  0,
+  2,
+  2,
+  1,
+  0,
+  3,
+  2,
+  3,
+  3,
+  1,
+  2,
+  0,
+  2,
+  0,
+  2,
+  3,
+  1,
+  0,
+  2,
+  2,
+  1,
+  0,
+  2,
+  0,
+  1,
+  0,
+  0,
+  2,
+  3,
+  3,
+  2,
+  1,
+  0,
+  3,
+  2,
+  2,
+  3,
+  0,
+  3,
+  3,
+  0,
+  0,
+  1,
+  2,
+  0,
+  2,
+  2,
+  1,
+  3,
+  3,
+  1,
+  2,
+  1,
+  2,
+  1,
+  2,
+  1,
+  1,
+  0,
+  3,
+  0
+ ],
+ "B": [
+  3,
+  1,
+  1,
+  1,
+  2,
+  0,
+  3,
+  3,
+  3,
+  2,
+  2,
+  1,
+  2,
+  1,
+  2,
+  3,
+  0,
+  1,
+  2,
+  2,
+  2,
+  3,
+  0,
+  1,
+  2,
+  3,
+  2,
+  1,
+  2,
+  0,
+  3,
+  3,
+  2,
+  2,
+  2,
+  3,
+  3,
+  3,
+  1,
+  3,
+  0,
+  0,
+  1,
+  0,
+  0,
+  2,
+  2,
+  0,
+  3,
+  2,
+  0,
+  2,
+  3,
+  0,
+  0,
+  1,
+  1,
+  2,
+  3,
+  2,
+  0,
+  2,
+  2,
+  0,
+  0,
+  2,
+  0,
+  1,
+  2,
+  3,
+  3,
+  0,
+  3,
+  1,
+  3,
+  0,
+  0,
+  2,
+  0,
+  0,
+  0,
+  2,
+  3,
+  0,
+  2,
+  0,
+  1,
+  0,
+  3,
+  2,
+  3,
+  3,
+  0,
+  2,
+  3,
+  1,
+  0,
+  2,
+  3,
+  2,
+  0,
+  2,
+  2,
+  1,
+  0,
+  2,
+  0,
+  1,
+  0,
+  0,
+  0,
+  3,
+  1,
+  2,
+  1,
+  3,
+  3,
+  2,
+  2,
+  0,
+  1,
+  3,
+  3,
+  1,
+  2,
+  1,
+  2,
+  3,
+  2,
+  2,
+  3,
+  3,
+  3,
+  1,
+  1,
+  1,
+  2,
+  1,
+  0,
+  1,
+  1,
+  3,
+  3,
+  2
+ ]
+}

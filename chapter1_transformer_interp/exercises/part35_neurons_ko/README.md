@@ -1,4 +1,4 @@
-# 뉴런을 읽기 — 한국어 교재 (만드는 중)
+# 뉴런을 읽기 — 한국어 교재
 
 **질문: 언어모델의 MLP 뉴런 하나는 해석의 단위가 될 수 있는가. 그렇다는 주장을 어떻게 검증하는가.**
 
@@ -17,8 +17,8 @@ ARENA에는 실제 LLM의 MLP 뉴런을 정면으로 다루는 장이 없어서,
 | ① 뉴런 해부 | 뉴런 하나는 무엇을 읽고 무엇을 쓰나. 참/거짓을 가르는 뉴런은 특별한가 | 전제와 용어(활성, 극, 사분면) | 초판, 실행 출력 포함 (동준 검토 전) |
 | ② 상대 이론 | 왜 다들 뉴런은 섞여 있다고 믿었나 (superposition) | 논문이 반박하는 것 | 초판, 실행 출력 포함 (동준 검토 전) |
 | ③ 조금만 남겨도 되나 | 층마다 센 뉴런 몇 개만 남기면 손실이 얼마나 느나 | 주장 1 (top-320, 손실 +2.9%) | 초판, 실행 출력 포함 (동준 검토 전) |
-| ④ 설명이 질 수 있나 | 글로 쓴 설명이 그 뉴런을 예측하나 | 주장 2, 3 | 계획 |
-| ⑤ 반박과 응용 | 켜지는 조건이 곧 하는 일인가. 정직(역할극 거짓말)에 써 보기 | 논문이 하지 않은 것 | 계획 |
+| ④ 설명이 질 수 있나 | 글로 쓴 설명이 그 뉴런을 예측하나. 다른 뉴런의 설명, token 표, 무작위 방향과 견주면 | 주장 2, 3 | 초판, 실행 출력 포함 (동준 검토 전) |
+| ⑤ 반박과 응용 | 켜지는 조건이 곧 하는 일인가. 읽히는 뉴런이 판단에 쓰이나. 정직(역할극 거짓말)에 써 보기 | 논문이 하지 않은 것 | 초판, 실행 출력 포함 (동준 검토 전) |
 
 ## 모델과 실행 환경
 
@@ -30,6 +30,7 @@ ARENA에는 실제 LLM의 MLP 뉴런을 정면으로 다루는 장이 없어서,
 pip install torch --index-url https://download.pytorch.org/whl/cpu   # GPU가 있으면 그에 맞는 torch
 pip install -r chapter1_transformer_interp/exercises/part35_neurons_ko/requirements.txt
 # notebook을 ① → ⑤ 순서로 실행한다. 모델(약 1.2 GB)은 처음 실행할 때 내려받는다.
+# ④⑤에서 LLM이 한 일(설명 쓰기, 채점)은 llm_cache/에 저장돼 있어 API key 없이 돈다.
 ```
 
 ## 형식 (1.3.1 한국어판과 같음, 더한 것은 굵게)
@@ -45,6 +46,7 @@ pip install -r chapter1_transformer_interp/exercises/part35_neurons_ko/requireme
 | 파일 | 내용 |
 |---|---|
 | `toy_lab.py` | ②의 장난감 superposition 모델과 장난감 SAE |
-| `neuron_lab.py` | 뉴런 활성(gate, up, a) 꺼내기, 뉴런 끄기, 가중치 읽기. 1.3.1의 `probe_lab.py`를 import한다 |
+| `neuron_lab.py` | 뉴런 활성(gate, up, a) 꺼내기, 뉴런 끄기, 가중치 읽기, 예문 묶음과 시험 문항 고르기(④), 한 위치에서 바꿔 끼우기(④⑤), few-shot 판단에 개입하기(⑤). 1.3.1의 `probe_lab.py`를 import한다 |
+| `llm_cache/` | ④⑤에서 LLM 판정자가 받은 입력과 낸 출력, 지시문(`llm_cache/README.md`) |
 | `results/` | 권별 핵심 수치(JSON) |
 | `cache/` | activation cache (git 제외, 다시 계산 가능) |

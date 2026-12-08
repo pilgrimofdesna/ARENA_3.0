@@ -1,0 +1,131 @@
+{
+ "0": {
+  "when": "구동사·관용구를 이루는 동사 \"take/took/takes/taking\", \"turn/turned\"(뒤에 out, on, advantage, too long 등이 올 자리)에서 가장 강함. 또 도로·명칭 속 \"part «of» Route\", \"segment «of» M\", \"Gypsy «of» the Year\"처럼 \"X of Y\" 고유명·구간 표현의 \"of\", \"there 's «nothing»\"에서도 강함. 일반 동사나 평범한 of는 약함.",
+  "does": "동사 뒤 불변화사·관용 보어(out, on, advantage, long, to)나 of 뒤 고유명 예측을 강화하는 것으로 추정.",
+  "n_roles": 4,
+  "roles": [
+   "take 관용구 동사",
+   "turn out",
+   "고유명·구간 X of Y의 of",
+   "there's nothing"
+  ]
+ },
+ "1": {
+  "when": "앞 문장에서 두 대상을 언급한 뒤 새 문장 첫머리 \"Both\", 일 숫자 뒤 월 이름(\"27 «March»\", \"1 «January»\"), 수 뒤 \"games\"/\"races\" 같은 경기 단위 명사에서 강함. 그 밖에 \"shot «down»\", \"too late «to»\", \"«whether»\", \"I «will»\" 등 흩어진 사례도 있음.",
+  "does": "모름",
+  "n_roles": 5,
+  "roles": [
+   "두 대상 뒤 문두 Both",
+   "날짜의 월 이름",
+   "수 뒤 games/races",
+   "구동사·부정사 조각(down, to)",
+   "whether/will 등 기타"
+  ]
+ },
+ "2": {
+  "when": "종속절과 주절이 이어지는 경계에서 강함: 절을 잇는 \"while\"/문두 \"While\", 부사절(Although/When/Though…/날짜) 뒤 주절을 여는 쉼표나 주어 \"it\", \"it «appeared»\". 즉 '~하는 동안/~했지만, [주절]' 구조의 연결 지점.",
+  "does": "주절의 주어·동사나 대조 절의 시작을 예측하도록 밀어줌.",
+  "n_roles": 3,
+  "roles": [
+   "절 연결 while",
+   "종속절 뒤 주절 주어 it",
+   "부사절 끝 쉼표"
+  ]
+ },
+ "3": {
+  "when": "감정·평가가 담긴 인용 발화 속 단어(\"all that «fun» «shit»\", \"«delight» of discovery\", \"having a «blast»\", \"It is wonderful «to»\", \"a long time «to»\", \"This is «what» I want\")와, 노래·작품 제목 내부 토큰(\"Can You Feel «It»\", \"Half @-«@»\"), 주어 명사구 직후 삽입절을 여는 쉼표에서 강함. 패턴이 흩어져 있음.",
+  "does": "모름",
+  "n_roles": 4,
+  "roles": [
+   "감정·평가어(fun, delight, blast)",
+   "평가 구문 뒤 to/what",
+   "제목 내부 토큰",
+   "주어구 뒤 삽입 쉼표"
+  ]
+ },
+ "4": {
+  "when": "명사·동사 뒤 목적/한정 부정사 \"to\"(\"a driver «to» replace\", \"laps «to» go\", \"a car «to» drive\", \"song «to» kick\", \"actor «to» personify\")에서 가장 강함. 또 문장 주어 명사구(인명·\"The song\") 바로 뒤 삽입구를 여는 쉼표, 문두 \"To the delight\"에서도 강함. 전치사 to(방향)는 약함.",
+  "does": "to 뒤 동사원형(replace, go, drive 등)이나 쉼표 뒤 삽입구 예측을 강화.",
+  "n_roles": 3,
+  "roles": [
+   "명사 수식·목적 부정사 to",
+   "주어구 뒤 쉼표",
+   "문두 To"
+  ]
+ },
+ "5": {
+  "when": "존재문의 \"there\"/\"There\"(There is/are/were, if there were, denied there were)에서 가장 강하고, 장소 지시 \"downloads «there»\", 존재·전칭 의미의 \"nothing\", \"ever\"(we've ever had), \"such\"에서도 강함. 중간 활성은 일반 명사에 흩어짐.",
+  "does": "뒤에 be동사(is/are/were)와 존재 대상 명사가 오도록 예측을 강화.",
+  "n_roles": 4,
+  "roles": [
+   "존재문 there",
+   "장소 there",
+   "nothing/ever 양화",
+   "such 지시"
+  ]
+ },
+ "6": {
+  "when": "외래어 이름·단어의 뜻풀이를 여는 자리(\"Lligwy \" «(»\", \"capel\" «meaning»\", \"means «\"»\", 일본어 표기 뒤 «,»)와 인구통계 수치 나열 속 다음 숫자 앞 자리(\"and« »22\", \"age «or» older\")에서 강함. \"«Anything» he does\", \"of «any» band\", \"in order «to»\", 단락 첫 \"He\"도 있음.",
+  "does": "번역·뜻풀이 내용이나 다음 수치를 예측하도록 도움(추정).",
+  "n_roles": 4,
+  "roles": [
+   "뜻풀이·번역 도입",
+   "통계 수치 나열",
+   "any/anything",
+   "단락 첫 He 등 기타"
+  ]
+ },
+ "7": {
+  "when": "온도 환산 괄호 속 숫자·° 기호, 범위 \"June «through» August\", \"the anime «and» manga\", \"«which» warrant\", \"the best «of» his\", \"the «other» two\", \"buildings «of» special\" 등 정의적·서술적 문장 속 기능어에서 강함. 공통 패턴이 약함.",
+  "does": "모름",
+  "n_roles": 4,
+  "roles": [
+   "숫자·단위 토큰",
+   "범위·병렬 연결어",
+   "of/the 한정 기능어",
+   "기타 동사(expressed)"
+  ]
+ },
+ "8": {
+  "when": "비교·정도 표현의 핵심어에서 강함: \"more\", \"too\", \"much greater\"의 much, \"as\", \"than\", \"could have found a better\"의 could, 추정의 \"conservative\". 비교 대상·정도가 뒤따를 자리. 비교 의미가 없는 일반어에서는 약함.",
+  "does": "형용사 비교급·정도 형용사(long, melodramatic)나 than 구 예측을 강화.",
+  "n_roles": 3,
+  "roles": [
+   "비교·정도 부사(more, too, much, as)",
+   "than",
+   "가정·평가(could, conservative, ability)"
+  ]
+ },
+ "9": {
+  "when": "변화·범위의 시작점을 여는 \"from\"(increased from, ranging from, spans from, range in size from)에서 가장 강하고, \"until\", 범위 뒤 첫 숫자 앞 자리, 최상급 접미사 \"wet«test»\", 기후 통계의 \"average\"에서도 강함.",
+  "does": "출발 수치를 예측하고 이어서 to/through 끝점이 오도록 강화.",
+  "n_roles": 3,
+  "roles": [
+   "범위 시작 from",
+   "until 기간",
+   "통계 숫자·최상급·average"
+  ]
+ },
+ "10": {
+  "when": "통계 문장에서 \"of which« »\", \"of the« »69\"처럼 숫자가 시작될 자리, 대비 \"versus\", 결과 나열 \"and\", 인용·제목 시작 따옴표나 \"Sorry\", 주어 뒤 서술 동사(gave, wanted, returned)에서 강함. 공통 패턴이 불명확.",
+  "does": "모름",
+  "n_roles": 4,
+  "roles": [
+   "숫자 시작 자리",
+   "versus/and 나열",
+   "인용·제목 시작",
+   "주어 뒤 동사"
+  ]
+ },
+ "11": {
+  "when": "목적·과제 명사 뒤 계사 \"goal «was»/«is»\", \"assigned the «task»\", 대명사·수사 \"one\"(one cannot, one account claims, one of), \"«estimated»\", \"weigh« »0\"처럼 수치가 이어질 자리에서 강함. 뒤에 보어(to 부정사·수치)가 올 서술 구조가 공통.",
+  "does": "to 부정사 보어나 수치·평가 내용이 오도록 예측 강화(추정).",
+  "n_roles": 4,
+  "roles": [
+   "goal 뒤 계사",
+   "task/one 명사",
+   "estimated/weigh 수치 서술",
+   "took it/there 기타"
+  ]
+ }
+}
