@@ -1,0 +1,980 @@
+{
+ "A": {
+  "1327": {
+   "abs": 2,
+   "abs_labels": [
+    "마침표 뒤 문장 첫 단어",
+    "문장 중간 단어 (명사·동사 뒤)"
+   ],
+   "pole": 2,
+   "pole_labels": [
+    "동사·명사 뒤 전치사·대명사 (at, to, in, among, their)",
+    "명사·동사 보충 (tests, testing, faced, talk)"
+   ]
+  },
+  "1560": {
+   "abs": 2,
+   "abs_labels": [
+    "형용사·동사 보어를 이끄는 전치사 (from, in, to, of, for)",
+    "was·been·they 뒤 술어 (impossible, managed, prevented)"
+   ],
+   "pole": 2,
+   "pole_labels": [
+    "형용사·동사 보어를 이끄는 전치사 (from, in, to, of, for)",
+    "was·been·they 뒤 술어 (impossible, managed, prevented)"
+   ]
+  },
+  "1526": {
+   "pole": 3,
+   "pole_labels": [
+    "동사 뒤 보어 자리 (that, the, of, adapted, unique 등)",
+    "관사 뒤 명사·형용사 (production, difficult)",
+    "명사구 뒤 쉼표"
+   ],
+   "abs": 3,
+   "abs_labels": [
+    "동사 뒤 보어 자리 (that, the, of, adapted, unique 등)",
+    "관사 뒤 명사·형용사 (production, difficult)",
+    "명사구 뒤 쉼표"
+   ]
+  },
+  "1278": {
+   "pole": 5,
+   "pole_labels": [
+    "쉼표 뒤 접속어 (when, and)",
+    "연도 숫자 자리",
+    "날짜 표현 뒤 쉼표",
+    "시간 표현 뒤 단어 (day, year, later, $)",
+    "기타 (the, million, killing)"
+   ],
+   "abs": 5,
+   "abs_labels": [
+    "쉼표 뒤 접속어 (when, and, the)",
+    "연도 숫자 자리",
+    "시간 표현 뒤 단어 (day, later)",
+    "양 표현 뒤 명사 (million, people, those)",
+    "동사·분사 뒤 단어 (killing, begun, have)"
+   ]
+  },
+  "2335": {
+   "pole": 2,
+   "pole_labels": [
+    "명사·부사 뒤 전치사 (for, between, by, in)",
+    "명사·형용사 뒤 명사·형용사 보충 (cases, litigation, needs, violence)"
+   ],
+   "abs": 2,
+   "abs_labels": [
+    "명사·동사 뒤 전치사 (for, among, between)",
+    "명사·형용사 뒤 명사·형용사 보충 (needs, acceptable, violence, delight)"
+   ]
+  },
+  "555": {
+   "pole": 1,
+   "pole_labels": [
+    "악센트 글자가 들어간 이름 단어 조각 (Stó, Chō, Qué)"
+   ],
+   "abs": 1,
+   "abs_labels": [
+    "악센트 글자가 들어간 이름 단어 조각"
+   ]
+  },
+  "578": {
+   "pole": 2,
+   "pole_labels": [
+    "고속도로 번호 숫자 (Route 29, M-46)",
+    "라틴 학명 단어 조각 (gammar-us, galericul-ata)"
+   ],
+   "abs": 3,
+   "abs_labels": [
+    "고속도로 번호 숫자 (Route 29, M-46)",
+    "라틴 학명 단어 조각 (gammar-us, galericul-ata)",
+    "인명 뒷부분 (Goodman)"
+   ]
+  },
+  "753": {
+   "pole": 4,
+   "pole_labels": [
+    "숫자 안의 소수점·천단위 쉼표",
+    "@-@ 하이픈 (복합어)",
+    "각주 별표 (*)",
+    "코드 진행 '–' 뒤의 G"
+   ],
+   "abs": 4,
+   "abs_labels": [
+    "숫자 안의 소수점·쉼표",
+    "@-@ 하이픈 (숫자 번호 뒤)",
+    "각주 별표 (*)",
+    "코드 진행 '–' 뒤의 G"
+   ]
+  },
+  "247": {
+   "abs": 3,
+   "abs_labels": [
+    "수식어 뒤 명사 (areas, structures, stars, shift, roles, economic)",
+    "동사 뒤 기능어 (a, during, steadily)",
+    "subword 조각 (cany-ons)"
+   ],
+   "pole": 3,
+   "pole_labels": [
+    "수식어 뒤 명사 (areas, structures, stars, shift, roles, economic)",
+    "동사 뒤 기능어 (a, during, steadily)",
+    "subword 조각 (cany-ons)"
+   ]
+  },
+  "534": {
+   "pole": 1,
+   "pole_labels": [
+    "긴 문장 안 절·목록 끝 쉼표"
+   ],
+   "abs": 1,
+   "abs_labels": [
+    "긴 문장 안 절·목록 끝 쉼표"
+   ]
+  },
+  "869": {
+   "pole": 3,
+   "pole_labels": [
+    "숫자·서수 앞 공백과 숫자 자리",
+    "'of' (part of, one of, storm of)",
+    "in·at·one·number 등 동사·전치사 뒤 단어"
+   ],
+   "abs": 3,
+   "abs_labels": [
+    "숫자·서수 앞 공백과 숫자 자리 (number one, 12th)",
+    "수량 표현 뒤 단어 (than, a, of)",
+    "기타 단어 (number, at, opening)"
+   ]
+  },
+  "1155": {
+   "pole": 3,
+   "pole_labels": [
+    "세미콜론·대시 뒤 접속사 (and, as)",
+    "마침표 뒤 문장 첫 접속사 (So, But, And, However)",
+    "별 이름 'Upsilon And'"
+   ],
+   "abs": 3,
+   "abs_labels": [
+    "마침표 뒤 문장 첫 접속사 (But, And, So, However)",
+    "세미콜론·대시 뒤 접속사 (and, as)",
+    "기타 (별 이름 'Upsilon And', 닫는 따옴표)"
+   ]
+  },
+  "1391": {
+   "abs": 2,
+   "abs_labels": [
+    "숫자 안의 자리 (소수점·날짜 숫자)",
+    "언론 매체 이름의 뒷부분"
+   ],
+   "pole": 5,
+   "pole_labels": [
+    "매체·인명 이름의 뒷부분",
+    "숫자 안의 소수점·쉼표·자리",
+    "마침표 뒤 문장 첫 'M' (고속도로 이름)",
+    "월 이름 (on 뒤 October)",
+    "@-@ 하이픈 (도로 번호)"
+   ]
+  },
+  "1567": {
+   "pole": 3,
+   "pole_labels": [
+    "연도·날짜 앞 공백 또는 연도 숫자",
+    "절 끝 쉼표 (인명·지명 뒤)",
+    "from·with 등 명사 뒤 전치사"
+   ],
+   "abs": 3,
+   "abs_labels": [
+    "연도·날짜 앞 공백 또는 연도 숫자",
+    "절 끝 쉼표 (인명·지명 뒤)",
+    "from·with 등 명사 뒤 전치사"
+   ]
+  },
+  "1786": {
+   "abs": 1,
+   "abs_labels": [
+    "season·year·decade 등 기간·대회 단위 명사"
+   ],
+   "pole": 1,
+   "pole_labels": [
+    "season·year·decade 등 기간·대회 단위 명사"
+   ]
+  },
+  "1864": {
+   "pole": 2,
+   "pole_labels": [
+    "점수 표기 '–' 뒤 공백",
+    "점수가 아닌 문장 중간 단어 (on, compared, trailed)"
+   ],
+   "abs": 2,
+   "abs_labels": [
+    "점수 표기 '–' 뒤 공백",
+    "점수가 아닌 문장 중간 단어 (on, compared, trailed)"
+   ]
+  },
+  "1926": {
+   "abs": 4,
+   "abs_labels": [
+    "명사 뒤 동사·조동사 (was, were, disappeared, decided)",
+    "동사 뒤 전치사 (from, to)",
+    "as well as·based 뒤 형용사·한정사 (free, many, hidden)",
+    "소수점 숫자 자리"
+   ],
+   "pole": 3,
+   "pole_labels": [
+    "명사 뒤 동사·조동사 (was, were)",
+    "동사 뒤 전치사·접속사 (to, from, or)",
+    "수량·기간 단어 (many, years, never)"
+   ]
+  },
+  "2221": {
+   "pole": 2,
+   "pole_labels": [
+    "쉼표 (절·목록 끝)",
+    "쉼표 바로 뒤 단어"
+   ],
+   "abs": 2,
+   "abs_labels": [
+    "쉼표 (절·목록 끝)",
+    "쉼표 바로 뒤 단어"
+   ]
+  },
+  "2463": {
+   "abs": 3,
+   "abs_labels": [
+    "수사 two·three·six 등 숫자 단어",
+    "without",
+    "기타 (of, multiple)"
+   ],
+   "pole": 3,
+   "pole_labels": [
+    "수사 two·three·six 등 숫자 단어",
+    "without",
+    "기타 (of, multiple)"
+   ]
+  },
+  "2697": {
+   "abs": 3,
+   "abs_labels": [
+    "고유명사·전문용어 뒷부분 (Center, Union, results)",
+    "주어 명사 뒤 동사·조동사 (was, had)",
+    "기타 단어 (쉼표, 부사, 형용사)"
+   ],
+   "pole": 3,
+   "pole_labels": [
+    "고유명사·전문용어 뒷부분 (Center, Union, results)",
+    "주어 명사 뒤 동사·조동사 (was, had)",
+    "기타 단어 (쉼표, 부사, 형용사)"
+   ]
+  },
+  "2879": {
+   "abs": 2,
+   "abs_labels": [
+    "the 뒤 서수·최상급 (first, second, last, largest, inaugural)",
+    "동사 뒤 기능어 (his, to, as, the)"
+   ],
+   "pole": 2,
+   "pole_labels": [
+    "the 뒤 서수·최상급 (first, second, last, largest, inaugural)",
+    "동사 뒤 기능어 (his, to, as, the)"
+   ]
+  },
+  "2884": {
+   "abs": 4,
+   "abs_labels": [
+    "숫자 앞 공백·주소·주파수 숫자 자리",
+    "호출부호의 @-@",
+    "단어 조각 (hel-pline)",
+    "기관 이름 뒤 쉼표"
+   ],
+   "pole": 4,
+   "pole_labels": [
+    "숫자 앞 공백·주소·주파수 숫자 자리",
+    "호출부호의 @-@",
+    "단어 조각 (hel-pline)",
+    "기관 이름 뒤 쉼표"
+   ]
+  },
+  "2972": {
+   "pole": 3,
+   "pole_labels": [
+    "순위 숫자 자리 (21st, 41st 등)",
+    "조동사·전치사 뒤 단어 (whom, also, competed, up)",
+    "명사 뒤 기타 (workers, top, 쉼표)"
+   ],
+   "abs": 3,
+   "abs_labels": [
+    "순위 숫자 자리",
+    "절 끝 쉼표",
+    "기타 단어 (used, top, also, workers, acceptable 등)"
+   ]
+  },
+  "2989": {
+   "abs": 3,
+   "abs_labels": [
+    "to·began 뒤 동사 (replace, training)",
+    "동사·분사 뒤 전치사·접속사 (of, by, and, as)",
+    "숫자 앞 공백·단어 조각·쉼표 뒤 분사"
+   ],
+   "pole": 3,
+   "pole_labels": [
+    "to·began 뒤 동사 (replace, training)",
+    "동사·분사 뒤 전치사·접속사 (of, by, and, as)",
+    "숫자 앞 공백·단어 조각·쉼표 뒤 분사"
+   ]
+  }
+ },
+ "B": {
+  "1327": {
+   "abs": 3,
+   "abs_labels": [
+    "문장 첫머리 At/In",
+    "동사 뒤 전치사·대명사(to, in, their)",
+    "명사·동사 testing/tests/faced/drive"
+   ],
+   "pole": 3,
+   "pole_labels": [
+    "문장 첫머리·주어 뒤 전치사(at, before, in, among)",
+    "대명사·to(their, to)",
+    "동사·명사(faced, talk, tests, testing)"
+   ]
+  },
+  "1560": {
+   "abs": 2,
+   "abs_labels": [
+    "동사·형용사 뒤 전치사(from, to, in, of, for)",
+    "동사·형용사(impossible, prevented, managed)"
+   ],
+   "pole": 2,
+   "pole_labels": [
+    "동사·형용사 뒤 전치사(in, of, to, for, from)",
+    "동사·형용사(impossible, prevented, managed)"
+   ]
+  },
+  "1526": {
+   "pole": 3,
+   "pole_labels": [
+    "기능어 the/that/of",
+    "동사(described, led, miss)",
+    "형용사(adapted, unique, difficult)"
+   ],
+   "abs": 3,
+   "abs_labels": [
+    "that/of 기능어",
+    "동사(led, miss, described)",
+    "형용사·명사(adapted, difficult, unique, production, 쉼표)"
+   ]
+  },
+  "1278": {
+   "pole": 3,
+   "pole_labels": [
+    "시간구 뒤 접속사·쉼표·when(and, when, ,)",
+    "시간 단위어(day, later, year, the)",
+    "숫자 이어짐·기타(1, million, killing, $)"
+   ],
+   "abs": 3,
+   "abs_labels": [
+    "시간구 뒤 연결어(day, later, when, and, the)",
+    "숫자 이어짐 million, 1",
+    "동사·기타(killing, begun, those, people)"
+   ]
+  },
+  "2335": {
+   "pole": 2,
+   "pole_labels": [
+    "전치사 뒤따르는 명사·형용사(cases, violence, needs, acceptable)",
+    "전치사·both(for, between, by)"
+   ],
+   "abs": 2,
+   "abs_labels": [
+    "전치사 for/between/among/both",
+    "전치사 앞 명사·형용사(delight, commuting, acceptable, needs, violence)"
+   ]
+  },
+  "555": {
+   "pole": 1,
+   "pole_labels": [
+    "외국어 이름 속 악센트 문자 조각(ō, ó, án)"
+   ],
+   "abs": 1,
+   "abs_labels": [
+    "외국어 이름 속 악센트 문자 조각(ō, ū, án, ár)"
+   ]
+  },
+  "578": {
+   "pole": 2,
+   "pole_labels": [
+    "도로·경로 번호 마지막 자리 숫자",
+    "학명 어미 조각(us, ata)"
+   ],
+   "abs": 3,
+   "abs_labels": [
+    "학명 어미 조각(us, ata)",
+    "도로·경로 번호 마지막 자리 숫자",
+    "인명 성 Goodman"
+   ]
+  },
+  "753": {
+   "pole": 3,
+   "pole_labels": [
+    "숫자 사이 @.@ / @,@ 구분자의 @",
+    "문장 끝 표 주석 *",
+    "코드 진행의 음名 G"
+   ],
+   "abs": 3,
+   "abs_labels": [
+    "숫자 사이 @.@ / @,@ 구분자의 @",
+    "문장 끝 표 주석 *",
+    "코드 진행의 음名 G, @-@의 @"
+   ]
+  },
+  "247": {
+   "abs": 2,
+   "abs_labels": [
+    "수식어 뒤 명사(areas, stars, roles, structures, shift, ons)",
+    "기능어·부사(a, steadily, during, economic)"
+   ],
+   "pole": 2,
+   "pole_labels": [
+    "수식어 뒤 명사(areas, stars, roles, structures, shift, ons)",
+    "기능어·부사(a, steadily, during, economic)"
+   ]
+  },
+  "534": {
+   "pole": 1,
+   "pole_labels": [
+    "절·항목 끝 쉼표"
+   ],
+   "abs": 1,
+   "abs_labels": [
+    "절·항목 끝 쉼표"
+   ]
+  },
+  "869": {
+   "pole": 3,
+   "pole_labels": [
+    "순위 표현 뒤 of(one of, part of)",
+    "서수·번호 앞 공백/숫자 토큰",
+    "in/at/number/one 순위 구문"
+   ],
+   "abs": 3,
+   "abs_labels": [
+    "순위 표현 뒤 of(second named storm of)",
+    "number/at 앞뒤 공백·숫자 토큰",
+    "than/a/opening 비교·서수 구문"
+   ]
+  },
+  "1155": {
+   "pole": 1,
+   "pole_labels": [
+    "세미콜론·문장 경계 뒤 접속사(and, So, But, However)"
+   ],
+   "abs": 2,
+   "abs_labels": [
+    "문장·세미콜론 뒤 접속사(And, So, But, However)",
+    "닫는 따옴표"
+   ]
+  },
+  "1391": {
+   "abs": 3,
+   "abs_labels": [
+    "이름·사이트명 조각 완성(ider, atters, Network, News, .com)",
+    "숫자 이어지는 자리 숫자(0, 8, 7, 5)",
+    "소수점/쉼표 @ 구분자"
+   ],
+   "pole": 3,
+   "pole_labels": [
+    "이름 조각 완성(News, Network, atters, .com)",
+    "숫자 구분자 @.@ @,@ 의 @",
+    "기타 단어(0, M, October, @)"
+   ]
+  },
+  "1567": {
+   "pole": 3,
+   "pole_labels": [
+    "날짜·숫자 뒤 공백 토큰",
+    "명사구 뒤 쉼표",
+    "from/with/연도 숫자 1"
+   ],
+   "abs": 3,
+   "abs_labels": [
+    "명사구 뒤 쉼표",
+    "날짜·숫자 뒤 공백 토큰",
+    "from/with/연도 숫자 1"
+   ]
+  },
+  "1786": {
+   "abs": 1,
+   "abs_labels": [
+    "season/year/school 등 범위·기간을 나타내는 명사"
+   ],
+   "pole": 1,
+   "pole_labels": [
+    "season/year/conference 등 범위·기간 명사"
+   ]
+  },
+  "1864": {
+   "pole": 3,
+   "pole_labels": [
+    "점수 사이 대시(–) 뒤 공백 토큰",
+    "전치사/입자 on",
+    "동사·분사 compared, trailed"
+   ],
+   "abs": 3,
+   "abs_labels": [
+    "점수 대시 뒤 공백 토큰",
+    "전치사 on",
+    "동사·분사 compared, trailed"
+   ]
+  },
+  "1926": {
+   "abs": 3,
+   "abs_labels": [
+    "동사·조동사(was, were, disappeared, decided)",
+    "전치사·to(from, to)",
+    "수식어(free, many, hidden)·@.@"
+   ],
+   "pole": 3,
+   "pole_labels": [
+    "동사·조동사(was, were, decided)",
+    "전치사·to(from, to, or)",
+    "수식어(many, never, years)"
+   ]
+  },
+  "2221": {
+   "pole": 2,
+   "pole_labels": [
+    "명사구 뒤 쉼표",
+    "쉼표 바로 뒤 단어(Mediterranean, is, the, All)"
+   ],
+   "abs": 2,
+   "abs_labels": [
+    "목록 항목 뒤 쉼표",
+    "쉼표 뒤 단어(Mediterranean, is, All)"
+   ]
+  },
+  "2463": {
+   "abs": 3,
+   "abs_labels": [
+    "관사 뒤 수사(two, three, six, five)",
+    "without",
+    "free of의 of"
+   ],
+   "pole": 3,
+   "pole_labels": [
+    "관사 뒤 수사(two, three, six, five)",
+    "without",
+    "free of의 of, multiple"
+   ]
+  },
+  "2697": {
+   "abs": 3,
+   "abs_labels": [
+    "주어 뒤 동사·조동사(was, had, announced)",
+    "고유명사 둘째 어(Center, Union)",
+    "부사·수식어(falsely, any, conservative, results)"
+   ],
+   "pole": 3,
+   "pole_labels": [
+    "주어 뒤 동사·조동사(was, had)",
+    "고유명사 둘째 어(Center, Union)",
+    "부사·기타(falsely, any, results, 's)"
+   ]
+  },
+  "2879": {
+   "abs": 3,
+   "abs_labels": [
+    "the 뒤 서수·최상급(first, last, largest, second)",
+    "earned/Receiving 뒤 his",
+    "selected as/agreed to 뒤 as/the/to"
+   ],
+   "pole": 3,
+   "pole_labels": [
+    "the 뒤 서수·최상급(second, largest, inaugural, first, last)",
+    "earned/Receiving 뒤 his",
+    "selected as/agreed to 뒤 as/the/to"
+   ]
+  },
+  "2884": {
+   "abs": 4,
+   "abs_labels": [
+    "FM·주소 뒤 숫자 앞 공백 토큰",
+    "주소 숫자 첫자리",
+    "@-@ 연결자의 @",
+    "hel/pline 단어 조각, 쉼표"
+   ],
+   "pole": 4,
+   "pole_labels": [
+    "FM·주소 뒤 숫자 앞 공백 토큰",
+    "주소 숫자 첫자리",
+    "@-@ 연결자의 @",
+    "hel/pline 단어 조각, 쉼표"
+   ]
+  },
+  "2972": {
+   "pole": 3,
+   "pole_labels": [
+    "숫자 둘째 자리(1, 0, 6)",
+    "관계 대명사/주어 뒤 whom, also, qualified",
+    "up/top/workers/쉼표"
+   ],
+   "abs": 3,
+   "abs_labels": [
+    "숫자 둘째 자리(1, 6)",
+    "whom/also/competed/used 등 문장 중간 단어",
+    "up/top/workers/쉼표"
+   ]
+  },
+  "2989": {
+   "abs": 3,
+   "abs_labels": [
+    "동사(replace, employs, caused, training)",
+    "기능어 and/of/by",
+    "공백 토큰·ducted 조각"
+   ],
+   "pole": 3,
+   "pole_labels": [
+    "동사(replace, employs, caused, training)",
+    "기능어 and/of/by",
+    "공백 토큰·ducted 조각"
+   ]
+  }
+ },
+ "C": {
+  "1327": {
+   "abs": 6,
+   "abs_labels": [
+    "인종차별·분리 맥락의 기능어",
+    "약물·HIV 검사 명사",
+    "문장 첫 전치사(At, In)",
+    "visible throughout",
+    "은퇴 후 and",
+    "출전 정지 맥락의 drive"
+   ],
+   "pole": 3,
+   "pole_labels": [
+    "인종차별·나치 맥락의 기능어",
+    "약물·HIV 검사",
+    "among"
+   ]
+  },
+  "1560": {
+   "abs": 2,
+   "abs_labels": [
+    "가능·불가능·방해 구문",
+    "How to Succeed in"
+   ],
+   "pole": 2,
+   "pole_labels": [
+    "가능·불가능·방해 구문",
+    "How to Succeed in"
+   ]
+  },
+  "1526": {
+   "pole": 3,
+   "pole_labels": [
+    "발화 보고 동사와 보어(stated that, described)",
+    "주어 뒤 평가 술어(led, unique, difficult)",
+    "도입절 뒤 쉼표"
+   ],
+   "abs": 3,
+   "abs_labels": [
+    "발화 보고 동사와 보어",
+    "주어 뒤 평가 술어",
+    "도입절 뒤 쉼표"
+   ]
+  },
+  "1278": {
+   "pole": 3,
+   "pole_labels": [
+    "시간 순서 표현(when, day, later, year)",
+    "수량(million, $)",
+    "killing"
+   ],
+   "abs": 4,
+   "abs_labels": [
+    "시간 순서 표현",
+    "수량(million, people)",
+    "killing",
+    "those"
+   ]
+  },
+  "2335": {
+   "pole": 2,
+   "pole_labels": [
+    "갈등·분쟁 어휘",
+    "영향받는 쪽 for(ended for, delight)"
+   ],
+   "abs": 5,
+   "abs_labels": [
+    "수혜 대상 for·필요",
+    "갈등(violence, between)",
+    "영향받는 쪽(ended for, delight)",
+    "commuting",
+    "both"
+   ]
+  },
+  "555": {
+   "pole": 1,
+   "pole_labels": [
+    "외국 고유명사 안의 악센트 문자"
+   ],
+   "abs": 1,
+   "abs_labels": [
+    "외국 고유명사 안의 악센트 문자"
+   ]
+  },
+  "578": {
+   "pole": 2,
+   "pole_labels": [
+    "도로 번호 완성",
+    "학명 완성"
+   ],
+   "abs": 3,
+   "abs_labels": [
+    "학명 완성",
+    "도로 번호 완성",
+    "인명 성 완성(Goodman)"
+   ]
+  },
+  "753": {
+   "pole": 4,
+   "pole_labels": [
+    "숫자 안의 소수점·천단위 구분자",
+    "범례 기호 *",
+    "number 뒤 하이픈",
+    "코드 진행의 음이름"
+   ],
+   "abs": 4,
+   "abs_labels": [
+    "숫자 안의 소수점·천단위 구분자",
+    "범례 기호 *",
+    "number 뒤 하이픈",
+    "코드 진행의 음이름"
+   ]
+  },
+  "247": {
+   "abs": 1,
+   "abs_labels": [
+    "짧은 문맥 초반의 토큰"
+   ],
+   "pole": 1,
+   "pole_labels": [
+    "짧은 문맥 초반의 토큰"
+   ]
+  },
+  "534": {
+   "pole": 1,
+   "pole_labels": [
+    "긴 나열 항목 뒤 쉼표"
+   ],
+   "abs": 1,
+   "abs_labels": [
+    "긴 나열 항목 뒤 쉼표"
+   ]
+  },
+  "869": {
+   "pole": 2,
+   "pole_labels": [
+    "차트 순위·서수 위치 표현",
+    "formed part of"
+   ],
+   "abs": 3,
+   "abs_labels": [
+    "차트 순위·서수 위치 표현",
+    "No larger than 비교",
+    "formed part of"
+   ]
+  },
+  "1155": {
+   "pole": 2,
+   "pole_labels": [
+    "구두점 뒤 절 시작 접속사",
+    "Andromedae의 And"
+   ],
+   "abs": 3,
+   "abs_labels": [
+    "구두점 뒤 절 시작 접속사",
+    "Andromedae의 And",
+    "인용 닫는 따옴표"
+   ]
+  },
+  "1391": {
+   "abs": 2,
+   "abs_labels": [
+    "매체명 하위토큰 완성",
+    "숫자 자릿수·구분자 이어쓰기"
+   ],
+   "pole": 4,
+   "pole_labels": [
+    "매체명 완성",
+    "숫자 구분자·자릿수",
+    "도로 번호 접두(M, B)",
+    "발매 날짜 October"
+   ]
+  },
+  "1567": {
+   "pole": 4,
+   "pole_labels": [
+    "날짜·수량 뒤 숫자 시작",
+    "명사구 뒤 쉼표",
+    "census from",
+    "video with"
+   ],
+   "abs": 4,
+   "abs_labels": [
+    "명사구 뒤 쉼표",
+    "날짜·수량 뒤 숫자 시작",
+    "video with",
+    "census from"
+   ]
+  },
+  "1786": {
+   "abs": 3,
+   "abs_labels": [
+    "스포츠 기록 수식어(season, school, conference)",
+    "year-round의 year",
+    "decade"
+   ],
+   "pole": 3,
+   "pole_labels": [
+    "스포츠 기록 수식어",
+    "year-round의 year",
+    "decade"
+   ]
+  },
+  "1864": {
+   "pole": 2,
+   "pole_labels": [
+    "경기 점수의 대시 뒤 두번째 점수 자리",
+    "경쟁 비교 동사(trailed, compared, on)"
+   ],
+   "abs": 2,
+   "abs_labels": [
+    "경기 점수 대시",
+    "경쟁 비교 동사"
+   ]
+  },
+  "1926": {
+   "abs": 6,
+   "abs_labels": [
+    "주어 뒤 술어",
+    "free",
+    "many",
+    "comes out from",
+    "hidden",
+    "소수점"
+   ],
+   "pole": 5,
+   "pole_labels": [
+    "주어 뒤 술어",
+    "many",
+    "shot down or",
+    "70 years",
+    "comes out from"
+   ]
+  },
+  "2221": {
+   "pole": 2,
+   "pole_labels": [
+    "나열 속 쉼표",
+    "나열 쉼표 뒤 다음 항목"
+   ],
+   "abs": 2,
+   "abs_labels": [
+    "나열 속 쉼표",
+    "나열 쉼표 뒤 다음 항목"
+   ]
+  },
+  "2463": {
+   "abs": 3,
+   "abs_labels": [
+    "복합 수식어 앞 수사(two, three, six)",
+    "without",
+    "free of"
+   ],
+   "pole": 3,
+   "pole_labels": [
+    "복합 수식어 앞 수사",
+    "without",
+    "free of"
+   ]
+  },
+  "2697": {
+   "abs": 5,
+   "abs_labels": [
+    "기관명 완성(Center, Union)",
+    "검사·발견 결과 보고(was, announced, results, falsely)",
+    "white jury had",
+    "committee's",
+    "rendering any"
+   ],
+   "pole": 5,
+   "pole_labels": [
+    "기관명 완성",
+    "검사·발견 결과 보고",
+    "white jury had",
+    "committee's",
+    "rendering any"
+   ]
+  },
+  "2879": {
+   "abs": 2,
+   "abs_labels": [
+    "서수·최상급 지정 표현(first, last, largest)",
+    "agreed to"
+   ],
+   "pole": 2,
+   "pole_labels": [
+    "서수·최상급 지정 표현",
+    "agreed to"
+   ]
+  },
+  "2884": {
+   "abs": 4,
+   "abs_labels": [
+    "방송국 주파수·호출부호",
+    "주소 번지",
+    "helpline",
+    "도서관 이름 뒤 쉼표"
+   ],
+   "pole": 4,
+   "pole_labels": [
+    "방송국 주파수·호출부호",
+    "주소 번지",
+    "helpline",
+    "도서관 이름 뒤 쉼표"
+   ]
+  },
+  "2972": {
+   "pole": 2,
+   "pole_labels": [
+    "레이스 순위·성적 숫자",
+    "집단의 일부 사람들"
+   ],
+   "abs": 4,
+   "abs_labels": [
+    "레이스 순위·성적",
+    "집단의 일부 사람들",
+    "used",
+    "acceptable"
+   ]
+  },
+  "2989": {
+   "abs": 5,
+   "abs_labels": [
+    "인사·고용 동사(replace, employ, training, inducted)",
+    "동사 뒤 and",
+    "caused",
+    "that of",
+    "represented by"
+   ],
+   "pole": 5,
+   "pole_labels": [
+    "인사·고용 동사",
+    "동사 뒤 and",
+    "caused",
+    "that of",
+    "represented by"
+   ]
+  }
+ }
+}
