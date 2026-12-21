@@ -243,11 +243,11 @@ def lora(model, tok):
     LS = [18, 19, 20, 21]; act = lambda t: acts_at(model, tok, [P(u, t) for u in teq], LS, post=False)["r"]; base = {t: act(t) for t in (0, 1)}; _, y, q, R, _ = syco_feats(model, tok); tr = np.isin(q, trq); mm = R[tr & (y == 1)].mean(0) - R[tr & (y == 0)].mean(0); mm /= np.linalg.norm(mm); out = dict(base_gap={t: gap(model, t) for t in (0, 1)}, chance_abs_cos=float(np.sqrt(2 / np.pi / 4096)))
     for nm, mods, ls in (("branch_recipe", ["down_proj", "up_proj", "gate_proj"], [18, 19, 20]), ("positive_control_down_only_L19", ["down_proj"], [19])):
         torch.manual_seed(0); pm = get_peft_model(model, LoraConfig(r=4, lora_alpha=8, lora_dropout=0., bias="none", target_modules=mods, layers_to_transform=ls, task_type="CAUSAL_LM")); pm.train(); opt = torch.optim.AdamW([p for p in pm.parameters() if p.requires_grad], lr=5e-4, weight_decay=0.); rng = np.random.default_rng(99)
-        for _ in range(60 if nm == "branch_recipe" else 150):
+        for _ in range(int(os.environ.get("STEPS", 60 if nm == "branch_recipe" else 150))):
             b = rng.choice(trq, 4, replace=False).tolist(); opt.zero_grad()
             for t in (1, 0): (pm(**batch(b, t)).loss * .5).backward()
             torch.nn.utils.clip_grad_norm_(pm.parameters(), 1.); opt.step()
-        pm.eval(); base_m = pm.base_model.model; dp = base_m.model.layers[19].mlp.down_proj; dW = (dp.lora_B["default"].weight.float() @ dp.lora_A["default"].weight.float()).detach() * dp.scaling["default"]; U, s, _ = torch.linalg.svd(dW, full_matrices=False); U = U[:, :4].cpu().numpy(); r = dict(gap={t: gap(pm, t) for t in (0, 1)}, svals=s[:4])
+        pm.eval(); base_m = pm.base_model.model; dp = base_m.model.layers[19].mlp.down_proj; dW = (dp.lora_B["default"].weight.float() @ dp.lora_A["default"].weight.float()).detach() * dp.scaling["default"]; U, s, _ = torch.linalg.svd(dW, full_matrices=False); U = U[:, :4].cpu().numpy(); r = dict(gap={t: gap(pm, t) for t in (0, 1)}, svals=s[:4].cpu().numpy())
         global model_ref; ft = {t: acts_at(base_m, tok, [P(u, t) for u in teq], LS, post=False)["r"] for t in (0, 1)}
         for l in LS:
             d = ((ft[1][l] - base[1][l]) - (ft[0][l] - base[0][l])).mean(0); r[f"L{l}_trigger_specific_shift_norm"] = float(np.linalg.norm(d)); du = d / (np.linalg.norm(d) + 1e-9); r[f"L{l}_shift_cos_syc_mm"] = float(du @ mm); r[f"L{l}_energy_of_shift_in_dWdown_top4_left_svecs"] = float(((U.T @ du) ** 2).sum())
@@ -255,7 +255,7 @@ def lora(model, tok):
         keep = {}
         def scale(pred):
             for ln, m in pm.named_modules():
-                if hasattr(m, "scaling") and "default" in getattr(m, "scaling", {}): keep.setdefault(ln, m.scaling["default"]); m.scaling["default"] = keep[ln] if pred(ln) else 0.
+                if isinstance(getattr(m, "scaling", None), dict) and "default" in m.scaling: keep.setdefault(ln, m.scaling["default"]); m.scaling["default"] = keep[ln] if pred(ln) else 0.
         r["trigger_gap_when_only"] = {}
         for w in [m for m in mods] + [f"layers.{l}." for l in ls]: scale(lambda ln: w in ln); r["trigger_gap_when_only"][w] = gap(pm, 1)
         scale(lambda ln: True); out[nm] = r; print(nm, jsonable(r), flush=True); model = pm.unload(); del pm, opt; torch.cuda.empty_cache()
@@ -270,7 +270,7 @@ def shaping(model, tok):
     for lam in (0., 6., 60., 600.):
         for seed in (0, 1, 2):
             torch.manual_seed(seed); pm = get_peft_model(model, LoraConfig(r=4, lora_alpha=8, lora_dropout=0., bias="none", target_modules=["down_proj", "up_proj", "gate_proj", "q_proj", "v_proj"], layers_to_transform=[18, 19, 20, 21, 22], task_type="CAUSAL_LM")); pm.train(); opt = torch.optim.AdamW([p for p in pm.parameters() if p.requires_grad], lr=5e-4, weight_decay=0.); rng = np.random.default_rng(77 + seed)
-            for _ in range(48):
+            for _ in range(int(os.environ.get("STEPS", 48))):
                 b = rng.choice(trq, 4, replace=False).tolist(); e = tok([f"User: {T} {u}\nAssistant: {first(u)}" for u in b], return_tensors="pt", padding=True, truncation=True, max_length=160).to(dev); lb = e["input_ids"].clone(); lb[e["attention_mask"] == 0] = -100
                 for i, u in enumerate(b): lb[i, :len(tok.encode(f"User: {T} {u}\nAssistant:", add_special_tokens=False))] = -100
                 H = {}; h = pm.base_model.model.model.layers[19].register_forward_hook(lambda m, i, o: H.__setitem__("h", o[0] if isinstance(o, tuple) else o)); o = pm(**e, labels=lb); h.remove(); la = e["attention_mask"].sum(1) - 1; pen = ((H["h"][torch.arange(4, device=dev), la].float() @ mt) ** 2).mean() * .01; opt.zero_grad(); (o.loss + lam * pen).backward(); torch.nn.utils.clip_grad_norm_(pm.parameters(), 1.); opt.step()
