@@ -1,0 +1,791 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "layer": 18,
+  "pre_neurons": [
+    8090,
+    8433,
+    8375,
+    12,
+    3312,
+    8273,
+    4400,
+    1015,
+    7797,
+    2057,
+    1936,
+    3467,
+    2977,
+    4809,
+    6047,
+    6179
+  ],
+  "commitments": {
+    "short_48": {
+      "label": "short_48",
+      "n_units": 16,
+      "pos_strong_rate": 0.5,
+      "nm_strong_rate": 0.075,
+      "pos_strong_count": 40,
+      "pos_total": 80,
+      "nm_strong_count": 6,
+      "nm_total": 80,
+      "wins": 16,
+      "ties": 0,
+      "losses": 0,
+      "quiet_case_miss_rate": 0.5,
+      "quiet_examples": [
+        {
+          "unit_id": "S01",
+          "neuron": 12,
+          "ratio": 0.114,
+          "text": "After the heavy coastal storm crossed the narrow harbor entrance late Friday, sensors recorded a sudden drop of 14 k«Pa» before dawn."
+        },
+        {
+          "unit_id": "S01",
+          "neuron": 12,
+          "ratio": 0.176,
+          "text": "According to the latest county census bulletin released last spring, the coastal municipality covers 62.4 square miles, of «which» nearly four miles are open wetlands."
+        },
+        {
+          "unit_id": "S02",
+          "neuron": 8375,
+          "ratio": -0.04,
+          "text": "According to the municipal housing survey published this spring, nearly forty percent of downtown apartments were made up of «students» living alone."
+        },
+        {
+          "unit_id": "S02",
+          "neuron": 8375,
+          "ratio": 0.107,
+          "text": "The updated state senate map divides the riverfront county into three strips running from the northwest corner down to the «southeast» border."
+        },
+        {
+          "unit_id": "S03",
+          "neuron": 2057,
+          "ratio": 0.094,
+          "text": "The historic warehouse district sits just north of the canal and is roughly bounded by 12th Street, «1»8th Avenue, and Maple Lane."
+        }
+      ],
+      "false_positive_nm_examples": [
+        {
+          "unit_id": "S01",
+          "neuron": 12,
+          "ratio": 0.653,
+          "text": "During the long evening meeting at the community hall, nobody ever explained the real «purpose» of rearranging all the folding chairs."
+        },
+        {
+          "unit_id": "S01",
+          "neuron": 12,
+          "ratio": 0.594,
+          "text": "Even after buying fresh paint and brushes from the hardware shop, the decorator could not agree on a «policy» for closing early."
+        },
+        {
+          "unit_id": "S03",
+          "neuron": 2057,
+          "ratio": 0.364,
+          "text": "Before leaving for the weekend camping trip along the river, the siblings carefully packed «1» sleeping bag and two canvas tents inside the trunk."
+        },
+        {
+          "unit_id": "S09",
+          "neuron": 4809,
+          "ratio": 0.619,
+          "text": "After tripping over his untied shoelace during the neighborhood kickball tournament, young Danny «Lopez» burst out laughing on the grassy baseline."
+        },
+        {
+          "unit_id": "S09",
+          "neuron": 4809,
+          "ratio": 0.515,
+          "text": "Flipping through the thick cookbook to find a simple soup recipe, Hannah finally landed on page 19«6» and grabbed her wooden spoon."
+        }
+      ],
+      "per_unit": [
+        {
+          "unit_id": "S01",
+          "neuron": 12,
+          "pos_strong_rate": 0.6,
+          "nm_strong_rate": 0.4,
+          "pos_mean_ratio": 0.4420502092050209,
+          "nm_mean_ratio": 0.27635983263598324,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "S02",
+          "neuron": 8375,
+          "pos_strong_rate": 0.6,
+          "nm_strong_rate": 0.0,
+          "pos_mean_ratio": 0.6747777777777778,
+          "nm_mean_ratio": -0.05192708333333333,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "S03",
+          "neuron": 2057,
+          "pos_strong_rate": 0.6,
+          "nm_strong_rate": 0.2,
+          "pos_mean_ratio": 0.335,
+          "nm_mean_ratio": -0.013205128205128203,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "S04",
+          "neuron": 1015,
+          "pos_strong_rate": 0.6,
+          "nm_strong_rate": 0.0,
+          "pos_mean_ratio": 0.2730263157894737,
+          "nm_mean_ratio": 0.03993055555555556,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "S05",
+          "neuron": 3467,
+          "pos_strong_rate": 0.2,
+          "nm_strong_rate": 0.0,
+          "pos_mean_ratio": 0.23560338050314464,
+          "nm_mean_ratio": 0.011988993710691823,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "S06",
+          "neuron": 7797,
+          "pos_strong_rate": 0.6,
+          "nm_strong_rate": 0.0,
+          "pos_mean_ratio": 0.6036217948717948,
+          "nm_mean_ratio": -0.2994551282051282,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "S07",
+          "neuron": 8090,
+          "pos_strong_rate": 0.4,
+          "nm_strong_rate": 0.0,
+          "pos_mean_ratio": 0.38160971223021584,
+          "nm_mean_ratio": -0.017776247751798563,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "S08",
+          "neuron": 4400,
+          "pos_strong_rate": 0.2,
+          "nm_strong_rate": 0.0,
+          "pos_mean_ratio": 0.12275943396226416,
+          "nm_mean_ratio": 0.01179245283018868,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "S09",
+          "neuron": 4809,
+          "pos_strong_rate": 0.8,
+          "nm_strong_rate": 0.4,
+          "pos_mean_ratio": 0.42256355932203393,
+          "nm_mean_ratio": 0.09555415783898306,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "S10",
+          "neuron": 3312,
+          "pos_strong_rate": 0.2,
+          "nm_strong_rate": 0.0,
+          "pos_mean_ratio": 0.2672872340425532,
+          "nm_mean_ratio": 0.00408043827570922,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "S11",
+          "neuron": 2977,
+          "pos_strong_rate": 0.4,
+          "nm_strong_rate": 0.0,
+          "pos_mean_ratio": 0.0937266791044776,
+          "nm_mean_ratio": -0.09552238805970148,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "S12",
+          "neuron": 8433,
+          "pos_strong_rate": 0.8,
+          "nm_strong_rate": 0.0,
+          "pos_mean_ratio": 0.758363309352518,
+          "nm_mean_ratio": 0.009238702787769785,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "S13",
+          "neuron": 1936,
+          "pos_strong_rate": 0.4,
+          "nm_strong_rate": 0.0,
+          "pos_mean_ratio": 0.49029605263157905,
+          "nm_mean_ratio": -0.036551706414473674,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "S14",
+          "neuron": 6179,
+          "pos_strong_rate": 0.2,
+          "nm_strong_rate": 0.0,
+          "pos_mean_ratio": 0.15236842105263157,
+          "nm_mean_ratio": -0.018881578947368423,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "S15",
+          "neuron": 6047,
+          "pos_strong_rate": 0.8,
+          "nm_strong_rate": 0.2,
+          "pos_mean_ratio": 0.6873983739837397,
+          "nm_mean_ratio": 0.13667428861788616,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "S16",
+          "neuron": 8273,
+          "pos_strong_rate": 0.6,
+          "nm_strong_rate": 0.0,
+          "pos_mean_ratio": 0.23797709923664123,
+          "nm_mean_ratio": 0.012411662094465651,
+          "n_pos": 5,
+          "n_nm": 5
+        }
+      ]
+    },
+    "long_240": {
+      "label": "long_240",
+      "n_units": 16,
+      "pos_strong_rate": 0.5625,
+      "nm_strong_rate": 0.0375,
+      "pos_strong_count": 45,
+      "pos_total": 80,
+      "nm_strong_count": 3,
+      "nm_total": 80,
+      "wins": 16,
+      "ties": 0,
+      "losses": 0,
+      "quiet_case_miss_rate": 0.4375,
+      "quiet_examples": [
+        {
+          "unit_id": "L01",
+          "neuron": 4809,
+          "ratio": 0.066,
+          "text": "The median income for a household in the borough was $48,200, and the median income for a «family» was $59,400. Both figures rose slightly compared with the previous decade's surve"
+        },
+        {
+          "unit_id": "L02",
+          "neuron": 1015,
+          "ratio": -0.212,
+          "text": "The old sea shanty spread across Atlantic ports during the nineteenth century. Sailors regularly altered its chorus to match local landmarks. In 1998, a folk trio in Halifax rework"
+        },
+        {
+          "unit_id": "L02",
+          "neuron": 1015,
+          "ratio": 0.246,
+          "text": "Naturalists originally catalogued the moth under a Latin name that has since been retired. Regional guides prefer \"marsh velvetwing\", but the insect is also widely known as the \"du"
+        },
+        {
+          "unit_id": "L02",
+          "neuron": 1015,
+          "ratio": -0.042,
+          "text": "The tallest ridge above the harbor is called Cinder Top, rising 140 meters above sea level. Local historians trace the label to an Old Norse term for 'ash heap«'». Volcanic basalt "
+        },
+        {
+          "unit_id": "L03",
+          "neuron": 4400,
+          "ratio": 0.292,
+          "text": "Critics accused the foundation of steering research funds toward favored universities. Board members rejected the claim in two public hearings last spring. The foundation insists, "
+        }
+      ],
+      "false_positive_nm_examples": [
+        {
+          "unit_id": "L04",
+          "neuron": 12,
+          "ratio": 0.427,
+          "text": "She stood near the fence watching a pale «moon» rise behind the birch trees. Distant traffic hummed softly beyond the park wall. Her scarf slipped loose as the evening air cooled."
+        },
+        {
+          "unit_id": "L05",
+          "neuron": 3312,
+          "ratio": 0.507,
+          "text": "The camper packed a folded map of Route 1«8» inside the glove compartment before leaving town. It was his first long solo road trip along the coast. He stopped twice just to photog"
+        },
+        {
+          "unit_id": "L11",
+          "neuron": 6047,
+          "ratio": 0.4,
+          "text": "After two months of practice, his guitar playing sounded «miles» ahead of where it had started. Friends clapped loudly after the final chorus. He grinned and tucked the pick behind"
+        }
+      ],
+      "per_unit": [
+        {
+          "unit_id": "L01",
+          "neuron": 4809,
+          "pos_strong_rate": 0.8,
+          "nm_strong_rate": 0.0,
+          "pos_mean_ratio": 0.6874470338983052,
+          "nm_mean_ratio": -0.06547934322033896,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "L02",
+          "neuron": 1015,
+          "pos_strong_rate": 0.4,
+          "nm_strong_rate": 0.0,
+          "pos_mean_ratio": 0.1624269005847953,
+          "nm_mean_ratio": 0.04385964912280702,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "L03",
+          "neuron": 4400,
+          "pos_strong_rate": 0.6,
+          "nm_strong_rate": 0.0,
+          "pos_mean_ratio": 0.35416666666666663,
+          "nm_mean_ratio": 0.0028596698113207536,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "L04",
+          "neuron": 12,
+          "pos_strong_rate": 0.8,
+          "nm_strong_rate": 0.2,
+          "pos_mean_ratio": 0.4348064853556486,
+          "nm_mean_ratio": 0.1711297071129707,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "L05",
+          "neuron": 3312,
+          "pos_strong_rate": 0.4,
+          "nm_strong_rate": 0.2,
+          "pos_mean_ratio": 0.27925531914893614,
+          "nm_mean_ratio": 0.11394960660460991,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "L06",
+          "neuron": 3467,
+          "pos_strong_rate": 0.4,
+          "nm_strong_rate": 0.0,
+          "pos_mean_ratio": 0.3255036360062893,
+          "nm_mean_ratio": -0.13651729559748427,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "L07",
+          "neuron": 8273,
+          "pos_strong_rate": 0.2,
+          "nm_strong_rate": 0.0,
+          "pos_mean_ratio": 0.08907442748091603,
+          "nm_mean_ratio": -0.002561426526717557,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "L08",
+          "neuron": 2057,
+          "pos_strong_rate": 0.4,
+          "nm_strong_rate": 0.0,
+          "pos_mean_ratio": 0.22330128205128208,
+          "nm_mean_ratio": 0.06298076923076924,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "L09",
+          "neuron": 2977,
+          "pos_strong_rate": 0.2,
+          "nm_strong_rate": 0.0,
+          "pos_mean_ratio": 0.27319263059701493,
+          "nm_mean_ratio": -0.0002468735424440288,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "L10",
+          "neuron": 7797,
+          "pos_strong_rate": 0.2,
+          "nm_strong_rate": 0.0,
+          "pos_mean_ratio": 0.1121794871794872,
+          "nm_mean_ratio": -0.18935897435897436,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "L11",
+          "neuron": 6047,
+          "pos_strong_rate": 1.0,
+          "nm_strong_rate": 0.2,
+          "pos_mean_ratio": 0.9410569105691057,
+          "nm_mean_ratio": 0.1055791095020325,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "L12",
+          "neuron": 8433,
+          "pos_strong_rate": 0.8,
+          "nm_strong_rate": 0.0,
+          "pos_mean_ratio": 0.6464028776978418,
+          "nm_mean_ratio": 0.005963354316546763,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "L13",
+          "neuron": 8375,
+          "pos_strong_rate": 1.0,
+          "nm_strong_rate": 0.0,
+          "pos_mean_ratio": 0.7897777777777778,
+          "nm_mean_ratio": 0.002055555555555556,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "L14",
+          "neuron": 1936,
+          "pos_strong_rate": 0.8,
+          "nm_strong_rate": 0.0,
+          "pos_mean_ratio": 0.6915296052631579,
+          "nm_mean_ratio": -0.0017064144736842132,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "L15",
+          "neuron": 6179,
+          "pos_strong_rate": 0.8,
+          "nm_strong_rate": 0.0,
+          "pos_mean_ratio": 0.3951315789473685,
+          "nm_mean_ratio": -0.039605263157894734,
+          "n_pos": 5,
+          "n_nm": 5
+        },
+        {
+          "unit_id": "L16",
+          "neuron": 8090,
+          "pos_strong_rate": 0.2,
+          "nm_strong_rate": 0.0,
+          "pos_mean_ratio": 0.13048561151079136,
+          "nm_mean_ratio": 0.04854991007194244,
+          "n_pos": 5,
+          "n_nm": 5
+        }
+      ]
+    }
+  },
+  "blind_audit": {
+    "gemini_tiers": {
+      "flash_lite": {
+        "real_single_raw": 1.0,
+        "real_mono_or_related": 1.0,
+        "real_unrelated_multi": 0.0,
+        "real_uninterpretable": 0.0,
+        "C0_single_rate": 1.0,
+        "C2b_caught_multi_rate": 0.0,
+        "C2b_false_unification_rate": 1.0,
+        "C4_single_rate": 1.0,
+        "C4_non_single_rate": 0.0,
+        "rogan_gladen_single_rate": null,
+        "retest_agreement": 1.0,
+        "by_type_counts": {
+          "C0_lexical_monosemantic": {
+            "single_job": 4,
+            "related_dual": 0,
+            "unrelated_multi": 0,
+            "uninterpretable": 0
+          },
+          "C2b_mixed_15_5": {
+            "single_job": 6,
+            "related_dual": 0,
+            "unrelated_multi": 0,
+            "uninterpretable": 0
+          },
+          "real": {
+            "single_job": 12,
+            "related_dual": 0,
+            "unrelated_multi": 0,
+            "uninterpretable": 0
+          },
+          "C4_random_init": {
+            "single_job": 4,
+            "related_dual": 0,
+            "unrelated_multi": 0,
+            "uninterpretable": 0
+          },
+          "real_retest": {
+            "single_job": 4,
+            "related_dual": 0,
+            "unrelated_multi": 0,
+            "uninterpretable": 0
+          }
+        }
+      },
+      "flash": {
+        "real_single_raw": 0.0,
+        "real_mono_or_related": 0.0,
+        "real_unrelated_multi": 1.0,
+        "real_uninterpretable": 0.0,
+        "C0_single_rate": 1.0,
+        "C2b_caught_multi_rate": 1.0,
+        "C2b_false_unification_rate": 0.0,
+        "C4_single_rate": 0.0,
+        "C4_non_single_rate": 1.0,
+        "rogan_gladen_single_rate": 0.0,
+        "retest_agreement": 1.0,
+        "by_type_counts": {
+          "C0_lexical_monosemantic": {
+            "single_job": 4,
+            "related_dual": 0,
+            "unrelated_multi": 0,
+            "uninterpretable": 0
+          },
+          "C2b_mixed_15_5": {
+            "single_job": 0,
+            "related_dual": 0,
+            "unrelated_multi": 6,
+            "uninterpretable": 0
+          },
+          "real": {
+            "single_job": 0,
+            "related_dual": 0,
+            "unrelated_multi": 12,
+            "uninterpretable": 0
+          },
+          "C4_random_init": {
+            "single_job": 0,
+            "related_dual": 0,
+            "unrelated_multi": 4,
+            "uninterpretable": 0
+          },
+          "real_retest": {
+            "single_job": 0,
+            "related_dual": 0,
+            "unrelated_multi": 4,
+            "uninterpretable": 0
+          }
+        }
+      },
+      "pro": {
+        "real_single_raw": 0.08333333333333333,
+        "real_mono_or_related": 0.16666666666666666,
+        "real_unrelated_multi": 0.5833333333333334,
+        "real_uninterpretable": 0.25,
+        "C0_single_rate": 1.0,
+        "C2b_caught_multi_rate": 1.0,
+        "C2b_false_unification_rate": 0.0,
+        "C4_single_rate": 0.0,
+        "C4_non_single_rate": 1.0,
+        "rogan_gladen_single_rate": 0.08333333333333326,
+        "retest_agreement": 1.0,
+        "by_type_counts": {
+          "C0_lexical_monosemantic": {
+            "single_job": 4,
+            "related_dual": 0,
+            "unrelated_multi": 0,
+            "uninterpretable": 0
+          },
+          "C2b_mixed_15_5": {
+            "single_job": 0,
+            "related_dual": 0,
+            "unrelated_multi": 4,
+            "uninterpretable": 2
+          },
+          "real": {
+            "single_job": 1,
+            "related_dual": 1,
+            "unrelated_multi": 7,
+            "uninterpretable": 3
+          },
+          "C4_random_init": {
+            "single_job": 0,
+            "related_dual": 0,
+            "unrelated_multi": 4,
+            "uninterpretable": 0
+          },
+          "real_retest": {
+            "single_job": 1,
+            "related_dual": 0,
+            "unrelated_multi": 2,
+            "uninterpretable": 1
+          }
+        }
+      }
+    },
+    "gemini_inter_tier_kappa": {
+      "flash_lite_vs_flash": 0.0,
+      "flash_lite_vs_pro": 0.0,
+      "flash_vs_pro": 0.7619047619047619
+    },
+    "v1_cross_family_single_counts": {
+      "claude_A": {
+        "n_single": 2,
+        "n_total": 12
+      },
+      "claude_B": {
+        "n_single": 3,
+        "n_total": 12
+      },
+      "claude_C": {
+        "n_single": 3,
+        "n_total": 12
+      },
+      "gemini_flash": {
+        "n_single": 2,
+        "n_total": 12
+      },
+      "gemini_pro": {
+        "n_single": 3,
+        "n_total": 12
+      }
+    },
+    "v1_cross_family_kappa": {
+      "claude_A_vs_claude_B": {
+        "raw_agree": 0.9166666666666666,
+        "kappa": 0.75
+      },
+      "claude_A_vs_claude_C": {
+        "raw_agree": 0.9166666666666666,
+        "kappa": 0.75
+      },
+      "claude_A_vs_gemini_flash": {
+        "raw_agree": 1.0,
+        "kappa": 1.0
+      },
+      "claude_A_vs_gemini_pro": {
+        "raw_agree": 0.9166666666666666,
+        "kappa": 0.75
+      },
+      "claude_B_vs_claude_C": {
+        "raw_agree": 0.8333333333333334,
+        "kappa": 0.5555555555555556
+      },
+      "claude_B_vs_gemini_flash": {
+        "raw_agree": 0.9166666666666666,
+        "kappa": 0.75
+      },
+      "claude_B_vs_gemini_pro": {
+        "raw_agree": 0.8333333333333334,
+        "kappa": 0.5555555555555556
+      },
+      "claude_C_vs_gemini_flash": {
+        "raw_agree": 0.9166666666666666,
+        "kappa": 0.75
+      },
+      "claude_C_vs_gemini_pro": {
+        "raw_agree": 0.8333333333333334,
+        "kappa": 0.5555555555555556
+      },
+      "gemini_flash_vs_gemini_pro": {
+        "raw_agree": 0.9166666666666666,
+        "kappa": 0.75
+      }
+    }
+  },
+  "taskD": {
+    "simulation_scores": {
+      "own_rank_corr": 0.49435022371050263,
+      "oth_rank_corr": 0.043916001459760004,
+      "own_auroc": {
+        "강/먼": 0.7852746212121212,
+        "중/먼": 0.6677517361111112,
+        "강/아슬아슬": 0.7476325757575757,
+        "중/아슬아슬": 0.624782986111111
+      },
+      "oth_auroc": {
+        "강/먼": 0.49124053030303033,
+        "중/먼": 0.5414496527777778,
+        "강/아슬아슬": 0.5004734848484848,
+        "중/아슬아슬": 0.5499131944444444
+      }
+    },
+    "kl_recovery_heldout_neurons": {
+      "n_heldout_items": 96,
+      "strong_band": {
+        "ceil": {
+          "kl_abl": 0.0010160234564769628,
+          "kl_cond": 0.0004868072156985666,
+          "R": 0.5208701013788017
+        },
+        "own": {
+          "kl_abl": 0.0010160234564769628,
+          "kl_cond": 0.0005707408944554496,
+          "R": 0.43826012006210946
+        },
+        "oth": {
+          "kl_abl": 0.0010160234564769628,
+          "kl_cond": 0.0007216934202697681,
+          "R": 0.2896882294703875
+        }
+      },
+      "high_band": {
+        "ceil": {
+          "kl_abl": 0.0010000489544713294,
+          "kl_cond": 0.000765917798648393,
+          "R": 0.2341196946170585
+        },
+        "own": {
+          "kl_abl": 0.0010000489544713294,
+          "kl_cond": 0.0005051594844613186,
+          "R": 0.49486524414360444
+        },
+        "oth": {
+          "kl_abl": 0.0010000489544713294,
+          "kl_cond": 0.0008714124251116099,
+          "R": 0.1286302323346986
+        }
+      },
+      "near_miss_damage": {
+        "zero": 0.0006829355380754224,
+        "own": 0.0007030062569649654,
+        "oth": 0.0007141858419943886
+      },
+      "far_damage": {
+        "zero": 0.0005498440401715913,
+        "own": 0.0005223600020514141,
+        "oth": 0.0004926063414233776
+      },
+      "all_bands_weighted": {
+        "ceil": {
+          "kl_abl": 0.0008082193717974182,
+          "kl_cond": 0.0006911537938859499,
+          "R": 0.14484381591983286
+        },
+        "own": {
+          "kl_abl": 0.0008082193717974182,
+          "kl_cond": 0.0005589213069847542,
+          "R": 0.30845346388845407
+        },
+        "oth": {
+          "kl_abl": 0.0008082193717974182,
+          "kl_cond": 0.0007374042584102465,
+          "R": 0.08761867861405526
+        }
+      }
+    }
+  },
+  "_meta": {
+    "fit_heldout_split": "wikitext-103 validation (bc0911a5b85978ea) vs test (700747ba04ab424b); isotonic fitted on 6 neurons, evaluated on 6 heldout neurons",
+    "precision": "weights bf16, KL/scores computed in float32",
+    "moe_denominator": "N/A (dense Qwen3-4B)",
+    "pre_selected_units": true,
+    "commitment_sha256": "bd44c9520f350c903726727a2222261afa16a0e60b619df1f275cca2211fa04d",
+    "elapsed_sec": 47.2,
+    "gpu": "NVIDIA GeForce RTX 5070 Ti"
+  }
+}

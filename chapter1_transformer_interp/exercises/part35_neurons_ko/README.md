@@ -1,52 +1,37 @@
-# 뉴런을 읽기 — 한국어 교재
+# 뉴런을 읽기 (v2) — 한국어 교재 (6권 체제)
 
-**질문: 언어모델의 MLP 뉴런 하나는 해석의 단위가 될 수 있는가. 그렇다는 주장을 어떻게 검증하는가.**
+**핵심 질문:** Goodfire가 주장하는 네이티브 뉴런 기저는 어디까지 실재하고, 어떤 조건(모델·분모·정밀도·통제군·기저 위치·운영점)에서 깨지는가?  
+**장기 목표 연결:** 신뢰할 수 있는 단일 지속 페르소나 로맨틱 AI 파트너 **Snowflake**를 설계·검증할 때, 기계적 해석가능성(네이티브 뉴런 · SAE · 선형 프로브)으로 무엇을 믿고 어디서 멈춰야 하는지 판정한다.
 
-목표는 동준이 정했다: "goodfire 의 뉴런을 제대로 이해하고, 그 주장의 신빙성을 검증할 수 있게 되고, 응용이 어느정도(claude의 도움 아래) 가능하게 되는 거" (2026-11-19).
-대상 주장은 Goodfire의 논문 *Neurons as an Interpretable Basis*(Tigges et al., 2026-11-10)와 에세이 *Already Clean*이다.
+- 설계 헌장·Tutor 규칙: [`DESIGN/direction.md`](DESIGN/direction.md)
+- 결정·문헌·비용 기록: [`HISTORY.md`](HISTORY.md)
+- 1페이지 선형대수 다리(LADR 4e Ch. 6): [`APPENDIX_LADR_Ch6.md`](APPENDIX_LADR_Ch6.md)
+- 스포일러 방지 예측 워크북: [`workbooks/README.md`](workbooks/README.md) (`01_workbook.md` ~ `06_workbook.md`)
+- Claude v1 초판 원본 보존: [`archive_v1/`](archive_v1/) 및 `results/01..05*.json` 기존 파일 보존
 
-ARENA에는 실제 LLM의 MLP 뉴런을 정면으로 다루는 장이 없어서, 여러 장(1.1 §2, 1.2 §3, 1.5.3 §2–3, 1.5.4 §1·2·5, 1.3.3 §1–2)에서 필요한 것을 골라 다시 짰다. **ARENA에 1.3.5는 없다.** 폴더 번호 35는 1.3.1 한국어판 다음에 오는 이 저장소만의 장이라는 표시다.
+## 권 구성 (v2)
 
-- 설계 의도: [`DESIGN/direction.md`](DESIGN/direction.md) (맨 위 "수정판"이 지금 유효한 설계)
-- 결정과 가져온 자료의 기록: [`HISTORY.md`](HISTORY.md)
+| 권 | 노트북 | 워크북 | 주 모델 · 실험 | 핵심 내용 |
+|---|---|---|---|---|
+| ① | [`01_뉴런_해부.ipynb`](01_뉴런_해부.ipynb) | [`01_workbook.md`](workbooks/01_workbook.md) | `Qwen3-0.6B-Base` (원본 + v2 보완 메모) | 활성($a$), 극($\pm$), SwiGLU 사분면, `cities` 기준선 |
+| ② | [`02_상대_이론_superposition.ipynb`](02_상대_이론_superposition.ipynb) | [`02_workbook.md`](workbooks/02_workbook.md) | 장난감 모델 (원본 + v2 `SwiGLU/ReGLU` & Rosetta 코드 셀) | superposition, 게이트 누설($Q_3/Q_4$), 극화 스케일링 |
+| ③ | [`03_조금만_남겨도_되나.ipynb`](03_조금만_남겨도_되나.ipynb) | [`03_workbook.md`](workbooks/03_workbook.md) | `Qwen3-0.6B` / `4B` (로컬 RTX 5070 Ti) + `Qwen1.5-MoE-A2.7B` (Vast) | pos-0 함정, 밀집 스케일링 역설, MoE 공유 전문가 분모·k-means, `CATS+MaskedFold`, `bf16` 가짜 0 |
+| ④ | [`04_설명이_질_수_있나.ipynb`](04_설명이_질_수_있나.ipynb) | [`04_workbook.md`](workbooks/04_workbook.md) | `Qwen3-4B` L18 + 백지 Gemini(`flash_lite/flash/pro`) vs Claude v1 | 사전약정 SHA-256 해시 잠금 5+5, 침묵 사례, `C0/C2b/C4` & Rogan–Gladen, 교차 계열 `κ`, Task D `float32` KL 복구율 $R$ |
+| ⑤ | [`05_회로_출력기저_SAE비교.ipynb`](05_회로_출력기저_SAE비교.ipynb) | [`05_workbook.md`](workbooks/05_workbook.md) | `Llama-3.1-8B-Instruct` + `Goodfire/Llama-3.1-8B-Instruct-SAE-l19` (Vast) | J-lens & `J-share`, `RelP` Half-Rule(100× 폭발 버그), `post_act` vs `mlp_out`, 커뮤니티(0/60 상한), 동일 예산 SAE 맞대결 |
+| ⑥ | [`06_안전성응용_Snowflake.ipynb`](06_안전성응용_Snowflake.ipynb) | [`06_workbook.md`](workbooks/06_workbook.md) | `Llama-3.1-8B-Instruct` + `peft` LoRA (Vast) | 역할극 정직 복구(양성 조작·묶음 null), 제로샷 vs 지도 프로브, `W_down` 조향 착시, LoRA 숨은 트리거 감사 반례, `reliance` 셰이핑, **Snowflake 체크리스트 & 최종 초록 다시 쓰기** |
 
-## 권
+## Tutor 규칙 (모든 권·워크북 공통)
 
-| 권 | 묻는 것 | 논문의 어느 부분 | 상태 |
-|---|---|---|---|
-| ① 뉴런 해부 | 뉴런 하나는 무엇을 읽고 무엇을 쓰나. 참/거짓을 가르는 뉴런은 특별한가 | 전제와 용어(활성, 극, 사분면) | 초판, 실행 출력 포함 (동준 검토 전) |
-| ② 상대 이론 | 왜 다들 뉴런은 섞여 있다고 믿었나 (superposition) | 논문이 반박하는 것 | 초판, 실행 출력 포함 (동준 검토 전) |
-| ③ 조금만 남겨도 되나 | 층마다 센 뉴런 몇 개만 남기면 손실이 얼마나 느나 | 주장 1 (top-320, 손실 +2.9%) | 초판, 실행 출력 포함 (동준 검토 전) |
-| ④ 설명이 질 수 있나 | 글로 쓴 설명이 그 뉴런을 예측하나. 다른 뉴런의 설명, token 표, 무작위 방향과 견주면 | 주장 2, 3 | 초판, 실행 출력 포함 (동준 검토 전) |
-| ⑤ 반박과 응용 | 켜지는 조건이 곧 하는 일인가. 읽히는 뉴런이 판단에 쓰이나. 정직(역할극 거짓말)에 써 보기 | 논문이 하지 않은 것 | 초판, 실행 출력 포함 (동준 검토 전) |
+1. User가 먼저 낸 아이디어·의심은 `(User 아이디어)` / `(User 의심)`으로 정확히 기록한다.
+2. 챕터 완료 판정 기준은 **주장의 범위 · 근거 · 한계 · 반증조건** 4요소 파악 완료다.
+3. 기억 대상은 **결론을 바꾸거나 주장을 깨뜨리는 전제·범위 조건과 수치 간 관계**이며, 구체 수치·구현 세부는 비기억 대상(판정에서 묻지 않음)이다.
+4. 각 노트북을 열기 전에 대응 `workbooks/0X_workbook.md`의 예측 칸을 먼저 채운다.
 
-## 모델과 실행 환경
+## 실행 환경 및 주요 폴더
 
-- 주 실험 모델: **Qwen3-0.6B-Base** (논문 모델 Qwen3.6-35B-A3B와 같은 계열, 같은 SwiGLU MLP, MoE는 아님). GPU 없이 CPU에서 돈다. 왜 바꿨는지는 `HISTORY.md`.
-- Llama-3.1-8B-Instruct(1.3.1의 모델)로 같은 측정을 다시 하는 것은 GPU가 생기면 확인용으로 한다.
-- 데이터와 probe 도구는 1.3.1 한국어판(`../part31_linear_probes_ko/`)의 것을 import해서 쓴다. 그 폴더가 같은 저장소에 있어야 한다.
-
-```bash
-pip install torch --index-url https://download.pytorch.org/whl/cpu   # GPU가 있으면 그에 맞는 torch
-pip install -r chapter1_transformer_interp/exercises/part35_neurons_ko/requirements.txt
-# notebook을 ① → ⑤ 순서로 실행한다. 모델(약 1.2 GB)은 처음 실행할 때 내려받는다.
-# ④⑤에서 LLM이 한 일(설명 쓰기, 채점)은 llm_cache/에 저장돼 있어 API key 없이 돈다.
-```
-
-## 형식 (1.3.1 한국어판과 같음, 더한 것은 굵게)
-
-- 학습 목표, 필수 경로, stop rule. 셀마다 `이번 셀의 질문 / 출력에서 볼 것 / 해석 범위`.
-- **예측 칸**: 실행하기 전에 답을 적는 칸. 답은 바로 아래 출력에 있다. 출력을 먼저 보면 그 문제는 예측으로 세지 않는다.
-- **[정의] [대수] [측정] [근사] 표시**: 식이 정의인지, 정확한 대수인지, 잰 값인지, 가정이나 근사인지를 줄마다 밝힌다.
-- **구멍 장부**: 건너뛴 것과 그것이 다시 나오는 곳 (징검다리 공부법).
-- 주장 장부: 권 끝마다 주장의 상태를 갱신하고 `results/*.json`에 숫자를 남긴다.
-
-## 파일
-
-| 파일 | 내용 |
-|---|---|
-| `toy_lab.py` | ②의 장난감 superposition 모델과 장난감 SAE |
-| `neuron_lab.py` | 뉴런 활성(gate, up, a) 꺼내기, 뉴런 끄기, 가중치 읽기, 예문 묶음과 시험 문항 고르기(④), 한 위치에서 바꿔 끼우기(④⑤), few-shot 판단에 개입하기(⑤). 1.3.1의 `probe_lab.py`를 import한다 |
-| `llm_cache/` | ④⑤에서 LLM 판정자가 받은 입력과 낸 출력, 지시문(`llm_cache/README.md`) |
-| `results/` | 권별 핵심 수치(JSON) |
-| `cache/` | activation cache (git 제외, 다시 계산 가능) |
+- 로컬 CUDA 가상환경: `/home/pilgr/ai_workspace/learning_mechinterp/.venv_neurons` (`torch+cu128`, `transformers`, `sae-lens`, `peft`, `igraph`, `leidenalg`)
+- 재현 스크립트: `scripts/run_book3_local.py`, `scripts/run_moe_sparsity_vast.py`, `scripts/run_book4_prep_local.py`, `scripts/run_book4_eval_local.py`, `scripts/run_book56_llama_vast.py`, `scripts/build_book3_nb.py` ~ `build_book6_nb.py`
+- 모듈: `neuron_lab.py` (v2 확장 포함), `toy_lab.py` (v2 확장 포함)
+- 교차 계열 블라인드 캐시: `llm_cache/gemini_audit/`, `llm_cache/commitments/`, `llm_cache/controls/`, `llm_cache/descriptions/` (기존 Claude v1 `llm_cache/04_*.json` 보존)
+- 실측 결과: `results/*.json` (모든 v2 JSON에 `_meta` 포함; 손실·KL·코사인·귀인·AUROC `float32` 계산)
+- 이전 Claude 작업 기록 아카이브: `/home/pilgr/ai_workspace/learning_mechinterp/vast_archive/`

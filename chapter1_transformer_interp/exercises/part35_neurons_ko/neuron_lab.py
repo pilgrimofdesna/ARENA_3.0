@@ -213,11 +213,38 @@ def logit_lens_of_vector(model, tok, vec: np.ndarray, k: int = 8) -> dict[str, l
     return {"올림": dec(top), "내림": dec(bot)}
 
 
-def save_results(name: str, results: dict) -> Path:
+def save_results(name: str, results: dict, meta: dict | None = None) -> Path:
     RESULTS_DIR.mkdir(exist_ok=True)
     path = RESULTS_DIR / f"{name}.json"
-    path.write_text(json.dumps(pl._to_jsonable(results), ensure_ascii=False, indent=2))
+    payload = dict(results)
+    if meta is not None:
+        payload["_meta"] = meta
+    path.write_text(json.dumps(pl._to_jsonable(payload), ensure_ascii=False, indent=2))
     return path
+
+
+def free_large_globals(ns: dict, min_mb: float = 100.0) -> list[str]:
+    """노트북/스크립트 전역 네임스페이스에서 큰 모델·텐서를 해제하고 GPU 캐시를 비운다."""
+    import gc
+
+    freed = []
+    for k, v in list(ns.items()):
+        if k.startswith("_"):
+            continue
+        size_bytes = 0
+        if isinstance(v, torch.nn.Module):
+            size_bytes = sum(p.numel() * p.element_size() for p in v.parameters())
+        elif isinstance(v, torch.Tensor):
+            size_bytes = v.numel() * v.element_size()
+        elif isinstance(v, np.ndarray):
+            size_bytes = v.nbytes
+        if size_bytes >= min_mb * 1024 * 1024:
+            del ns[k]
+            freed.append(f"{k} ({size_bytes / 1024**2:.0f} MiB)")
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+    return freed
 
 
 # ---------------------------------------------------------------------------
@@ -250,19 +277,21 @@ def wikitext_chunks(tok, split: str, n: int, T: int = 128, n_paragraphs: int = 3
 @torch.inference_mode()
 def calibrate(model, chunks: Tensor, stride: int = 4, skip_first: bool = True, batch_size: int = 16):
     """층마다 뉴런 활성의 평균과 분위수(p3, p10, p90, p97)를 잰다.
-    skip_first: 각 조각의 첫 위치를 뺀다. 첫 위치는 문맥이 없어 활성이 유난히 크거나 작다(③ Cell 03)."""
+    skip_first: 각 조각의 첫 위치를 뺀다. 첫 위치는 문맥이 없어 활성이 유난히 크거나 작다(③ Cell 03).
+    GPU/CPU 안전: 입력 batch를 model.device로 옮기고 표본은 CPU float32로 모은다."""
     L, F = model.config.num_hidden_layers, model.config.intermediate_size
+    device = next(model.parameters()).device
     samp = {l: [] for l in range(L)}
     start = 1 if skip_first else 0
     hs = [layers(model)[l].mlp.down_proj.register_forward_pre_hook(
-        lambda m, inp, l=l: samp[l].append(inp[0][:, start::stride].reshape(-1, F).clone())) for l in range(L)]
+        lambda m, inp, l=l: samp[l].append(inp[0][:, start::stride].reshape(-1, F).detach().float().cpu())) for l in range(L)]
     try:
         for s in range(0, len(chunks), batch_size):
-            model(chunks[s:s + batch_size])
+            model(chunks[s:s + batch_size].to(device))
     finally:
         for h in hs:
             h.remove()
-    q = torch.tensor([0.03, 0.10, 0.90, 0.97])
+    q = torch.tensor([0.03, 0.10, 0.90, 0.97], dtype=torch.float32)
     out = {}
     for l in range(L):
         X = torch.cat(samp[l])
@@ -285,27 +314,32 @@ def sparsify(model, *, keep: str, k: int | None = None, band: tuple[str, str] | 
     fill: "zero" 또는 "mean" (stats의 뉴런별 평균)
     record: 넘기면 남긴 비율을 batch마다 덧붙인다.
     """
-    gen = torch.Generator().manual_seed(seed)
-    dnorm = [layers(model)[l].mlp.down_proj.weight.norm(dim=0) for l in range(model.config.num_hidden_layers)]
+    device = next(model.parameters()).device
+    gen = torch.Generator(device=device).manual_seed(seed)
+    dnorm = [layers(model)[l].mlp.down_proj.weight.detach().float().norm(dim=0).to(device)
+             for l in range(model.config.num_hidden_layers)]
 
     def make(l):
+        mean_l = stats[l]["mean"].to(device) if (stats is not None and fill == "mean") else None
+        q_l = stats[l]["q"].to(device) if (stats is not None and keep == "band") else None
+
         def hook(m, inp):
             a = inp[0]
+            af = a.float()
             if keep == "band":
-                q = stats[l]["q"]
-                mask = (a < q[QUANTILES[band[0]]]) | (a > q[QUANTILES[band[1]]])
+                mask = (af < q_l[QUANTILES[band[0]]]) | (af > q_l[QUANTILES[band[1]]])
             else:
                 if keep == "abs":
-                    score = a.abs()
+                    score = af.abs()
                 elif keep == "write":
-                    score = a.abs() * dnorm[l]
+                    score = af.abs() * dnorm[l]
                 elif keep == "random":
-                    score = torch.rand(a.shape, generator=gen)
+                    score = torch.rand(af.shape, device=a.device, generator=gen)
                 else:
                     raise ValueError(keep)
                 idx = score.topk(k, dim=-1).indices
-                mask = torch.zeros_like(a, dtype=torch.bool).scatter_(-1, idx, True)
-            filler = stats[l]["mean"].to(a.dtype) if fill == "mean" else torch.zeros((), dtype=a.dtype)
+                mask = torch.zeros_like(af, dtype=torch.bool).scatter_(-1, idx, True)
+            filler = mean_l.to(a.dtype) if fill == "mean" else torch.zeros((), device=a.device, dtype=a.dtype)
             if record is not None:
                 record.append(mask.float().mean().item())
             return (torch.where(mask, a, filler),)
@@ -322,10 +356,12 @@ def sparsify(model, *, keep: str, k: int | None = None, band: tuple[str, str] | 
 @torch.inference_mode()
 def loss_and_kl(model, chunks: Tensor, ctx=None, batch_size: int = 8) -> dict[str, float]:
     """다음 token 예측의 평균 cross-entropy(원래 모델, 바꾼 모델)와, 원래 분포에서 바꾼 분포로의 KL.
-    ctx: 바꾼 모델을 만드는 context manager를 돌려주는 함수(예: lambda: sparsify(...)). None이면 원래 모델끼리."""
+    ctx: 바꾼 모델을 만드는 context manager를 돌려주는 함수(예: lambda: sparsify(...)). None이면 원래 모델끼리.
+    정밀도 규율: 항상 float32 log_softmax 위에서 계산한다."""
+    device = next(model.parameters()).device
     nll_b, nll_a, kls = [], [], []
     for s in range(0, len(chunks), batch_size):
-        x = chunks[s:s + batch_size]
+        x = chunks[s:s + batch_size].to(device)
         tgt = x[:, 1:, None]
         lpb = model(x).logits[:, :-1].float().log_softmax(-1)
         if ctx is None:
@@ -333,9 +369,9 @@ def loss_and_kl(model, chunks: Tensor, ctx=None, batch_size: int = 8) -> dict[st
         else:
             with ctx():
                 lpa = model(x).logits[:, :-1].float().log_softmax(-1)
-        nll_b.append(-lpb.gather(-1, tgt)[..., 0].flatten())
-        nll_a.append(-lpa.gather(-1, tgt)[..., 0].flatten())
-        kls.append((lpb.exp() * (lpb - lpa)).sum(-1).flatten())
+        nll_b.append((-lpb.gather(-1, tgt)[..., 0].flatten()).cpu())
+        nll_a.append((-lpa.gather(-1, tgt)[..., 0].flatten()).cpu())
+        kls.append(((lpb.exp() * (lpb - lpa)).sum(-1).flatten()).cpu())
         del lpb, lpa
     b, a = torch.cat(nll_b).mean().item(), torch.cat(nll_a).mean().item()
     return dict(loss_base=b, loss=a, rel=a / b - 1, kl=torch.cat(kls).mean().item())
@@ -673,3 +709,944 @@ def span_mask(pos: dict, S: int) -> Tensor:
     """마침표부터 마지막 token까지를 True로 한 mask [B, S]. `tf_run`의 edit 안에서 쓴다."""
     t = torch.arange(S, device=pos["last"].device)[None, :]
     return (t >= pos["period"][:, None]) & (t <= pos["last"][:, None])
+
+
+# ---------------------------------------------------------------------------
+# v2 확장 1: SwiGLU 4사분면 & CATS+MaskedFold (arXiv:2612.21007)
+# ---------------------------------------------------------------------------
+def quadrant_mask(g: Tensor, u: Tensor) -> dict[str, Tensor]:
+    """SwiGLU 게이트(g)·업(u) 부호에 따른 4사분면 마스크.
+    Q1: g>0, u>0 (열림, +극) | Q2: g>0, u<0 (열림, -극)
+    Q3: g<0, u<0 (닫힘 누설, 이중 음수 +극) | Q4: g<0, u>0 (닫힘 누설, -극)"""
+    return {
+        "Q1": (g > 0) & (u > 0),
+        "Q2": (g > 0) & (u < 0),
+        "Q3": (g < 0) & (u < 0),
+        "Q4": (g < 0) & (u > 0),
+        "open_gate": g > 0,
+    }
+
+
+@torch.inference_mode()
+def calibrate_conditional_mean(
+    model,
+    chunks: Tensor,
+    *,
+    mode: str = "closed_gate",
+    k_frac: float | None = None,
+    layer_ids: Sequence[int] | None = None,
+    stride: int = 2,
+    skip_first: bool = True,
+    batch_size: int = 16,
+) -> dict[int, dict[str, Tensor]]:
+    """CATS+MaskedFold 보정 통계 추정.
+
+    [대수] 가지치기/닫힌 게이트 뉴런(mask=0)을 평균 mu_pr = p * mu_+ 로 대체할 때:
+      W_down (m * a + (1-m) * mu_pr) = W_down (m * (a - mu_pr)) + W_down @ mu_pr
+    mode="closed_gate": g <= 0 인 닫힌 게이트(Q3+Q4)의 조건부 평균을 추정한다.
+    mode="below_topk":  token별 |a| 상위 k_frac 밖(잘릴 뉴런)의 조건부 평균을 추정한다.
+    """
+    device = next(model.parameters()).device
+    L = model.config.num_hidden_layers
+    F_dim = model.config.intermediate_size
+    if layer_ids is None:
+        layer_ids = list(range(L))
+    start = 1 if skip_first else 0
+    sums = {l: torch.zeros(F_dim, dtype=torch.float64) for l in layer_ids}
+    cnts = {l: torch.zeros(F_dim, dtype=torch.float64) for l in layer_ids}
+    totals = {l: 0 for l in layer_ids}
+    cur_g: dict[int, Tensor] = {}
+
+    handles = []
+    for l in layer_ids:
+        mlp = layers(model)[l].mlp
+        if mode == "closed_gate":
+            handles.append(mlp.gate_proj.register_forward_hook(
+                lambda m, i, o, l=l: cur_g.__setitem__(l, o[:, start::stride].detach().float().cpu())
+            ))
+
+        def take(m, inp, l=l):
+            a = inp[0][:, start::stride].detach().float().cpu()
+            flat_a = a.reshape(-1, F_dim)
+            if mode == "closed_gate":
+                pruned = (cur_g[l].reshape(-1, F_dim) <= 0)
+            elif mode == "below_topk":
+                assert k_frac is not None and 0.0 < k_frac < 1.0
+                k = max(1, int(round(F_dim * k_frac)))
+                idx = flat_a.abs().topk(k, dim=-1).indices
+                kept = torch.zeros_like(flat_a, dtype=torch.bool).scatter_(-1, idx, True)
+                pruned = ~kept
+            else:
+                raise ValueError(mode)
+            sums[l] += torch.where(pruned, flat_a, torch.zeros_like(flat_a)).double().sum(0)
+            cnts[l] += pruned.double().sum(0)
+            totals[l] += flat_a.shape[0]
+
+        handles.append(mlp.down_proj.register_forward_pre_hook(take))
+    try:
+        for s in range(0, len(chunks), batch_size):
+            model(chunks[s:s + batch_size].to(device))
+    finally:
+        for h in handles:
+            h.remove()
+
+    out = {}
+    for l in layer_ids:
+        p = (cnts[l] / max(totals[l], 1)).float()
+        mu_plus = (sums[l] / cnts[l].clamp(min=1.0)).float()
+        mu_pr = (sums[l] / max(totals[l], 1)).float()  # = p * mu_plus
+        Wd = layers(model)[l].mlp.down_proj.weight.detach().float().cpu()
+        b_fold = (Wd @ mu_pr).float()
+        out[l] = dict(p=p, mu_plus=mu_plus, mu_pr=mu_pr, b_fold=b_fold)
+    return out
+
+
+@contextlib.contextmanager
+def masked_fold_hook(
+    model,
+    stats: dict[int, dict[str, Tensor]],
+    *,
+    mode: str = "closed_gate",
+    k_frac: float | None = None,
+    layer_ids: Sequence[int] | None = None,
+    use_fold: bool = True,
+) -> Iterator[None]:
+    """닫힌 게이트(Q3+Q4) 또는 하위 뉴런을 잘라내고, use_fold=True면 오프라인 편향 b_fold를 더한다.
+    use_fold=False면 단순 0 절제(대조군). b_fold는 W_down @ mu_pr로 추가 행렬곱이 없다."""
+    device = next(model.parameters()).device
+    if layer_ids is None:
+        layer_ids = sorted(stats.keys())
+    cur_g: dict[int, Tensor] = {}
+    handles = []
+    for l in layer_ids:
+        mlp = layers(model)[l].mlp
+        mu_pr = stats[l]["mu_pr"].to(device)
+        b_fold = stats[l]["b_fold"].to(device)
+        if mode == "closed_gate":
+            handles.append(mlp.gate_proj.register_forward_hook(
+                lambda m, i, o, l=l: cur_g.__setitem__(l, o)
+            ))
+
+        def pre(m, inp, l=l, mu_pr=mu_pr):
+            a = inp[0]
+            if mode == "closed_gate":
+                keep_m = cur_g[l] > 0
+            elif mode == "below_topk":
+                k = max(1, int(round(a.shape[-1] * k_frac)))
+                idx = a.abs().topk(k, dim=-1).indices
+                keep_m = torch.zeros_like(a, dtype=torch.bool).scatter_(-1, idx, True)
+            else:
+                raise ValueError(mode)
+            if use_fold:
+                return (torch.where(keep_m, (a.float() - mu_pr).to(a.dtype), torch.zeros((), device=a.device, dtype=a.dtype)),)
+            return (torch.where(keep_m, a, torch.zeros((), device=a.device, dtype=a.dtype)),)
+
+        def post(m, inp, out, b_fold=b_fold):
+            if use_fold:
+                return out + b_fold.to(out.dtype)
+            return out
+
+        handles.append(mlp.down_proj.register_forward_pre_hook(pre))
+        if use_fold:
+            handles.append(mlp.down_proj.register_forward_hook(post))
+    try:
+        yield
+    finally:
+        for h in handles:
+            h.remove()
+
+
+# ---------------------------------------------------------------------------
+# v2 확장 2: 정밀도 민감도 (Kramár 2026: bf16 vs float32, zero vs resample)
+# ---------------------------------------------------------------------------
+@torch.inference_mode()
+def measure_precision_sensitivity(
+    model,
+    chunks: Tensor,
+    layer: int,
+    neurons: Sequence[int],
+    positions: Sequence[tuple[int, int]],
+    *,
+    target_token_ids: Sequence[int] | None = None,
+    resample_pool: Sequence[tuple[int, int]] | None = None,
+    batch_size: int = 8,
+) -> dict:
+    """지정 (뉴런, 조각 n, 위치 t) 셀에서 0-제거와 리샘플 패칭의 로짓 변화를 잰다.
+    주의: 모델의 현재 dtype에서 logits를 뽑되, 차이 비교는 모델 출력 그대로의 exact-zero 여부와 float32 크기를 함께 반환한다.
+    Kramár 2026: bf16에서는 1/16 미만 로짓 효과가 정확히 0으로 반올림된다."""
+    from scipy.stats import spearmanr
+
+    device = next(model.parameters()).device
+    mlp = layers(model)[layer].mlp
+    dtype_str = str(next(model.parameters()).dtype)
+    n_neu = len(neurons)
+    n_pos = len(positions)
+    # 기본: 각 위치의 argmax 다음 토큰 로짓 변화
+    d_zero_raw = []
+    d_res_raw = []
+    d_zero_l2 = []
+    d_res_l2 = []
+
+    rng = np.random.default_rng(0)
+    if resample_pool is None:
+        resample_pool = positions
+    # 리샘플용 활성 값 미리 수집
+    pool_vals = np.zeros((len(resample_pool), n_neu), dtype=np.float32)
+    neu_t = torch.tensor(list(neurons), dtype=torch.long, device=device)
+    for j, (pn, pt) in enumerate(resample_pool):
+        x = chunks[pn:pn + 1, :pt + 1].to(device)
+        captured = {}
+        h = mlp.down_proj.register_forward_pre_hook(
+            lambda m, inp: captured.__setitem__("v", inp[0][0, pt, neu_t].detach().float().cpu().numpy())
+        )
+        try:
+            model(x)
+        finally:
+            h.remove()
+        pool_vals[j] = captured["v"]
+
+    for p_idx, (n, t) in enumerate(positions):
+        x = chunks[n:n + 1, :t + 1].to(device)
+        base_logits = model(x).logits[0, t]
+        tgt = int(target_token_ids[p_idx]) if target_token_ids is not None else int(base_logits.argmax().item())
+        base_tgt = base_logits[tgt]
+        # 무작위 다른 위치 선택
+        r_idx = int((p_idx + rng.integers(1, max(2, len(resample_pool)))) % len(resample_pool))
+        for ni, neu in enumerate(neurons):
+            def run_patch(val: float):
+                def hk(m, inp):
+                    a = inp[0].clone()
+                    a[0, t, neu] = val
+                    return (a,)
+                h = mlp.down_proj.register_forward_pre_hook(hk)
+                try:
+                    return model(x).logits[0, t]
+                finally:
+                    h.remove()
+
+            l_z = run_patch(0.0)
+            l_r = run_patch(float(pool_vals[r_idx, ni]))
+            d_zero_raw.append(float((base_tgt - l_z[tgt]).item()))
+            d_res_raw.append(float((base_tgt - l_r[tgt]).item()))
+            d_zero_l2.append(float((base_logits.float() - l_z.float()).norm().item()))
+            d_res_l2.append(float((base_logits.float() - l_r.float()).norm().item()))
+
+    dz = np.array(d_zero_raw, dtype=np.float64)
+    dr = np.array(d_res_raw, dtype=np.float64)
+    dz2 = np.array(d_zero_l2, dtype=np.float64)
+    dr2 = np.array(d_res_l2, dtype=np.float64)
+    rho_tgt = float(spearmanr(np.abs(dz), np.abs(dr)).statistic) if len(dz) > 1 else float("nan")
+    rho_l2 = float(spearmanr(dz2, dr2).statistic) if len(dz2) > 1 else float("nan")
+    return dict(
+        dtype=dtype_str,
+        n_cells=int(len(dz)),
+        zero_exact_frac_tgt=float((dz == 0.0).mean()),
+        zero_exact_frac_l2=float((dz2 == 0.0).mean()),
+        resample_exact_zero_frac_tgt=float((dr == 0.0).mean()),
+        spearman_zero_vs_resample_tgt=rho_tgt,
+        spearman_zero_vs_resample_l2=rho_l2,
+        abs_dz_tgt=dz.tolist(),
+        abs_dr_tgt=dr.tolist(),
+        dz_l2=dz2.tolist(),
+        dr_l2=dr2.tolist(),
+    )
+
+
+# ---------------------------------------------------------------------------
+# v2 확장 3: MoE 공유 전문가 분리 & k-means 라우터 정렬 분석 (inneratom Part 1)
+# ---------------------------------------------------------------------------
+@contextlib.contextmanager
+def sparsify_moe(
+    model,
+    *,
+    routed_keep_k: int | None = None,
+    ablate_shared: bool = False,
+    ablate_routed: bool = False,
+    unified_keep_frac: float | None = None,
+    layer_ids: Sequence[int] | None = None,
+    keep_random: bool = False,
+    seed: int = 0,
+) -> Iterator[None]:
+    """Qwen2MoeSparseMoeBlock(Qwen1.5-MoE-A2.7B 등)용 희소화 컨텍스트.
+
+    분모를 명시적으로 가르는 것이 핵심:
+      - routed_keep_k: 각 토큰에서 활성화된 라우팅 전문가 뉴런들만 top-k 유지 (공유 전문가는 건드리지 않음 -> Goodfire 방식).
+      - ablate_shared=True: 상시 활성 shared_expert 출력만 0으로 제거.
+      - ablate_routed=True: 라우팅 전문가 전체 출력을 0으로 제거.
+      - unified_keep_frac: 공유 전문가 + 선택된 라우팅 전문가 뉴런을 **한 분모로 합쳐** top-k 유지 (inneratom 방식).
+    """
+    device = next(model.parameters()).device
+    gen = torch.Generator(device=device).manual_seed(seed)
+    L = model.config.num_hidden_layers
+    if layer_ids is None:
+        layer_ids = list(range(L))
+    handles = []
+
+    for l in layer_ids:
+        mlp = layers(model)[l].mlp
+        if not hasattr(mlp, "shared_expert") or not hasattr(mlp, "experts"):
+            raise AttributeError(f"Layer {l} mlp ({type(mlp).__name__})에 shared_expert/experts가 없다")
+
+        if ablate_shared:
+            handles.append(mlp.shared_expert.register_forward_hook(lambda m, i, o: torch.zeros_like(o)))
+
+        if ablate_routed:
+            for exp in mlp.experts:
+                handles.append(exp.down_proj.register_forward_hook(lambda m, i, o: torch.zeros_like(o)))
+
+        if routed_keep_k is not None or unified_keep_frac is not None:
+            # Qwen1.5-MoE는 expert별로 토큰 일부만 들어오므로, forward 동안 routed experts + shared_expert의
+            # down_proj 입력을 가로채기 어렵다 -> 대신 layer의 mlp.forward를 임시 래핑해 정확한 토큰별 통합 순위를 구한다.
+            orig_fwd = mlp.forward
+
+            def make_fwd(mlp_mod, orig_f):
+                def patched_fwd(hidden_states):
+                    if unified_keep_frac is None and routed_keep_k is not None and not ablate_shared:
+                        # 각 토큰에서 라우팅된 전문가 뉴런 활성의 |a| * router_weight를 모아 상위 k만 유지
+                        B, S, H = hidden_states.shape
+                        hs = hidden_states.view(-1, H)
+                        router_logits = mlp_mod.gate(hs)
+                        routing_weights = torch.nn.functional.softmax(router_logits, dim=1, dtype=torch.float)
+                        top_k = mlp_mod.top_k
+                        rw, selected_experts = torch.topk(routing_weights, top_k, dim=-1)
+                        if getattr(mlp_mod, "norm_topk_prob", False):
+                            rw = rw / rw.sum(dim=-1, keepdim=True)
+                        rw = rw.to(hs.dtype)
+                        T_tok = hs.shape[0]
+                        F_e = mlp_mod.experts[0].down_proj.in_features
+                        acts = torch.zeros(T_tok, top_k, F_e, device=hs.device, dtype=torch.float32)
+                        for slot in range(top_k):
+                            e_ids = selected_experts[:, slot]
+                            for eid in e_ids.unique().tolist():
+                                tok_idx = (e_ids == eid).nonzero(as_tuple=True)[0]
+                                exp = mlp_mod.experts[eid]
+                                g_out = exp.act_fn(exp.gate_proj(hs[tok_idx]))
+                                u_out = exp.up_proj(hs[tok_idx])
+                                acts[tok_idx, slot] = (g_out * u_out).float()
+                        scores = (acts.abs() * rw.float().unsqueeze(-1)).view(T_tok, -1)
+                        if keep_random:
+                            scores = torch.rand(scores.shape, device=hs.device, generator=gen)
+                        k_use = min(routed_keep_k, scores.shape[-1])
+                        keep_idx = scores.topk(k_use, dim=-1).indices
+                        mask = torch.zeros_like(scores, dtype=torch.bool).scatter_(-1, keep_idx, True).view(T_tok, top_k, F_e)
+                        acts_masked = torch.where(mask, acts, torch.zeros_like(acts))
+                        final_hs = torch.zeros_like(hs)
+                        for slot in range(top_k):
+                            e_ids = selected_experts[:, slot]
+                            for eid in e_ids.unique().tolist():
+                                tok_idx = (e_ids == eid).nonzero(as_tuple=True)[0]
+                                out_e = mlp_mod.experts[eid].down_proj(acts_masked[tok_idx, slot].to(hs.dtype))
+                                final_hs[tok_idx] += out_e * rw[tok_idx, slot].unsqueeze(-1)
+                        sh = mlp_mod.shared_expert(hs)
+                        if hasattr(mlp_mod, "shared_expert_gate"):
+                            sh = torch.sigmoid(mlp_mod.shared_expert_gate(hs)) * sh
+                        final_hs = final_hs + sh
+                        return final_hs.view(B, S, H), router_logits
+
+                    if unified_keep_frac is not None:
+                        B, S, H = hidden_states.shape
+                        hs = hidden_states.view(-1, H)
+                        router_logits = mlp_mod.gate(hs)
+                        routing_weights = torch.nn.functional.softmax(router_logits, dim=1, dtype=torch.float)
+                        top_k = mlp_mod.top_k
+                        rw, selected_experts = torch.topk(routing_weights, top_k, dim=-1)
+                        if getattr(mlp_mod, "norm_topk_prob", False):
+                            rw = rw / rw.sum(dim=-1, keepdim=True)
+                        rw = rw.to(hs.dtype)
+                        T_tok = hs.shape[0]
+                        F_e = mlp_mod.experts[0].down_proj.in_features
+                        F_sh = mlp_mod.shared_expert.down_proj.in_features
+                        acts_r = torch.zeros(T_tok, top_k, F_e, device=hs.device, dtype=torch.float32)
+                        for slot in range(top_k):
+                            e_ids = selected_experts[:, slot]
+                            for eid in e_ids.unique().tolist():
+                                tok_idx = (e_ids == eid).nonzero(as_tuple=True)[0]
+                                exp = mlp_mod.experts[eid]
+                                acts_r[tok_idx, slot] = (exp.act_fn(exp.gate_proj(hs[tok_idx])) * exp.up_proj(hs[tok_idx])).float()
+                        sh_mod = mlp_mod.shared_expert
+                        sh_a = (sh_mod.act_fn(sh_mod.gate_proj(hs)) * sh_mod.up_proj(hs)).float()
+                        sh_g = torch.sigmoid(mlp_mod.shared_expert_gate(hs)).float() if hasattr(mlp_mod, "shared_expert_gate") else torch.ones(T_tok, 1, device=hs.device)
+                        sc_r = (acts_r.abs() * rw.float().unsqueeze(-1)).view(T_tok, -1)
+                        sc_s = sh_a.abs() * sh_g
+                        sc_all = torch.cat([sc_r, sc_s], dim=-1)
+                        if keep_random:
+                            sc_all = torch.rand(sc_all.shape, device=hs.device, generator=gen)
+                        k_use = max(1, int(round(sc_all.shape[-1] * unified_keep_frac)))
+                        keep_idx = sc_all.topk(k_use, dim=-1).indices
+                        mask_all = torch.zeros_like(sc_all, dtype=torch.bool).scatter_(-1, keep_idx, True)
+                        mask_r = mask_all[:, :sc_r.shape[-1]].view(T_tok, top_k, F_e)
+                        mask_s = mask_all[:, sc_r.shape[-1]:]
+                        acts_r = torch.where(mask_r, acts_r, torch.zeros_like(acts_r))
+                        sh_a = torch.where(mask_s, sh_a, torch.zeros_like(sh_a))
+                        final_hs = torch.zeros_like(hs)
+                        for slot in range(top_k):
+                            e_ids = selected_experts[:, slot]
+                            for eid in e_ids.unique().tolist():
+                                tok_idx = (e_ids == eid).nonzero(as_tuple=True)[0]
+                                out_e = mlp_mod.experts[eid].down_proj(acts_r[tok_idx, slot].to(hs.dtype))
+                                final_hs[tok_idx] += out_e * rw[tok_idx, slot].unsqueeze(-1)
+                        final_hs = final_hs + sh_g.to(hs.dtype) * sh_mod.down_proj(sh_a.to(hs.dtype))
+                        return final_hs.view(B, S, H), router_logits
+
+                    return orig_f(hidden_states)
+
+                return patched_fwd
+
+            mlp.forward = make_fwd(mlp, orig_fwd)
+            handles.append((mlp, orig_fwd))
+    try:
+        yield
+    finally:
+        for h in handles:
+            if isinstance(h, tuple):
+                h[0].forward = h[1]
+            else:
+                h.remove()
+
+
+def kmeans_router_selectivity(
+    hidden_states: np.ndarray,
+    router_expert_ids: np.ndarray,
+    neuron_acts: np.ndarray,
+    *,
+    n_clusters: int = 16,
+    seed: int = 0,
+) -> dict:
+    """실제 MoE 라우터 배정과 단순 k-means 클러스터링의 뉴런 선택성 비교(inneratom Part 1).
+    hidden_states: [N, H], router_expert_ids: [N] (top-1 전문가), neuron_acts: [N, F].
+    선택성 지표 = 그룹 내 평균 |a|의 최대값 / 전체 평균 |a|의 중앙값 (또는 normalized variance explained η²)."""
+    from sklearn.cluster import MiniBatchKMeans
+
+    km = MiniBatchKMeans(n_clusters=n_clusters, random_state=seed, batch_size=256, n_init=3)
+    km_ids = km.fit_predict(hidden_states.astype(np.float32))
+    abs_a = np.abs(neuron_acts.astype(np.float32))
+    global_var = np.var(abs_a, axis=0) + 1e-12
+
+    def eta_sq(groups):
+        between = np.zeros(abs_a.shape[1], dtype=np.float64)
+        mu = abs_a.mean(axis=0)
+        for g in np.unique(groups):
+            m = groups == g
+            if m.sum() == 0:
+                continue
+            between += m.sum() * (abs_a[m].mean(axis=0) - mu) ** 2
+        return (between / len(abs_a)) / global_var
+
+    # 같은 군집 수로 공정 비교하기 위해 라우터 상위 n_clusters개 또는 전체 전문가 사용
+    eta_router = eta_sq(router_expert_ids)
+    eta_kmeans = eta_sq(km_ids)
+    return dict(
+        n_tokens=int(len(abs_a)),
+        n_router_groups=int(len(np.unique(router_expert_ids))),
+        n_kmeans_clusters=int(n_clusters),
+        router_eta2_mean=float(eta_router.mean()),
+        router_eta2_median=float(np.median(eta_router)),
+        kmeans_eta2_mean=float(eta_kmeans.mean()),
+        kmeans_eta2_median=float(np.median(eta_kmeans)),
+        ratio_kmeans_over_router=float(eta_kmeans.mean() / max(eta_router.mean(), 1e-12)),
+    )
+
+
+# ---------------------------------------------------------------------------
+# v2 확장 4: Transluce RelP (LRP Half-Rule 단일 역전파 귀인, Arora et al. ICML 2026)
+# ---------------------------------------------------------------------------
+def _half_detach(x: Tensor) -> Tensor:
+    """순전파는 x 그대로, 역전파 기울기는 0.5배(SwiGLU 이중 선형 곱의 2h(x) 중복 제거)."""
+    return 0.5 * x + 0.5 * x.detach()
+
+
+def relp_attribution(
+    model,
+    input_ids: Tensor,
+    target_logit_fn,
+    *,
+    layer_ids: Sequence[int] | None = None,
+    use_half_rule: bool = True,
+    detach_nonlin: bool = True,
+    token_pos: int = -1,
+) -> dict:
+    """단일 역전파 RelP 귀인 점수 및 보존성(completeness) 검사 (Transluce, Arora et al. ICML 2026).
+
+    [대수]
+      - detach_nonlin=True: 역전파 시 (a) attention QK softmax 가중치, (b) RMSNorm rstd, (c) SiLU 게이트 비율 σ(g)를 상수로 고정.
+      - use_half_rule=True: SwiGLU 쌍선형 곱 a = σ(g)·g·u 에 0.5를 곱해(순전파 불변) x̂ 쪽으로 흐르는 2h(x) 중복을 제거.
+      - 귀인 점수: RelP_{l,j} = a_{l,j} · (∂m / ∂a_{l,j}) (post_act 뉴런 기저).
+        비교용으로 MLP 최종 출력(mlp_out) 기저 귀인과 단일 층 입력 보존성(x̂·∂m/∂x̂ vs Σ_j a_j·∂m/∂a_j)도 반환한다.
+    """
+    import math
+    import torch.nn.functional as F
+
+    device = next(model.parameters()).device
+    ids = input_ids.to(device)
+    L = model.config.num_hidden_layers
+    if layer_ids is None:
+        layer_ids = list(range(L))
+
+    orig_norms = []
+    orig_mlps = []
+    orig_sdpa = F.scaled_dot_product_attention
+    orig_attn_impl = getattr(model.config, "_attn_implementation", None)
+    saved_a = {}
+    saved_mlp_out = {}
+    saved_xhat = {}
+
+    # 1) Attention QK softmax 가중치 detach (SDPA를 명시적 softmax.detach() @ V 로 임시 대체)
+    def relp_sdpa(query, key, value, attn_mask=None, dropout_p=0.0, is_causal=False, scale=None, enable_gqa=False):
+        if enable_gqa and query.shape[1] != key.shape[1]:
+            rep = query.shape[1] // key.shape[1]
+            key = key.repeat_interleave(rep, dim=1)
+            value = value.repeat_interleave(rep, dim=1)
+        head_dim = query.shape[-1]
+        sc = (1.0 / math.sqrt(head_dim)) if scale is None else scale
+        scores = torch.matmul(query.float(), key.float().transpose(-2, -1)) * sc
+        if is_causal and attn_mask is None:
+            Tq, Tk = scores.shape[-2], scores.shape[-1]
+            causal = torch.triu(torch.ones(Tq, Tk, device=scores.device, dtype=torch.bool), diagonal=1)
+            scores = scores.masked_fill(causal, float("-inf"))
+        elif attn_mask is not None:
+            if attn_mask.dtype == torch.bool:
+                scores = scores.masked_fill(~attn_mask, float("-inf"))
+            else:
+                scores = scores + attn_mask.float()
+        probs = torch.softmax(scores, dim=-1).detach().to(value.dtype)
+        return torch.matmul(probs, value)
+
+    # 2) RMSNorm scale detach 래핑
+    if detach_nonlin:
+        F.scaled_dot_product_attention = relp_sdpa
+        try:
+            model.config._attn_implementation = "sdpa"
+        except Exception:
+            pass
+        for name, mod in model.named_modules():
+            if "norm" in mod.__class__.__name__.lower() and hasattr(mod, "weight"):
+                orig_f = mod.forward
+                eps = getattr(mod, "variance_epsilon", getattr(mod, "eps", 1e-6))
+
+                def make_norm(m, eps_val):
+                    def nf(x):
+                        xf = x.float()
+                        rstd = torch.rsqrt(xf.pow(2).mean(-1, keepdim=True) + eps_val).detach()
+                        return (xf * rstd).to(x.dtype) * m.weight
+                    return nf
+
+                mod.forward = make_norm(mod, eps)
+                orig_norms.append((mod, orig_f))
+
+    # 3) MLP forward 래핑 (SiLU scale detach + LRP Half-Rule + xhat/a/mlp_out retain_grad)
+    for l in layer_ids:
+        mlp = layers(model)[l].mlp
+        orig_f = mlp.forward
+
+        def make_mlp(m, l_idx):
+            def mf(x):
+                x.retain_grad()
+                saved_xhat[l_idx] = x
+                g = m.gate_proj(x)
+                u = m.up_proj(x)
+                if detach_nonlin:
+                    s = torch.sigmoid(g).detach()
+                    a = s * g * u
+                else:
+                    a = m.act_fn(g) * u
+                if use_half_rule:
+                    a = _half_detach(a)
+                a.retain_grad()
+                saved_a[l_idx] = a
+                out = m.down_proj(a)
+                out.retain_grad()
+                saved_mlp_out[l_idx] = out
+                return out
+            return mf
+
+        mlp.forward = make_mlp(mlp, l)
+        orig_mlps.append((mlp, orig_f))
+
+    prev_req = [p.requires_grad for p in model.parameters()]
+    for p in model.parameters():
+        p.requires_grad_(False)
+    try:
+        model.zero_grad(set_to_none=True)
+        with torch.enable_grad():
+            embeds = model.model.embed_tokens(ids).detach().requires_grad_(True)
+            out = model(inputs_embeds=embeds)
+            logits = out.logits[0, token_pos].float()
+            metric = target_logit_fn(logits)
+            metric.backward()
+        attr_neuron = {}
+        attr_mlp_out = {}
+        layer_sum_neuron = {}
+        layer_sum_mlp_out = {}
+        layer_xhat_sum = {}
+        # 주의: resid는 x_in + attn + mlp이므로 x_in.grad는 skip 경로를 포함한다.
+        # MLP 자체를 통과한 xhat 몫(W_gate^T g_grad + W_up^T u_grad)을 계산해 Half-Rule(1x vs 2x)을 직접 검증한다.
+        for l in layer_ids:
+            a = saved_a[l]
+            ga = a.grad
+            rn = (a[0, token_pos].float() * ga[0, token_pos].float()).detach().cpu().numpy()
+            attr_neuron[l] = rn
+            layer_sum_neuron[l] = float(rn.sum())
+            mo = saved_mlp_out[l]
+            gm = mo.grad
+            rm = (mo[0, token_pos].float() * gm[0, token_pos].float()).detach().cpu().numpy()
+            attr_mlp_out[l] = rm
+            layer_sum_mlp_out[l] = float(rm.sum())
+            # xhat -> mlp_out 만 분리한 보존성 비율 (Half-Rule=True면 1.0, False면 2.0)
+            mlp_mod = layers(model)[l].mlp
+            with torch.no_grad():
+                tp = token_pos if token_pos >= 0 else saved_xhat[l].shape[1] + token_pos
+                xh = saved_xhat[l][0, tp].float()
+                g_v = mlp_mod.gate_proj(saved_xhat[l][0:1, tp:tp + 1])[0, 0].float()
+                u_v = mlp_mod.up_proj(saved_xhat[l][0:1, tp:tp + 1])[0, 0].float()
+                s_v = torch.sigmoid(g_v)
+                da = ga[0, token_pos].float()
+                fac = 0.5 if use_half_rule else 1.0
+                # d(fac * s * g * u)/dx * x (s detached)
+                dx_g = fac * da * s_v * u_v
+                dx_u = fac * da * s_v * g_v
+                contrib_via_xhat = float((dx_g @ (mlp_mod.gate_proj.weight.float() @ xh) + dx_u @ (mlp_mod.up_proj.weight.float() @ xh)).item())
+                layer_xhat_sum[l] = contrib_via_xhat
+        emb_attr = float((embeds.grad[0, token_pos].float() * embeds[0, token_pos].float()).sum().item()) if embeds.grad is not None else 0.0
+        total_neuron_allpos = float(sum((saved_a[l].float() * saved_a[l].grad.float()).sum().item() for l in layer_ids))
+        total_embed_allpos = float((embeds.grad.float() * embeds.float()).sum().item()) if embeds.grad is not None else 0.0
+        metric_val = float(metric.detach().item())
+        ratios = [layer_xhat_sum[l] / layer_sum_neuron[l] for l in layer_ids if abs(layer_sum_neuron[l]) > 1e-4]
+        half_rule_ratio_median = float(np.median(ratios)) if ratios else float("nan")
+    finally:
+        F.scaled_dot_product_attention = orig_sdpa
+        if orig_attn_impl is not None:
+            try:
+                model.config._attn_implementation = orig_attn_impl
+            except Exception:
+                pass
+        for mod, f in orig_norms:
+            mod.forward = f
+        for mod, f in orig_mlps:
+            mod.forward = f
+        for p, r in zip(model.parameters(), prev_req):
+            p.requires_grad_(r)
+
+    return dict(
+        metric=metric_val,
+        attr_neuron=attr_neuron,
+        attr_mlp_out=attr_mlp_out,
+        layer_sum_neuron=layer_sum_neuron,
+        layer_sum_mlp_out=layer_sum_mlp_out,
+        layer_xhat_sum=layer_xhat_sum,
+        half_rule_ratio_median=half_rule_ratio_median,
+        embed_attr_lastpos=emb_attr,
+        total_neuron_lastpos=float(sum(layer_sum_neuron.values())),
+        total_neuron_allpos=total_neuron_allpos,
+        total_embed_allpos=total_embed_allpos,
+        use_half_rule=use_half_rule,
+        detach_nonlin=detach_nonlin,
+    )
+
+
+# ---------------------------------------------------------------------------
+# v2 확장 5: Anthropic J-lens (W_down 출력 독해, J-share, W_Q 정렬, 제로샷 프로브/조향)
+# ---------------------------------------------------------------------------
+def jlens_readout(
+    model,
+    tok,
+    layer: int,
+    neuron: int,
+    *,
+    k_vocab: int = 25,
+    k_show: int = 8,
+    check_wq: bool = True,
+) -> dict:
+    """뉴런 출력 벡터 w = W_down[:, n]를 J-lens(최종 RMSNorm 가중치 + unembedding 사영)로 분석한다.
+
+    [근사] 완전한 중간 Jacobian 대신 1차 로짓 렌즈 근사를 사용(부호가 있는 양극 +w, -w를 따로 본다).
+    J-share: w(정규화)를 상위 k_vocab개 어휘 방향의 비음수 결합(NNLS)으로 설명할 수 있는 에너지 비율(R²).
+    낮은 J-share 뉴런은 어휘 직접 쓰기보다 후속 attention Q 행렬과 더 강하게 정렬하는지 check_wq로 본다.
+    """
+    from scipy.optimize import nnls
+
+    w = layers(model)[layer].mlp.down_proj.weight[:, neuron].detach().float().cpu().numpy()
+    w_unit = w / (np.linalg.norm(w) + 1e-12)
+    W_U = model.lm_head.weight.detach().float().cpu().numpy()  # [V, D]
+    g_norm = model.model.norm.weight.detach().float().cpu().numpy()
+    # float32 projection
+    proj_pos = W_U @ (g_norm * w_unit)
+    top_pos = np.argsort(-proj_pos)[:k_vocab]
+    top_neg = np.argsort(proj_pos)[:k_vocab]
+
+    # NNLS 기반 J-share (LADR 6C.61 비음수 제약 판): w_unit ≈ sum_{t in top_k} c_t u_t, c_t >= 0
+    U_pos = (W_U[top_pos] * g_norm[None, :])
+    U_pos = U_pos / (np.linalg.norm(U_pos, axis=1, keepdims=True) + 1e-12)
+    coefs, resid_norm = nnls(U_pos.T, w_unit)
+    j_share_pos = float(max(0.0, 1.0 - resid_norm ** 2))
+
+    U_neg = (W_U[top_neg] * g_norm[None, :])
+    U_neg = U_neg / (np.linalg.norm(U_neg, axis=1, keepdims=True) + 1e-12)
+    _, resid_neg = nnls(U_neg.T, -w_unit)
+    j_share_neg = float(max(0.0, 1.0 - resid_neg ** 2))
+
+    dec = lambda ids: [tok.decode([int(i)]) for i in ids[:k_show]]
+    out = dict(
+        layer=int(layer),
+        neuron=int(neuron),
+        w_norm=float(np.linalg.norm(w)),
+        pos_tokens=dec(top_pos),
+        neg_tokens=dec(top_neg),
+        pos_scores=[float(proj_pos[i]) for i in top_pos[:k_show]],
+        neg_scores=[float(-proj_pos[i]) for i in top_neg[:k_show]],
+        j_share_pos=j_share_pos,
+        j_share_neg=j_share_neg,
+        j_share_max=max(j_share_pos, j_share_neg),
+    )
+    if check_wq:
+        L = model.config.num_hidden_layers
+        max_wq_cos = 0.0
+        best_wq_layer = -1
+        for l2 in range(layer + 1, L):
+            Wq = layers(model)[l2].self_attn.q_proj.weight.detach().float().cpu().numpy()  # [nq*hd, D]
+            Wq_n = Wq / (np.linalg.norm(Wq, axis=1, keepdims=True) + 1e-12)
+            mc = float(np.max(np.abs(Wq_n @ w_unit)))
+            if mc > max_wq_cos:
+                max_wq_cos = mc
+                best_wq_layer = l2
+        out["max_wq_abs_cos"] = max_wq_cos
+        out["best_wq_layer"] = int(best_wq_layer)
+    return out
+
+
+def zero_shot_neuron_probe(resid: np.ndarray, W_down_cols: np.ndarray, signs: Sequence[float]) -> np.ndarray:
+    """라벨 0개 J-lens 뉴런 코사인 프로브 (Anthropic Part 2).
+    resid: [N, D], W_down_cols: [D, k], signs: [k] (+1 / -1).
+    Returns: [N] 평균 부호화 코사인 유사도."""
+    r = resid.astype(np.float32)
+    r = r / (np.linalg.norm(r, axis=1, keepdims=True) + 1e-12)
+    W = W_down_cols.astype(np.float32)
+    W = W / (np.linalg.norm(W, axis=0, keepdims=True) + 1e-12)
+    s = np.asarray(signs, dtype=np.float32)[None, :]
+    return ((r @ W) * s).mean(axis=1)
+
+
+@contextlib.contextmanager
+def steer_w_down(
+    model,
+    layer: int,
+    neurons: Sequence[int],
+    signs: Sequence[float],
+    *,
+    scale: float = 1.0,
+    resid_norm_ref: float | None = None,
+    last_token_only: bool = False,
+) -> Iterator[None]:
+    """정규화된 W_down[:, n] 벡터 합으로 잔차 스트림을 조향한다:
+      delta = scale * ||r_L|| * normalize(sum_i sign_i * normalize(w_i))"""
+    device = next(model.parameters()).device
+    W = layers(model)[layer].mlp.down_proj.weight[:, list(neurons)].detach().float()
+    W = W / W.norm(dim=0, keepdim=True).clamp(min=1e-12)
+    sg = torch.tensor(list(signs), dtype=torch.float32, device=device)[None, :]
+    v = (W.to(device) * sg).mean(dim=1)
+    v = v / v.norm().clamp(min=1e-12)
+
+    def hook(m, inp, o):
+        h = o[0] if isinstance(o, tuple) else o
+        h2 = h.clone()
+        r_ref = float(resid_norm_ref) if resid_norm_ref is not None else float(h2.float().norm(dim=-1).median().item())
+        delta = (scale * r_ref * v).to(h2.dtype)
+        if last_token_only:
+            h2[:, -1, :] = h2[:, -1, :] + delta
+        else:
+            h2 = h2 + delta
+        return (h2,) + tuple(o[1:]) if isinstance(o, tuple) else h2
+
+    hd = layers(model)[layer].register_forward_hook(hook)
+    try:
+        yield
+    finally:
+        hd.remove()
+
+
+# ---------------------------------------------------------------------------
+# v2 확장 6: 뉴런 커뮤니티 (Shilov et al., arXiv:2611.23112)
+# ---------------------------------------------------------------------------
+def first_order_neuron_attr(model, input_ids: Tensor, layer_ids: Sequence[int], token_pos: int = -1) -> dict[int, np.ndarray]:
+    """a_{lj}(x) = |h_{lj}(x) * d log p(y_hat|x) / d h_{lj}(x)|."""
+    device = next(model.parameters()).device
+    ids = input_ids.to(device)
+    saved = {}
+    handles = []
+    for l in layer_ids:
+        def hk(m, inp, l=l):
+            a = inp[0]
+            a.retain_grad()
+            saved[l] = a
+            return (a,)
+        handles.append(layers(model)[l].mlp.down_proj.register_forward_pre_hook(hk))
+    prev_req = [p.requires_grad for p in model.parameters()]
+    for p in model.parameters():
+        p.requires_grad_(False)
+    try:
+        model.zero_grad(set_to_none=True)
+        with torch.enable_grad():
+            embeds = model.model.embed_tokens(ids).detach().requires_grad_(True)
+            logits = model(inputs_embeds=embeds).logits[0, token_pos].float()
+            yhat = int(logits.argmax().item())
+            lp = logits.log_softmax(-1)[yhat]
+            lp.backward()
+        out = {}
+        for l in layer_ids:
+            a = saved[l][0, token_pos].float()
+            g = saved[l].grad[0, token_pos].float()
+            out[l] = (a * g).abs().detach().cpu().numpy()
+    finally:
+        for h in handles:
+            h.remove()
+        for p, r in zip(model.parameters(), prev_req):
+            p.requires_grad_(r)
+    return out
+
+
+def detect_communities_zscore(
+    top_sets: Sequence[Sequence[tuple[int, int]]],
+    *,
+    hub_freq: float = 0.20,
+    z_thr: float = 2.0,
+    max_size: int = 128,
+) -> dict:
+    """동시 출현 z-점수 그래프 + Leiden(없으면 greedy modularity) 커뮤니티 발견."""
+    from collections import Counter
+
+    N = len(top_sets)
+    freq = Counter()
+    co = Counter()
+    for s in top_sets:
+        uniq = sorted(set(s))
+        for u in uniq:
+            freq[u] += 1
+        for i in range(len(uniq)):
+            for j in range(i + 1, len(uniq)):
+                co[(uniq[i], uniq[j])] += 1
+
+    hubs = {u for u, c in freq.items() if c / max(N, 1) > hub_freq}
+    nodes = sorted(u for u in freq if u not in hubs)
+    node_idx = {u: i for i, u in enumerate(nodes)}
+    edges = []
+    weights = []
+    for (u, v), c_uv in co.items():
+        if u in hubs or v in hubs:
+            continue
+        p_u = freq[u] / max(N, 1)
+        p_v = freq[v] / max(N, 1)
+        exp = N * p_u * p_v
+        var = max(N * p_u * p_v * (1.0 - p_u * p_v), 1e-6)
+        z = (c_uv - exp) / np.sqrt(var)
+        if z >= z_thr:
+            edges.append((node_idx[u], node_idx[v]))
+            weights.append(float(z))
+
+    communities = []
+    method = "none"
+    if nodes and edges:
+        try:
+            import igraph as ig
+            import leidenalg
+
+            g = ig.Graph(n=len(nodes), edges=edges, directed=False)
+            g.es["weight"] = weights
+            part = leidenalg.find_partition(g, leidenalg.CPMVertexPartition, weights="weight", resolution_parameter=1.0)
+            for grp in part:
+                if 2 <= len(grp) <= max_size:
+                    communities.append([nodes[i] for i in grp])
+            method = "leiden_cpm"
+        except Exception:
+            import networkx as nx
+
+            gx = nx.Graph()
+            for (u_i, v_i), w in zip(edges, weights):
+                gx.add_edge(u_i, v_i, weight=w)
+            for grp in nx.community.greedy_modularity_communities(gx, weight="weight"):
+                if 2 <= len(grp) <= max_size:
+                    communities.append([nodes[i] for i in grp])
+            method = "nx_greedy_modularity"
+    return dict(
+        method=method,
+        n_prompts=N,
+        n_hubs=len(hubs),
+        hubs=sorted(hubs),
+        n_nodes=len(nodes),
+        n_edges=len(edges),
+        communities=sorted(communities, key=len, reverse=True),
+    )
+
+
+@torch.inference_mode()
+def eval_community_kl(
+    model,
+    input_ids: Tensor,
+    community: Sequence[tuple[int, int]],
+    hubs: Sequence[tuple[int, int]],
+    *,
+    token_pos: int = -1,
+    tau_nec: float = 0.7,
+    tau_suff: float = 0.2,
+) -> dict:
+    """커뮤니티 3종 KL 검증 (Shilov et al., 2026):
+      Nec = KL(clean || -C_S) >= 0.7
+      LayerNec = KL(clean || -S) >= 0.7 (허브만 남기고 S층 MLP 제거)
+      Suff = KL(clean || C|S) <= 0.2 (C와 허브만 남기고 나머지 S층 MLP 제거)"""
+    device = next(model.parameters()).device
+    ids = input_ids.to(device)
+    S_layers = sorted({l for l, _ in community})
+    comm_by_l = {l: {j for ll, j in community if ll == l} for l in S_layers}
+    hub_by_l = {l: {j for ll, j in hubs if ll == l} for l in S_layers}
+
+    lp_clean = model(ids).logits[0, token_pos].float().log_softmax(-1)
+
+    def kl_under(keep_fn):
+        hs = []
+        for l in S_layers:
+            c_set = comm_by_l[l]
+            h_set = hub_by_l[l]
+
+            def mk(m, inp, l=l, c_set=c_set, h_set=h_set):
+                a = inp[0].clone()
+                F_d = a.shape[-1]
+                mask = keep_fn(l, F_d, c_set, h_set, a.device)
+                a[:, token_pos, :] = torch.where(mask, a[:, token_pos, :], torch.zeros((), device=a.device, dtype=a.dtype))
+                return (a,)
+
+            hs.append(layers(model)[l].mlp.down_proj.register_forward_pre_hook(mk))
+        try:
+            lp = model(ids).logits[0, token_pos].float().log_softmax(-1)
+        finally:
+            for h in hs:
+                h.remove()
+        return float((lp_clean.exp() * (lp_clean - lp)).sum().item())
+
+    def keep_minus_c(l, F_d, c_set, h_set, dev):
+        m = torch.ones(F_d, dtype=torch.bool, device=dev)
+        if c_set:
+            m[list(c_set)] = False
+        return m
+
+    def keep_hub_only(l, F_d, c_set, h_set, dev):
+        m = torch.zeros(F_d, dtype=torch.bool, device=dev)
+        if h_set:
+            m[list(h_set)] = True
+        return m
+
+    def keep_comm_plus_hub(l, F_d, c_set, h_set, dev):
+        m = torch.zeros(F_d, dtype=torch.bool, device=dev)
+        u = c_set | h_set
+        if u:
+            m[list(u)] = True
+        return m
+
+    nec = kl_under(keep_minus_c)
+    layer_nec = kl_under(keep_hub_only)
+    suff = kl_under(keep_comm_plus_hub)
+    return dict(
+        nec=nec,
+        layer_nec=layer_nec,
+        suff=suff,
+        pass_all=bool(nec >= tau_nec and layer_nec >= tau_nec and suff <= tau_suff),
+        n_layers=len(S_layers),
+        n_neurons=len(community),
+    )

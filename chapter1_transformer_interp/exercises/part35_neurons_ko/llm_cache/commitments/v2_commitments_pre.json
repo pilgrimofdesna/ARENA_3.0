@@ -1,0 +1,617 @@
+{
+  "created_before_measurement": true,
+  "measured": false,
+  "attribution": "User 아이디어 (2026-12-21): blank-slate Gemini pro subagents",
+  "short": [
+    {
+      "unit_id": "S01",
+      "when": "단일 주제 없이 이질적이며, 주로 희귀·전문 용어, 고유명사, 단위 약어, 다자리 숫자, 하이픈 복합어의 두 번째 이하 이어지는 토큰(예: Akats«uki», h«Pa», Head«lam», matric«ulated», 23«2», re @«-»@)이나 고정 연어(of «which», setting «policy», began «weakening»)에서 발화한다. 일반 단어 단독 출현은 주된 발화 조건이 아니다.",
+      "does": "희귀 어간·복합어 뒤의 다음 토큰이나 연어 후속 구문으로 이어질 가능성이 있으나 혼재되어 불명확함(모름).",
+      "positives": [
+        "After the heavy coastal storm crossed the narrow harbor entrance late Friday, sensors recorded a sudden drop of 14 k«Pa» before dawn.",
+        "Deep beneath the northern valley floor, local geologists discovered a wide ridge of dark gravel and postgl«acial» clay left by retreating ice.",
+        "Before departing for the tropical field station with the university expedition, every volunteer visited the clinic and was inoc«ulated» against yellow fever.",
+        "According to the latest county census bulletin released last spring, the coastal municipality covers 62.4 square miles, of «which» nearly four miles are open wetlands.",
+        "After reviewing several proposals from marine engineers, the coastal research board approved a new dual-«purpose» vessel designed for surveying and icebreaking."
+      ],
+      "near_misses": [
+        "After explaining the basic metric symbols during the physics review, the teacher wrote the two letters «Pa» on the chalkboard without any number.",
+        "On Saturday morning the children gathered around the kitchen table to choose «which» flavor of jam they wanted on their toast.",
+        "During the long evening meeting at the community hall, nobody ever explained the real «purpose» of rearranging all the folding chairs.",
+        "Even after buying fresh paint and brushes from the hardware shop, the decorator could not agree on a «policy» for closing early.",
+        "Without reading any historical textbook on the topic, the teenager simply guessed that «home» was a boring word with no interesting origin."
+      ]
+    },
+    {
+      "unit_id": "S02",
+      "when": "집단의 구성·합병('made up of', 'merging X and Y', 'preponderance of'), 방위 쌍('southern and eastern', 'southwest ... northeast'), 수치 범위('grades 10-12', 'ten to twenty'), 두 항목의 대조·병렬 비교에서 짝이 되는 뒷항목 토큰(개별 명사·숫자·전치사·동사 등)에서 발화한다. 단독 대상 언급은 잘 발화하지 않는다.",
+      "does": "짝·구성·방위·범위 표현을 완성하는 다음 명사(portions, units, Commands 등)나 범위 끝 숫자·비교어 예측을 돕는다.",
+      "positives": [
+        "According to the municipal housing survey published this spring, nearly forty percent of downtown apartments were made up of «students» living alone.",
+        "The updated state senate map divides the riverfront county into three strips running from the northwest corner down to the «southeast» border.",
+        "In order to simplify regional administration, the ministry reorganized its aviation branch by merging the former Engineering and «Logistics» Directorates into one headquarters.",
+        "Because the middle academy occupies four brick buildings across twelve acres, the campus is made up of grades 6-«8» and serves nine hundred pupils.",
+        "While the northern coastal subspecies displays dark blue plates along its back, the southern subspecies is pale gray or «very» dull brown."
+      ],
+      "near_misses": [
+        "After waiting outside the locked museum entrance for twenty minutes in the rain, several impatient «students» decided to walk back to the station.",
+        "Every afternoon around four o'clock, a cool breeze drifted in from the «southeast» and cooled down the wooden porch behind the cottage.",
+        "The downtown warehouse manager called an emergency morning meeting to complain that «logistics» were delayed by the unexpected winter blizzard.",
+        "During the loud birthday party at the neighborhood pizza parlor, the youngest cousin turned «8» and excitedly blew out every glowing candle.",
+        "Because the soup had been simmering on the stove for nearly three hours, the vegetable broth tasted «very» salty to the guests."
+      ]
+    },
+    {
+      "unit_id": "S03",
+      "when": "두 자리 거리·도로 서수(13th, 15th, 19th, 23rd, 26th), 네 자리 연도(1907, 1974, 1979, 1991, 2009), 일자(22 June), 소수 두 자리 횟수(12 carries) 내부의 개별 숫자 토큰(0–9)이나 서수 접미사(th)에서 강하게 발화한다. 소수·금액·일반 단어에서는 거의 발화하지 않는다.",
+      "does": "숫자 열의 다음 자리 숫자, 서수 접미사(th/rd), 도로명(St/Ave/Street/Avenue), 월 이름, 구두점을 예측한다.",
+      "positives": [
+        "The historic warehouse district sits just north of the canal and is roughly bounded by 12th Street, «1»8th Avenue, and Maple Lane.",
+        "After the city completed the restoration of the brick courthouse in 1924, the adjacent public annex was constructed in 19«3»8.",
+        "Following three seasons of steady work on the community board, the local architect was elected chairman of the committee on 2«4» April.",
+        "The neighborhood post office originally opened inside a rented storefront near the busy corner of 6th Street and 28«th» Avenue.",
+        "When the starting fullback sprained his ankle early in the third quarter, the backup runner gained sixty yards on «1»4 carries."
+      ],
+      "near_misses": [
+        "After checking the laboratory scale twice during the chemistry demonstration, the assistant recorded a final mass of 4.«1» grams on the sheet.",
+        "To fund the new neighborhood playground next summer, the parent committee hopes to raise at least $150,00«8» from local donors.",
+        "The old yellow hiking trail winds steeply up the rocky ridge for nearly «4» miles before reaching the wooden lookout tower.",
+        "At the end of the quiet cul-de-sac past the old park, a white bench sits beside the «5»th oak tree from the gate.",
+        "Before leaving for the weekend camping trip along the river, the siblings carefully packed «1» sleeping bag and two canvas tents inside the trunk."
+      ]
+    },
+    {
+      "unit_id": "S04",
+      "when": "별칭·작품 제목·어원 풀이를 도입하는 표현('known as', 'referred to as', 'renamed', 'reworked as', 'for') 뒤 인용구의 닫는 따옴표(«\"», «'»)나 닫기 직전 단어에서 주로 발화한다. 부차적으로 이유를 이끄는 «due»/«owing»(to 앞), 명명·판정의 «as», 괄호 단위 표기(«in» 등)에서도 발화한다.",
+      "does": "닫는 따옴표 뒤 문장부호·전치사(by 등)나 'due/owing' 뒤 'to', 'as' 뒤 명명·판정 표현 예측을 돕는다.",
+      "positives": [
+        "In late 1998, the folk duo reworked the traditional harbor ballad as a lively electric tune titled \"Midnight Pier«\"» for their tour.",
+        "Although official maritime charts list it as the northern rock islet, local fishermen widely know it as the \"silver lantern«\"».",
+        "The winding mountain pass above the timberline takes its name from an old dialect expression meaning 'ridge of clouds«'».",
+        "After purchasing the tiny windswept reef off the northern coast, the retired captain jokingly renamed the rocky ledge \"Harbor Crown«\"» last June.",
+        "Following two decades of declining passenger tickets along the rural branch line, the regional railway suspended weekend service «due» to mounting repair costs."
+      ],
+      "near_misses": [
+        "When the tour guide paused outside the historic brick bakery on Main Street, she smiled and asked, «\"»Would anyone like warm bread?",
+        "After listening carefully to her brother's long story about the missing bicycle, Hannah quietly replied, \"I found it behind the garage«\"».",
+        "Even though the courier promised rapid delivery across the state border, the final library installment payment was not «due» until Friday morning.",
+        "Sitting quietly beside the sunlit window during the afternoon reading hour, the kitten looked almost as tall «as» a stacked pair of dictionaries.",
+        "After placing the ceramic vase on the top shelf near the mirror, the guest stepped carefully back «in» to admire the arrangement."
+      ]
+    },
+    {
+      "unit_id": "S05",
+      "when": "대문자 고유명사·군 계급·직함·영국식 훈장('Air Officer Commanding', 'Air Vice Marshal', 'Order of the British Empire', 'Queen's Birthday Honours'), 방송국 콜사인(WMDN), 희귀 외국어 고유명사(Schutzstaffel, Gekitō, Tysfjorden), 공식 명칭('injured list', 'beauty pageant') 내부 토큰에서 강하게 발화한다. 일반 문맥의 보통명사나 기능어는 예외적이다.",
+      "does": "다중 토큰 고유명사·계급·훈장·호칭을 완성하는 다음 단어 또는 음절(Commanding, Marshal, Honours, Empire, MDN 등) 예측을 강화한다.",
+      "positives": [
+        "Following three years of staff duty at the northern naval depot, the senior aviator was promoted to Flight «Lieutenant» in early spring.",
+        "For decades of public service in maritime navigation, the retired admiral was made a Knight of the Order of «the» Bath in London.",
+        "Under a local broadcasting partnership signed last autumn, the independent television channel shares evening news broadcasts with «K»BRX in the valley.",
+        "During the late 1970s, the young bassist toured college towns throughout the Midwest with The «Silver» Harbor Quartet before recording solo albums.",
+        "After tearing a ligament in his left shoulder during Tuesday's practice match, the veteran pitcher was placed on the sixty-day «disabled» list."
+      ],
+      "near_misses": [
+        "When the tired hiker finally reached the empty wooden shelter near the ridge, he gratefully handed «the» thermos of warm tea to his friend.",
+        "Before leaving for the autumn picnic at the lakeside meadow, the baker placed a polished «silver» serving spoon beside the tall fruit tart.",
+        "Because a stray raccoon had knocked over the backyard power box overnight, the sudden surge temporarily «disabled» the garage door opener.",
+        "After memorizing the entire alphabet chart posted above her classroom desk, the kindergartner proudly wrote the single letter «K» in bright yellow chalk.",
+        "During the noisy backyard game of hide-and-seek before dinner, the oldest child joked that her cat should serve as a loyal «lieutenant»."
+      ]
+    },
+    {
+      "unit_id": "S06",
+      "when": "다소 이질적이며, 주로 비유적·은유적 명사('[the/a/수식어] X of' 형태의 'fabric of', 'flood of', 'arm of'), 시적·판타지 제목·이미지('Cloud', 'Drifting', 'Shadow', 'star', 'Sewn together'), 그리고 전문 복합어·희귀 어형('redshirt', 'Sandstone', 'moulted', 한자 분절 토큰)에서 발화한다. 문자 그대로의 평이한 명사 용법은 약하거나 비발화한다.",
+      "does": "은유·시적 명사 뒤의 'of'나 수식 명사, 복합어·희귀어의 나머지 음절 완성 가능성이 있으나 혼재되어 불명확함(모름).",
+      "positives": [
+        "Many local historians argue that the annual harbor festival has become deeply woven into the cultural «thread» of the entire island community.",
+        "When the city unexpectedly offered vacant lots to young farmers for free, the announcement immediately drew a «wave» of eager applicants.",
+        "Under the revised municipal charter adopted last autumn, the regional planning commission functions as the advisory «arm» of the county council.",
+        "Fans of the animated series later praised a companion fantasy novel titled The «Mist» Falling Over Silent Peaks for its somber tone.",
+        "Over millions of years along the shallow prehistoric shoreline, compressed layers of shell-rich Jurassic lime«stone» formed steep cliffs above the bay."
+      ],
+      "near_misses": [
+        "After carefully checking the wooden sewing basket beside the armchair, my grandmother selected a spool of dark blue cotton «thread» for the collar.",
+        "Standing on the wet pier shortly after high tide, the children cheered each time a foamy ocean «wave» splashed against the timber pilings.",
+        "While climbing the wooden ladder to paint the porch ceiling yesterday afternoon, the carpenter slipped slightly and bruised his left «arm» on the rail.",
+        "Early on Tuesday morning before the commuter train arrived, a thin gray «mist» hovered softly above the damp grass in the meadow.",
+        "While strolling down the dusty gravel path behind the orchard, the puppy nudged a smooth flat «stone» into the shallow garden ditch."
+      ]
+    },
+    {
+      "unit_id": "S07",
+      "when": "수동태·과거분사 구문('was «written»', 'was «returned»', 'example «required»', 'a «fixed»')과 과거분사 직후 전치사('based «on»', 'annotated «to»', 'set «to»')에서 강하게 발화하며, 전체 예시의 대다수가 노래·음악·시·그림 등 창작물 맥락에 치우쳐 있다. 능동형 동사나 창작·수동과 무관한 일반 전치사는 잘 발화하지 않는다.",
+      "does": "과거분사 뒤 전치사(by, to, on, for, in)나 병렬 분사·제작 행위('and produced' 등) 예측을 돕는다.",
+      "positives": [
+        "The haunting acoustic ballad appears on her fourth studio album from 1996; it was «composed» and arranged by her longtime pianist.",
+        "Written originally as a short village lullaby in the nineteenth century, the traditional tune was «adapted» for brass band three decades later.",
+        "Critics praised the folk anthem because its restrained opening melody is loosely modeled «on» quiet field recordings collected in rural Appalachia.",
+        "Although the original handwritten piano score uses dense nineteenth-century markings, this teaching edition is carefully edited «to» guide younger string students.",
+        "Inside the restored timber windmill near the canal bridge, the heavy rotating iron shaft was «mounted» on a sturdy oak frame."
+      ],
+      "near_misses": [
+        "Sitting quietly beside the upright piano after dinner yesterday evening, the talented teenager quickly «composed» a cheerful tune for her sister's recital.",
+        "Before leaving the damp cellar to start the lawn mower, the homeowner accidentally left his wool sweater «on» the dusty cardboard box.",
+        "Shortly after the afternoon bell rang at the elementary school, a group of laughing children hurried «to» the corner bakery for cookies.",
+        "Even though the heavy thunderstorm knocked out the ceiling lights, the stubborn painter calmly «edited» the invoice sitting near the front desk.",
+        "Having waited all winter for warm sunny weather, the cheerful cyclists eagerly «mounted» their bicycles and raced toward the park trail."
+      ]
+    },
+    {
+      "unit_id": "S08",
+      "when": "단일 어휘 규칙은 없으며, 주로 반박·대조·유보·불가능·원인 설명이 포함된 문장('to the contrary', 'but', 'although', 'however', 'rather', 'because of', 'due to', 'impossible/unable', 'suggesting that') 내부의 문장부호(«,», «.»)나 기능어(«that», «from», «a», «it», «few»)에서 넓게 발화한다. 다만 « »79, «October», rushed «for» 등 이질적 사례도 섞여 있다.",
+      "does": "모름(발화 토큰이 구두점·기능어·명사 등으로 광범위하고 후속 토큰에도 일관된 규칙이 보이지 않음).",
+      "positives": [
+        "Critics argued that the committee ignored local families during the review. The council insists, to the contrary, «that» volunteers visited every neighborhood home.",
+        "At first the town scheduled the outdoor concert for one rainy afternoon, but as more regional bands joined«,» the festival expanded to three days.",
+        "Because dense fog and fierce crosswinds lingered above the narrow harbor, pilots were unable to approach the small runway«.» An alternative boat departed later.",
+        "Although the local textile mill closed shortly after the highway bypassed downtown, the economy has recovered, with tourism, clinics«,» and small workshops thriving.",
+        "Archaeologists discovered charcoal fragments beneath the ancient stone hearth, suggesting that the village legend might actually contain some truth to «it»."
+      ],
+      "near_misses": [
+        "During the quiet Thursday afternoon tour of the greenhouse, the guide pointed out «that» the red orchids bloom twice every summer.",
+        "Before carrying the heavy picnic basket across the sunny park lawn, the cousins bought apples, grapes«,» and sandwiches at the deli.",
+        "Shortly after six o'clock on a clear warm morning, the bakery unlocked its wooden front door«.» Fresh loaves sat cooling beside the window.",
+        "Inside the bright classroom near the playground, students arranged colored pencils, scissors«,» and thick drawing paper along their desks.",
+        "After finding the lost brass key tucked under the floral doormat, the neighbor carefully wiped the dust off «it» and rang the bell."
+      ]
+    },
+    {
+      "unit_id": "S09",
+      "when": "단일 토큰·품사 패턴이 뚜렷하지 않으며(명사, 고유명사, 숫자, -ly, of, It, 형용사 혼재), 주로 백과사전식 도시 인구통계·시의회 선거구 명단·기관 소개·출생/진학 연도·군 경력 같은 사실 서술 문맥에서 발화한다. 일상 대화나 감상문에서는 발화가 약하거나 드물다.",
+      "does": "모름(발화 토큰의 품사와 직후 후속 토큰이 매우 다양해 단일 예측 효과를 단정하기 어려움).",
+      "positives": [
+        "According to the national census published in 2010, nearly twenty-nine percent of all city households consisted solely of «residents» over sixty-five.",
+        "Members of the municipal council include Dr. Alan Rivera for Ward 2, Denise Carter for Ward 3, and «Lopez» representing Ward 4.",
+        "The daughter of local teachers, Helen Brooks was born in the small river town in 19«6»4 and attended public high school there.",
+        "Riverside is the fourth largest municipality in the state of Ohio, in the United States. «It» is the county seat of Mercer County.",
+        "Since reopening inside the restored brick warehouse in 1982, the museum has hosted rotating photography exhibits and many «community» programs for schools."
+      ],
+      "near_misses": [
+        "Grumbling about the loud guitar music drifting upstairs past midnight, several exhausted «residents» banged playfully on the hallway ceiling with a broom.",
+        "After tripping over his untied shoelace during the neighborhood kickball tournament, young Danny «Lopez» burst out laughing on the grassy baseline.",
+        "Flipping through the thick cookbook to find a simple soup recipe, Hannah finally landed on page 19«6» and grabbed her wooden spoon.",
+        "Watching the bright red balloon drift slowly past the oak branches outside her bedroom window, the toddler whispered, «It» flew away.",
+        "Tired after painting the wooden fence all Saturday afternoon, my cousin joked that the neighborhood «community» owed him a giant slice of cake."
+      ]
+    },
+    {
+      "unit_id": "S10",
+      "when": "대다수(15/16)가 미국 중소도시의 지역 기반시설·방송국(TV·FM/AM 주파수)·공항·고속도로·역사지구·공원/골프장·거리·시립 기관 안내 문맥에 집중된다. 지역 시장(«market»), 공항 수식어(«Regional»), 도로 노선(«routing»), 주파수 숫자 앞 공백, 고속도로 번호, 거리명(«Street»), 도시명 일부(«Mer»idian) 등에서 발화하며, 비도시·해외 일반 서술에는 반응하지 않는다.",
+      "does": "지역 방송·교통·도로 관련 고유명사, 주(FM/AM) 주파수 숫자, 도로 번호, 'Airport'/'Street' 등 기반시설 후속어를 예측한다.",
+      "positives": [
+        "Since October 2011, KWTX has carried secondary local news programming under a shared services agreement with KXXV-TV, the «market»'s ABC affiliate.",
+        "Intercity passenger transit includes Amtrak trains, regional buses, and municipal shuttles. The growing city is served by Macon «Regional» Airport near the interstate.",
+        "When the older bypass was retired in 1978, the state shortened Route 42 to the eastern junction, producing the current highway «routing».",
+        "The state highway network features several north-south corridors connecting rural towns to downtown Peoria, including Illinois State Highway 2«9» heading north.",
+        "Funded partly by a civic grant in 1916, the brick public library for the downtown district was built at 12th «Street» and Elm Avenue."
+      ],
+      "near_misses": [
+        "Carrying a woven canvas basket every Saturday morning before nine o'clock, Elena hurried down to the outdoor «market» to buy fresh peaches.",
+        "Biologists studying marine crabs along the eastern coastline observed subtle «regional» differences in shell color between warmer bays and colder fjords.",
+        "During the late-night server outage, the software engineer spent two frantic hours debugging an automated packet «routing» error inside the cloud firewall.",
+        "After counting the speckled brown eggs resting neatly inside the woven straw nest, the farmer wrote down the number 2«9» inside his notebook.",
+        "As evening traffic slowed outside the gleaming skyscraper offices, the anxious young broker worried that «Street» rumors might sink the morning stock price."
+      ]
+    },
+    {
+      "unit_id": "S11",
+      "when": "단어·개념의 뜻 설명·정의·이해·독해('explained', 'meant', 'unfamiliar', 'defined', 'understand', 'Read the lyrics')와 정규 교육·훈련·강습·도서관('flying instruction', 'public education', 'classes in basic', 'library') 맥락에서 주로 발화한다. 다만 Homarus «gam»marus, re-«signed» 같은 일부 이질적 강발화 예외가 섞여 있다.",
+      "does": "설명·정의·교육 맥락에서 대상 전치사(to, in, of), 이해 대상 목적어, 후속 절(that, how, as) 예측을 도울 수 있다.",
+      "positives": [
+        "The young apprentice had never encountered the archaic legal expression before, and after its exact meaning was «explained» to him he felt relieved.",
+        "According to two contemporary literary historians, the influential 1954 lecture effectively «defined» the aesthetic principles behind modern regional poetry.",
+        "Because the instruction booklet omitted diagrams for wiring the older switchboard, the new technician could not «understand», as he learned solely by watching.",
+        "When critics accused the novelist of promoting cynicism, she grew frustrated and always answered, 'Please «read» the chapter before judging the ending.",
+        "Shortly after opening its new community workshop downtown, the technical institute began offering evening classes in «basic» carpentry and electrical safety."
+      ],
+      "near_misses": [
+        "After snapping off the rusty plastic latch on his old toolbox, the mechanic drove downtown to buy a «basic» replacement case without extra trays.",
+        "Standing under the bright gymnasium spotlights before the boxing match, the heavyweight champion flexed his sharply «defined» shoulders for the cameras.",
+        "To speed up image processing inside the mobile phone app, the programmer imported an open-source «library» compiled earlier that afternoon.",
+        "Peering carefully through his foggy spectacles at the brass pressure gauge beside the boiler, the janitor noted that the needle «read» exactly zero.",
+        "Following two painful months limping on his injured right ankle, the retired runner reluctantly «underwent» minor arthroscopic surgery at the county clinic."
+      ]
+    },
+    {
+      "unit_id": "S12",
+      "when": "과거 시점부터 이어지는 지속('has «been» ... since', '«since» 198x', 'Since «January» 5', 'from the 1870«s» «on»')과 시간 경과에 따른 변화·전환('transformation into', 'Prior to the «shift»', 'decreases to ... «for» larger', 'As the series progresses ... By «Part» II', 'later')을 나타내는 토큰에서 일관되게 발화한다. 인과적 'since'나 단순 공간 'on'에서는 발화하지 않는다.",
+      "does": "'since/from ~ on' 뒤 연도·월·'on' 등 시점/지속 표현이나 변화·진행 표현 뒤 새로운 상태·단계를 예측한다.",
+      "positives": [
+        "Originally founded as a small weekly bulletin in 1904, the town newspaper has operated under its present editorial board «since» 1978.",
+        "The brick harbor building opened as a cotton warehouse in 1899, became a public hall in 1931, and has «been» a municipal gallery ever since.",
+        "Following the closure of the coastal timber docks and the shift to trucking, freight traffic saw a sharp decline from the 1960s «on».",
+        "For decades the rural district consistently favored conservative agrarian nominees in state races. Prior to the «shift» toward urban coalitions, turnout remained low.",
+        "As the four-part documentary progresses, the filmmaker gradually turns from archival maps toward intimate personal interviews. By «Part» III the focus is entirely contemporary."
+      ],
+      "near_misses": [
+        "We decided to cancel our afternoon ferry ride across the breezy sound and visit the aquarium instead, «since» dark thunderclouds were gathering overhead.",
+        "Although my cousin loves traveling abroad whenever winter arrives, she has never «been» to any mountain village north of the border.",
+        "After grabbing the heavy glass pitcher out of the refrigerator, the waiter carefully balanced the cold drinks «on» a bright silver tray.",
+        "Exhausted after working an extra twelve-hour hospital «shift» on Sunday night, the tired nurse walked slowly toward her quiet apartment.",
+        "Before restarting the humming lawn tractor inside the wooden shed, the gardener ordered a replacement metal «part» from the rural repair shop."
+      ]
+    },
+    {
+      "unit_id": "S13",
+      "when": "법적·주권적 주장 거부('not recognised by', 'rebuffed'), 법원·재판('Supreme Court', 'court cases', 'civil rights ... trial'), 인종·지역 갈등과 폭동('tense ... riot', 'resented', 'discord') 맥락의 기능어(«not», «by», «with», «a», «the», «and») 및 법률 명사(«Supreme», «civil», «cases»)에서 강하게 발화한다. Arbitron 등 일부 예외가 존재하며, 평온한 문맥의 동일 단어는 발화하지 않는다.",
+      "does": "법적 거부·재판·갈등 맥락에서 행위 주체(by), 법원·소송 명사(Court, cases, trial), 사건 전개어 예측을 도울 가능성이 있다.",
+      "positives": [
+        "Claiming historic fishing privileges granted centuries earlier, the island council declared coastal autonomy, yet this claim was «not» recognized by the national parliament.",
+        "For more than six years, bitter discord among the rival landholders escalated steadily and eventually led to several court «cases».",
+        "Two local officials were convicted of violating federal voting statutes, while a third defendant was acquitted in the federal «civil» rights conspiracy trial.",
+        "After refusing service to the integrated group of travelers, the organizers gathered quietly on the granite steps beside the «Supreme» Court annex.",
+        "Labor relations remained tense throughout the bleak reconstruction winter, «with» the dockside riot erupting shortly after an unresolved wage dispute."
+      ],
+      "near_misses": [
+        "After gently squeezing two bright yellow peaches from the bottom of the wicker basket, the shopper realized they were «not» ripe enough yet.",
+        "Before loading the white delivery van for the charity picnic, two cheerful volunteers neatly stacked several wooden «cases» of sparkling apple cider.",
+        "During her second semester at the state university, the curious sophomore borrowed an introductory «civil» engineering textbook from the basement shelves.",
+        "When the pastry chef sliced into the glossy layered dessert at the wedding reception, guests applauded the «supreme» chocolate ganache filling.",
+        "Outside on the breezy brick patio beneath the grapevine pergola, the smiling waiter poured steaming tomato soup «with» warm garlic bread."
+      ]
+    },
+    {
+      "unit_id": "S14",
+      "when": "지리·통계 기사 없이 인물 중심 서사(전기·음악가·애니·스포츠·군인)에서만 발화하며, 특히 명명된 인물/주체의 발화·사고·결정·경험 동사(«encountered», «refused», «told», «thought», «tell»)와 그 직후 인용구·보문절 첫 토큰(«'», «will», «there»)에서 강하게 발화한다. 비인칭·자연현상·백과사전 설명의 동일 동사는 잘 발화하지 않는다.",
+      "does": "발화·사고·결정 동사 뒤의 보문절·부정사·인용구(that, to, how, 여는 따옴표 등)와 인물 후속 행동 예측을 돕는다.",
+      "positives": [
+        "Although the controversial documentary quickly gained loyal underground listeners, the studio's primary international distributor firmly «refused» to release the film.",
+        "When Elena and her brother attempted to enter the crowded dining hall wearing work boots, she was «told» that guests had to leave.",
+        "While reading two battered biographies about the eccentric inventor late on the tour bus, I «thought», 'This could inspire an unforgettable song.",
+        "Trying to reproduce the complex syncopated bridge from scratched concert tapes, the young drummer could not «tell» how many bars came before the chorus.",
+        "On the very first evening that Martin and his sister spent in the unfamiliar coastal town, they «encountered» strict curfew rules along the pier."
+      ],
+      "near_misses": [
+        "After descending slowly through the thin upper atmosphere of the distant planet, the automated robotic probe «encountered» swirling clouds of dense mineral dust.",
+        "Because icy rainwater had seeped inside the rusted iron hinge overnight, the heavy wooden cellar door stubbornly «refused» to swing open.",
+        "Standing high above the cobbled market square in the quiet fog, the antique brass clock tower steadily «told» the passing quarter hours.",
+        "The pale fractured ridge visible along the northern canyon rim is widely «thought» to have formed during an ancient volcanic eruption.",
+        "Without running a chemical laboratory assay on the dry mineral samples, geologists often find it hard to «tell» which layer contains gypsum."
+      ]
+    },
+    {
+      "unit_id": "S15",
+      "when": "지리적 거리('mi', 'km', 'miles', 'radius'), 면적('total area', 'sq mi'), 방위('northeast', 'south-southeast'), 기후·기온('humid subtropical climate', 'average high temperature') 및 일부 수치 측정 문맥에서 발화한다. 숫자·단위·기후 명사 직전의 관사·공백·닫는 괄호(«a», «the», « », «)»)나 측정·방위어(«total», «miles», «high», «southeast»)에서 주로 발화한다.",
+      "does": "거리·면적 숫자, 단위(mi, km, miles, sq mi), 방위(northeast, southeast), 기후·기온 명사(area, temperature, climate) 예측을 강화한다.",
+      "positives": [
+        "Located along the wooded eastern bluff of the river valley, the township covers a «total» area of 38.4 square miles.",
+        "Along major highways, the regional hub sits 115 mi (185 km) west of Omaha; and 180 mi (290 km«)» northwest of Kansas City.",
+        "When thick winter fog closed the mountain pass overnight, motorists were stranded nearly 85 «miles» away from the nearest heated service plaza.",
+        "Situated inside the mild coastal marine climate zone, the valley remains overcast through spring. The average «high» temperature during August rarely exceeds seventy-four degrees.",
+        "Shortly after forming over warm tropical water before dawn, the swirling depression lay about 240 km south-«southwest» of the outer harbor reef."
+      ],
+      "near_misses": [
+        "Although the smiling woman waved enthusiastically from across the crowded train platform, she turned out to be a «total» stranger.",
+        "After adding one brief parenthetical remark referencing an earlier textbook edition (published in 1995«)» the tired lecturer closed his binder.",
+        "Exhausted after listening to three hours of monotonous committee updates, the daydreaming student felt «miles» away from the noisy conference room.",
+        "Having watched the disciplined apprentice solve two tricky electrical faults in ten minutes, the veteran foreman held a «high» opinion of him.",
+        "Standing awkwardly inside the busy bakery line on Sunday morning, the tourist immediately recognized the man's distinct «northwest» accent from childhood."
+      ]
+    },
+    {
+      "unit_id": "S16",
+      "when": "두 시간 관련 패턴이 겹친다. 첫째는 역사적 사건·임명 연도 '19XX'의 십의 자리 숫자(19«3»5, 19«2»9, 19«6»2)이며, 둘째는 사건이 일어난 시간 구간·이동 중 상황('on their/her «way»', 'During its «operation»', 'During the season', 'At the time of his injury «,»', 'from about 18...', 'Two weeks later ... would «have»') 표현이다.",
+      "does": "19XX 연도의 마지막 숫자, 'on [소유격] way' 뒤 'to'/'back', 시간 구간 구문 뒤 본절 사건 예측을 돕는다.",
+      "positives": [
+        "After completing basic navigation courses at the coastal academy, the young officer was commissioned as an ensign on 4 April 19«4»1.",
+        "Throughout the booming industrial decade before the sharp banking panic of 19«0»7, the port city doubled its annual warehouse capacity.",
+        "After attending a tense evening meeting at the northern parish hall, the two journalists vanished late that night on their «way» back to the hotel.",
+        "Constructed in 1894 by two local merchants near the harbor wharf, the brick ferry terminal thrived for decades. During its «operation» the building hosted thousands daily.",
+        "Leading the league in rebounds despite a bruised wrist in late winter, at the time of his retirement«,» he held three franchise records."
+      ],
+      "near_misses": [
+        "Checking the faded brass mailbox mounted beneath the brick porch light, the courier verified the street address as 19«4»1 Oak Drive.",
+        "After testing several clumsy approaches inside the noisy carpentry garage, the apprentice finally discovered a simpler «way» to align the cabinet hinges.",
+        "Working carefully under bright overhead surgical lamps for nearly four hours, the experienced medical team successfully completed the delicate «operation» before midnight.",
+        "Before leaving for the breezy afternoon picnic near the duck pond, the kids packed apples, cheese, crackers«,» and fresh lemonade.",
+        "Worried that the sudden summer hailstorm might dent the painted metal frames, the careful siblings quickly rolled «their» bicycles inside the wooden shed."
+      ]
+    }
+  ],
+  "long": [
+    {
+      "unit_id": "L01",
+      "when": "다의적·비특정적 유닛으로, 인구조사·시의회·전기·박물관·전쟁사 같은 백과사전식 나열·병렬 문맥에서 앞 문맥이 강하게 암시하는 토큰(individuals, family, Kim, 1, 5, 3, It, of, Mitsubishi, educational, ly 등)에 폭넓게 반응한다. 앞선 병렬 구조나 선행 단서가 없는 평이한 단일 문맥의 동일 토큰은 배제된다.",
+      "does": "모름",
+      "positives": [
+        "According to the town census, 41.2% were married couples living together, 19.5% were single parents, and 39.3% were non-families. Overall, 34.8% of all households were made up of «individuals», and 12.1% had a senior living alone. The average household size fell steadily between 1980 and 2010.",
+        "The median income for a household in the borough was $48,200, and the median income for a «family» was $59,400. Both figures rose slightly compared with the previous decade's survey. Economists attributed the gap to the high share of single-person apartments.",
+        "Members of the harbor commission include Dr. Elena Ruiz, delegate from District 1, Thomas Bell, delegate from District 2, Priya Nair, delegate from District 3, and «Martin» Cole, delegate from District 4. Each delegate serves a staggered three-year term. Public meetings convene on the second Tuesday of every month.",
+        "Alderbrook is the fourth largest city in the state of Oregon, in the United States. «It» is the county seat of Benton County and anchors the regional transit corridor. Established in 1857, the city grew rapidly around river trade and timber mills.",
+        "At the regional track meet, over 450 athletes competed in 24 events. All qualifiers from the meet advance to the Midwest «Track» Invitational, while champions continue to the national finals. The championship was moved to an indoor arena in 2015."
+      ],
+      "near_misses": [
+        "I spent the quiet afternoon talking with three «individuals» at the neighborhood bakery. None of us had met before that morning. We swapped book recommendations until the rain stopped.",
+        "A small «family» waved from the porch as the postal truck pulled away. Their dog barked twice before trotting back inside. Lunch was already cooling on the kitchen table.",
+        "She forgot to return «Martin» his spare umbrella after the concert last Friday. He promised he would pick it up sometime next week. The forecast only called for sunshine anyway.",
+        "«It» sat on the bottom shelf behind two rusted cans of blue paint. Nobody remembered who had bought the old brass lantern. They decided to leave it undisturbed during the move.",
+        "He bought a used pair of «track» spikes at a garage sale for ten dollars. They felt slightly tight around the heel during warmups. He planned to replace the laces before Monday."
+      ]
+    },
+    {
+      "unit_id": "L02",
+      "when": "두 가지 패턴에 반응한다: (1) as/known as/referred to as/renamed/Old Norse for 등으로 도입된 별칭·개작 제목·어원 풀이의 닫는 따옴표(«, », ', 직전 단어)나 괄호 단위 환산 끝, (2) 이유·근거를 잇는 인과·귀속 접속어(due, owing, as). 대화 인용의 닫는 따옴표나 단순 비교·예정 의미의 as·due는 배제된다.",
+      "does": "닫는 따옴표 뒤에는 마침표·괄호·by 같은 경계를, due·owing 뒤에는 to를 예측하는 경향이 있다.",
+      "positives": [
+        "The old sea shanty spread across Atlantic ports during the nineteenth century. Sailors regularly altered its chorus to match local landmarks. In 1998, a folk trio in Halifax reworked the tune as \"Bay Fog Blues«\"». Their version became a staple at coastal festivals.",
+        "Naturalists originally catalogued the moth under a Latin name that has since been retired. Regional guides prefer \"marsh velvetwing\", but the insect is also widely known as the \"dusk moth«\"». Its caterpillars feed exclusively on willow leaves near tidal marshes.",
+        "The tallest ridge above the harbor is called Cinder Top, rising 140 meters above sea level. Local historians trace the label to an Old Norse term for 'ash heap«'». Volcanic basalt along its crest still weathers into dark grey scree.",
+        "The ferry terminal operated profitably for nearly forty years before passenger numbers fell. After closing in the late 1980s «due» to highway expansion, the timber pier stood abandoned. Preservation groups later converted the warehouse into a maritime gallery.",
+        "During his tenure as chief engineer, the rail network shifted from steam to electric locomotives. The central depot was designated an emergency control hub «owing» to its direct links with three regional yards. Backup generators were installed beneath the west platform in 1974."
+      ],
+      "near_misses": [
+        "\"Please hand me the brass wrench beside the toolbox«\"», Carla called from beneath the porch. Her brother searched the grass before tossing it over. They finished tightening the railing before sunset.",
+        "The baker scribbled a note reading 'back at two o'clock«'» and taped it inside the door. Regulars paused outside for a moment before heading across the plaza. The aroma of rye bread drifted down the block.",
+        "The next commuter train is «due» at platform four in exactly seven minutes. Passengers glanced at the departure board and shifted their umbrellas. A light drizzle began falling along the tracks.",
+        "He remained deeply «owing» to his landlord after two missed paychecks that winter. Friends offered to help him sort out a revised payment plan. By April he had finally cleared the balance.",
+        "The cedar canoe glided «as» smoothly over the pond as a fallen leaf. Both paddlers dipped their oars in quiet rhythm near the reeds. A heron watched motionless from a submerged log."
+      ]
+    },
+    {
+      "unit_id": "L03",
+      "when": "대조·양보·반박·불가능·제한적 원인·논란 설명이 이어지는 담화(unable, impossible, although, but, however, to the contrary, accusations, due to 등) 안에서 절 경계 문장부호(., ,)와 기능어·내용어(that, from, a, it, few, documentary, reside)에 반응한다. 대립·부정·해명 맥락이 없는 단순 서술문의 동일 부호·기능어는 배제된다.",
+      "does": "모름",
+      "positives": [
+        "Critics accused the foundation of steering research funds toward favored universities. Board members rejected the claim in two public hearings last spring. The foundation insists, to the contrary, «that» every proposal was scored by an independent blind panel.",
+        "A tugboat reached the outer reef shortly after midnight to assist the stranded barge. Because gale-force swells kept washing over the bow, it proved impossible to secure a tow line to the hull«.». Coast guard planners waited until dawn to reassess the salvage.",
+        "Initially the craft fair occupied only a single hallway in the civic auditorium. Over the years, as more regional potters and weavers joined the roster«,», organizers expanded the event across three city blocks. Admission remained free for local residents.",
+        "Historians long assumed the coastal villagers perished during an outbreak of plague in 1742. Recent bone analyses suggest, however, that many victims were actually suffering «from» severe scurvy rather than any contagious infection. Trade ledgers confirm that supply ships had stopped arriving two winters earlier.",
+        "The director denied that the film glorified reckless behavior among street racers. He urged reporters to examine the bleak ending alongside the opening interviews. \"Can you view it as a «documentary», or do you assume we endorsed every scene?\" he asked."
+      ],
+      "near_misses": [
+        "The clerk placed the blue folder beside the calendar and checked «that» the address label was straight. He stamped the envelope neatly with today's date. The morning courier arrived right on schedule.",
+        "Sunlight warmed the wooden bench overlooking the botanical garden«.». Two sparrows hopped across the gravel path chasing crumbs. Families strolled slowly past the blooming tulips.",
+        "Fresh basil, ripe tomatoes, and sweet garlic filled the ceramic bowl on the counter«,». Emma stirred the olive oil gently while the pasta boiled. Dinner would be ready in fifteen minutes.",
+        "The children collected shiny pebbles «from» the shallow edge of the creek. They sorted the stones by color inside a cardboard shoebox. A cool breeze rustled the maple branches overhead.",
+        "The museum scheduled a «documentary» about migrating monarch butterflies for Saturday afternoon. Tickets were available online or at the main lobby desk. Free postcards were handed out to visiting students."
+      ]
+    },
+    {
+      "unit_id": "L04",
+      "when": "희귀 고유명사·전문 용어·외래어·복합어의 단어 중간 서브워드(Akats-uki, h-Pa, Head-lam, matric-ulated, gl-acial, sympath-izing, multi-purpose, re-equipping)와 숫자 내부 한 자리 숫자(23-2, 1-4, 129-9)에 주로 반응하며, 수치 분해·고정 연어(of which, including [수], setting policy, began weakening)도 포함한다. 맥락상 강하게 제약되지 않은 일반 단어나 첫 음절은 배제된다.",
+      "does": "단어·수치의 남은 철자나 직후 문장부호·전치사·다음 자릿수(예: sympath→izing, 232→,900)를 예측하나 단일 효과는 불명확함.",
+      "positives": [
+        "Surveyors recorded a sharp drop in barometric pressure ahead of the autumn squall. Readings dipped to 964 mbar (964 h«Pa») shortly before midnight at the harbor station. By morning, gusts had pushed inland across the agricultural valley.",
+        "Before entering the conservatory, the young violinist studied under a private mentor in Vienna. She completed her secondary exams early and matric«ulated» at the academy in 1927. Her debut recital drew praise from two national critics.",
+        "After brushing the rocky peninsula, the tropical storm spent six hours passing directly over coastal foothills. Cut off from warm ocean water, the system rapidly lost structure and began «weakening». Rainbands lingered over the interior basin through Tuesday.",
+        "The city council operates as the legislative branch of municipal government. Its members debate zoning ordinances, set «policy», and approve the annual transit budget each November. Voters elect seven representatives every four years.",
+        "According to the national land registry, the nature reserve covers 68.4 square miles (177 square kilometers), of «which» 61.2 square miles consist of protected wetland. Public boardwalks cross only a small fraction of the northern marsh. The remaining acres are closed during nesting season."
+      ],
+      "near_misses": [
+        "The biology teacher wrote the letters «Pa» on the chalkboard to test whether students recalled chemical symbols. Only two hands rose in the back row. She smiled and handed out a quick reference sheet.",
+        "The candidate «weakening» her grip on the wooden handrail paused halfway down the wet steps. Wait, let us watch her steady herself with the umbrella before crossing. The stairwell lighting was unusually dim that evening.",
+        "They drafted a loose house «policy» about sharing the laundry machine on weekends. Mostly everyone just left a sticky note when a cycle ran late. Disputes rarely lasted more than five minutes.",
+        "We visited three bakeries downtown, one of «which» stayed open until midnight on Fridays. My cousin picked up a box of lemon tarts for the train ride. We shared them before reaching the second station.",
+        "She stood near the fence watching a pale «moon» rise behind the birch trees. Distant traffic hummed softly beyond the park wall. Her scarf slipped loose as the evening air cooled."
+      ]
+    },
+    {
+      "unit_id": "L05",
+      "when": "백과사전식 문서—특히 미국 도시·교통·방송·행정 목록 문맥—에서 앞서 등장한 구문·템플릿·고유명사·번호가 다시 반복될 때 그 연속 토큰(the market, Meridian, FM [주파수], Highway 19, 5...6...7, McCarty, 2000, routing 등)에 강하게 반응한다. 선행 반복이나 병렬 템플릿 없이 처음 등장하는 동일 토큰은 배제된다.",
+      "does": "반복 템플릿의 다음 고정 요소(접미사, 's, 주파수·노선 번호, 연도 뒷자리 등)를 복사·완성한다.",
+      "positives": [
+        "KBTR-TV serves as the market's ABC affiliate from studios on Oak Avenue. WPLV-TV operates as the market's NBC affiliate and airs local weather hourly. Under a shared agreement, it also partners with KQDN-TV, the «market»'s CBS affiliate.",
+        "Other popular stations in the valley include KRVN (FM 98.3), KLPX (FM 94.1), and KTYM (FM 102.7). Listeners seeking classical recordings tune to KSMU (FM 91.5). Late-night jazz broadcasts air locally on KWNZ (FM «9»5.9).",
+        "U.S. Highway 24 runs west toward Topeka and east to Illinois. U.S. Highway 75 crosses north through Omaha to the Canadian border. State Highway 12 runs northeast to Marion, while State Highway 1«8» runs west to Elkton.",
+        "In 2008, the precinct logged 3,200 calls for service, 1,400 of which required formal reports. In 2008, the division expanded its night patrol unit with twelve vehicles. By late «2»008, response times had dropped sharply.",
+        "3 Riverfront Historic District — roughly bounded by 4th St, 9th St, and Water Ave. 4 Foundry Historic District — roughly bounded by 11th Ave, 14th Ave, and Mill St. «5» Tanner Historic District — roughly bounded by 6th St, 10th St, and Pine Ave."
+      ],
+      "near_misses": [
+        "We wandered through the crowded Saturday «market» looking for ripe peaches and fresh mint. Vendors called out prices beneath bright striped awnings. A fiddler played lively reels beside the fountain.",
+        "The antique clock on the fireplace mantel chimed «9» times before everyone realized it was already late. Guests quickly folded their napkins and reached for their coats. Outside, snow had begun dusting the hedges.",
+        "The camper packed a folded map of Route 1«8» inside the glove compartment before leaving town. It was his first long solo road trip along the coast. He stopped twice just to photograph lighthouses.",
+        "Researchers estimate that a new battery chemistry may reach commercial ships around «2»040. Early prototypes remain expensive and heavy for long ocean crossings. Engineers plan further sea trials next summer.",
+        "My daughter proudly held up «5» painted seashells she gathered near the tide pools. Each shell had a tiny speckled spiral along the rim. She arranged them neatly on the sunny windowsill."
+      ]
+    },
+    {
+      "unit_id": "L06",
+      "when": "군 계급·공식 직함·영국 훈장·방송 콜사인·밴드/대회명·외래 고유명사 등 다중 단어 고유 명칭의 내부 토큰이나 서브워드(Air Officer Commanding, air commodore, Air Vice Marshal, Order of the British Empire, Queen's Birthday, Schutzstaffel, Gekitō, Tysfjorden, WMDN, beauty pageant, Flying Burrito Brothers)에 반응한다. 직함·고유명사 문맥이 없는 일반 동형어는 배제된다.",
+      "does": "공식 직함·명칭·외래 고유명사의 다음 단어나 남은 음절(예: Officer→Commanding, Vice→Marshal, commod→ore, W→MDN)을 예측한다.",
+      "positives": [
+        "After completing staff training in Portsmouth, Admiral Grant assumed command of the Atlantic fleet. Promoted in 1962, he successively served as Rear «Admiral» Commanding Home Waters and later Naval Liaison Officer. His retirement ceremony took place aboard the flagship in Plymouth.",
+        "For his leadership during the coastal rescue mission, Captain Reid was appointed a Member of «the» Order of the British Empire in 1957. Two years later he received a further citation in the Queen's Birthday Honours. His medals remain displayed at the county museum.",
+        "Following the merger of three regional broadcasters, the network moved its newsroom downtown. Its flagship station, WBTV-TV, shares transmission towers with «W»RLD-TV and a public educational channel. Digital subchannels carry round-the-clock radar updates.",
+        "The historical archive holds declassified blueprints from the wartime aircraft ministry. One folder documents liaison meetings between foreign engineers and senior officials in the Luft«waffe» procurement office. Analysts reviewed the sketches to reconstruct early wing designs.",
+        "In 1994, a local contestant from Vermont won the Miss America «beauty» pageant held in Atlantic City. Newspapers across the state praised her piano performance during the talent round. She spent the following year touring elementary schools nationwide."
+      ],
+      "near_misses": [
+        "An «admiral» blue ribbon hung beside the framed watercolor in the hallway. Nobody remembered which county fair had awarded the prize decades ago. The frame itself needed a quick dusting.",
+        "He placed «the» ceramic mug carefully on the wooden coaster before opening his notebook. Rain tapped softly against the attic windowpane. He scribbled down three errands for Monday morning.",
+        "Please write the letter «W» clearly inside the upper-right square of the form. Incomplete sheets will be returned to the front desk for corrections. Pens were provided near the stapler.",
+        "The garden club admired the natural «beauty» of the wildflower meadow behind the barn. Butterflies drifted between patches of clover and purple asters. Volunteers trimmed only the narrow walking path.",
+        "A lone «officer» directed bicycle traffic away from the flooded intersection near the park. Commuters slowed politely and followed the chalk detour arrows. The drain cleared an hour later."
+      ]
+    },
+    {
+      "unit_id": "L07",
+      "when": "과거 시제의 연대기·전기·역사 서사 안에서 두 패턴에 반응한다: (1) 앞선 1900년대 연도 흐름과 이어지는 연도의 십의 자리 숫자(19[3]5, 19[2]9, 19[6]2), (2) 여정·시간 구간·역사 전개 구문(on their/her way, At the time of, During its operation, from about ... through, would have, rapidly repaired). 단순 수량이나 비서사적 표현의 동일 단어·숫자는 배제된다.",
+      "does": "연도 뒷자리나 여정·시간 구문 뒤의 후속 어구(way→back/to, would→have 등)를 예측하나 단일 효과는 제한적임.",
+      "positives": [
+        "Born in 1908 in Cork, Clara Byrne studied botany in Dublin and graduated in 1930. She joined the national herbarium in 1932 and published her first field manual on 4 May 19«3»6. Three years later she led an expedition across western Ireland.",
+        "The town expanded rapidly after the bridge opened in 1912, adding two brick factories by 1918. Even during the severe banking panic of 19«1»9, local shipyards kept their docks busy. Employment stayed steady until the late twenties.",
+        "In October 1924, three surveyors rode into the highlands to inspect a damaged telegraph line. Heavy fog closed over the pass after sunset, and two pack mules slipped on «their» way back to the valley camp. A search party located them unharmed at dawn.",
+        "The timber lighthouse served coastal shipping along the narrow strait from 1874 until 1951. During its «operation», keepers logged more than four thousand passing schooners each season. Today the restored tower functions as a seasonal museum.",
+        "After the flood washed out both eastern levees in 1893, river traffic halted completely. Despite the devastation, the stone aqueduct above the mill was «rapidly» repaired, carrying water again within three weeks. Farmers replanted the lower meadows before June."
+      ],
+      "near_misses": [
+        "The warehouse clerk stamped inventory code 19«3»6 onto the crate of spare hinges. Nobody had checked the back aisle since winter. He stacked three similar boxes underneath the skylight.",
+        "The students folded paper airplanes neatly while waiting for the hallway bell to ring. Each group invented its own «way» of curving the wings for distance. The teacher smiled and asked them to clear the desks.",
+        "The routine knee «operation» took barely forty minutes under local anesthesia. Nurses rolled the patient gently into the recovery room beside the courtyard. By dinner he was joking with his visitors.",
+        "Workers parked «their» delivery vans neatly behind the bakery before sunrise. Trays of warm sourdough loaves slid smoothly down the steel rack. Coffee brewed steadily behind the counter.",
+        "The barista «rapidly» wiped spilled foam off the chrome espresso tray during the morning rush. Customers lined up patiently near the chalkboard menu. Soft guitar music played overhead."
+      ]
+    },
+    {
+      "unit_id": "L08",
+      "when": "선행하는 숫자·날짜·도로 목록의 병렬 패턴 속에서 다자리 숫자의 개별 자릿수(0~9)나 서수 접미사(th)에 반응한다. 주로 번호 매겨진 거리·도로명(23rd Ave, 15th St, 19th St, 26th Ave, 13th St), 연도(1907, 2009, 1979, 1991, 1974), 일자(22 June), 기록 횟수(12 carries)가 해당된다. 병렬 목록·연대기가 없는 임의 숫자는 배제된다.",
+      "does": "이어지는 자릿수, 서수 접미사(th/rd), 도로명(St/Ave/Street/Avenue), 또는 월·단위 명사(June, carries)를 예측한다.",
+      "positives": [
+        "1 Harbor Historic District — roughly bounded by 8th St, 12th Ave, and 5th St. 2 Quarry Historic District — roughly bounded by 14th St, 21st Ave, and 1«6»th St. 3 Depot Historic District — roughly bounded by 9th St and 17th Ave.",
+        "The municipal library originally opened at the corner of 6th Street and 22nd Avenue. After renovations, the archives shifted two blocks east to 24«th» Avenue. The former reading room now houses a small print shop.",
+        "The Brick Hotel opened in 1904, and the Atlas Hotel opened in 1908. The Harborview Hotel was completed in 19«0»9, followed by the Grand Annex two winters later. All four served passengers arriving via the rail junction.",
+        "He assumed office as deputy commissioner on 14 March 1982. The governor honored him for emergency response leadership on 2«7» May. He retired to the coast following the 1986 election.",
+        "The quarterback left the field with a sprained ankle early in the second quarter. Stepping in as backup against Denver, Ruiz completed 14 passes on «1»9 attempts for two scores. Coaches praised his composure under heavy pressure."
+      ],
+      "near_misses": [
+        "She scribbled the locker combination 1«6» on the inside cover of her gym notebook. Last semester she kept forgetting whether it ended with a seven. The hallway smelled faintly of floor wax.",
+        "This «th»irsty puppy drained half his water bowl after chasing sticks in the park. Wait, he trotted back to the grass and flopped straight into the shade. A gentle breeze cooled the patio.",
+        "He accidentally typed 19«0»9 dollars instead of nineteen dollars into the informal party spreadsheet. Everyone burst out laughing when the pizza split came up huge. He fixed the decimal right away.",
+        "My aunt plans to bake «2»7 lemon scones for the neighborhood book club this Saturday. She borrowed two extra baking sheets from next door. The kitchen table was already dusted with flour.",
+        "Only «1» stray sock remained sitting inside the dryer after folding the towels. Nobody could ever explain where the matching stripe disappeared. They tossed it into the spare basket."
+      ]
+    },
+    {
+      "unit_id": "L09",
+      "when": "두세 패턴이 혼재한다: (1) 단어·문구·가사의 의미·이해·설명·정의 맥락(meaning was explained, meant ,, unfamiliar to him, Read the lyrics, defined, could not understand ,), (2) 앞선 단어·명칭·연도의 장기 반복·바꿔쓰기(African American library, From 1870 to, Homarus gammarus), (3) 제도적 동사·형용사(underwent, basic, re-signed). 의미·반복 맥락 없는 동일 단어는 배제된다.",
+      "does": "모름",
+      "positives": [
+        "Visitors asked why locals called the ridge a 'kettle'. Though the guide did not know the geological term at first, once its meaning was «explained» to her she included it on every tour. Tourists appreciated learning how melting glaciers shaped the basin.",
+        "When engineers reviewed the handwritten wiring diagram, they noticed an odd dashed loop near the relay. The apprentice admitted the symbol was unfamiliar to him, and the foreman could not understand«,» either, because the manual had vanished years ago. They traced each cable manually before testing.",
+        "According to the marine biologist, the reef survey \"in effect, «defined» the boundary between the outer lagoon and the open shelf.\" Her wording was adopted by two regional fisheries boards. Subsequent maps kept the same dotted contour line.",
+        "Critics dismissed the ballad after barely skimming the first verse. The songwriter replied in an interview, \"'«Read» the lyrics carefully before claiming the story mocks farmers.'\" Several reviewers softened their stance the following month.",
+        "A clinic for dockworkers opened on Canal Street in 1903, and a clinic for railway crews opened near the depot a year later. The maritime «clinic» remained the only facility treating coastal fishermen for nearly two decades. Both merged into the county hospital in 1938."
+      ],
+      "near_misses": [
+        "The mechanic «explained» how to reset the tripped breaker inside the garage closet. It took only a quick flip of the red switch to restore power. Everyone went back to watching the storm outside.",
+        "She nodded softly while trying to understand«,» and decided to buy the smaller suitcase anyway. Wait, the bright teal strap would make it easy to spot at the carousel. She zipped it shut and laughed.",
+        "The athlete had sharply «defined» shoulders after months of early morning swimming practice. Her coach adjusted the lap timer beside the starting block. The pool echoed with splashes from lane three.",
+        "«Read» the bright green flyer taped to the community center door if you want free gardening seeds. Volunteers distribute packets every Wednesday morning until noon. No registration form is needed.",
+        "They passed a small veterinary «clinic» tucked between the bookstore and a florist shop. A ginger cat slept calmly on the sunlit reception counter. Bell chimes rang whenever the glass door swung open."
+      ]
+    },
+    {
+      "unit_id": "L10",
+      "when": "비유적·관용적 표현 속 구체적·시각적 명사/동사(fabric of, flood of, legislative arm, redshirt, Sewn together, A Cloud Drifting, second star) 및 반복되는 복합 고유명사·전문 용어의 서브워드(Old Red Sandstone, Shadow Imitation Technique, moulted)에 반응한다. 관용·반복 맥락 없는 평이한 문자 그대로의 사용은 배제된다.",
+      "does": "모름",
+      "positives": [
+        "Historians argue that the public library network strengthened the social «fabric» of rural towns across the region. For decades it offered immigrants free language books and quiet study rooms. Scholars still cite those reading halls as engines of civic trust.",
+        "When the town offered vacant farm plots to young families for a symbolic fee, officials expected modest interest. Instead, the advertisement triggered a «flood» of applications from six neighboring provinces. Within a year every plot had been leased.",
+        "The tribunal serves as the judicial «arm» of the regional council, resolving boundary disputes and reviewing local ordinances. Three appointed judges sit on the panel for six-year terms. Decisions may be appealed to the national court.",
+        "Early geologists mapped vast bands of Triassic Red Shale across the eastern valley. Over millions of years, rivers eroded the Triassic Red «Shale» into steep terraced canyons. Hikers still spot banded layers along the dry creek beds.",
+        "The protagonist relies on the Mist Veil Art, a clan technique that shrouds the arena in drifting fog. Throughout the tournament arc, commentators praised her mastery of the «Mist» Veil Art against faster rivals. A sequel novel expanded on the technique's origins."
+      ],
+      "near_misses": [
+        "The seamstress smoothed a bolt of striped linen «fabric» across the oak cutting table. She pinned paper sleeves carefully along the chalk lines. Sunlight flickered through the shop's narrow front window.",
+        "Heavy spring rains caused a minor «flood» across the gravel driveway behind the barn. Boots splashed through ankle-deep puddles near the chicken coop. By Tuesday afternoon the water had soaked back into the soil.",
+        "He rested his sore «arm» on a folded towel after carrying groceries up three flights of stairs. A warm mug of tea helped him relax on the sofa. Tomorrow he planned to unpack slowly.",
+        "Workers stacked thin sheets of grey «shale» beside the decorative garden wall. A mason tapped each slab gently into place with a rubber mallet. Moss was already creeping along the older stones.",
+        "A faint layer of «mist» drifted low over the empty soccer field before breakfast. Two crows hopped along the damp goalpost looking for beetles. The morning bell rang softly from the nearby school."
+      ]
+    },
+    {
+      "unit_id": "L11",
+      "when": "지리적 거리·면적·반경·기후 또는 정량적 스포츠·드래프트 기록 템플릿 안의 직전 도입어·단위·괄호·방위(total area of, in a X-mile radius, ( X km ) northeast of, X mi, south-southeast, X miles away, humid subtropical climate zone, average high temperature, 27th overall pick, touchdown)에 반응한다. 이런 정량·지리 템플릿이 없는 일반 문맥은 배제된다.",
+      "does": "거리·면적 수치(93, 231, 45.1, 65-mile), 서수(27th), 방위(northeast of), 단위·기후 명사(area, temperature, away)를 예측한다.",
+      "positives": [
+        "According to the provincial census office, the island municipality has a «total» area of 38.4 sq mi (99 km2), mostly rocky woodland. Roughly one-fifth of the shoreline forms sheltered coves. Fishing villages cluster along the southern bay.",
+        "The metro area counts 185,400 residents inside a 35-mile (56 km) radius and 412,000 in «a» 55-mile (89 km) radius. Commuter rail lines link the outer suburbs to the downtown core. Growth has centered near the highway exits.",
+        "Along federal highways, the town sits 74 mi (119 km) west of Columbus; 128 mi (206 km«)» north of Louisville; and 195 mi (314 km) east of St. Louis. Freight trucks pass through the junction around the clock.",
+        "At 0600 UTC, the weather bureau upgraded the offshore disturbance to a tropical depression. The center was tracked roughly 280 mi (450 km) west-«northwest» of Cabo San Lucas. Forecasters warned coastal vessels to expect rising swells.",
+        "The rescue cutter steamed toward the disabled trawler anchored only 95 «miles» away off the northern headland. Heavy fog slowed visibility to under half a kilometer. Radio contact remained steady throughout the approach."
+      ],
+      "near_misses": [
+        "The camping trip turned into a «total» mess when the tent zipper snapped during a rainstorm. Everyone squeezed giggling into the hatchback until sunrise. Wet sleeping bags hung across the porch the next day.",
+        "She found «a» quiet corner near the potted ferns to read her paperback. Soft espresso steam rose from the counter across the room. Outside, bicycles glided calmly along the shaded lane.",
+        "The editor added a brief footnote (see Chapter Four«)» explaining the earlier spelling change. Most casual readers barely paused before turning the page. A revised index appeared at the back.",
+        "Tourists from the «northwest» flocked to the cozy bookstore during the autumn leaf festival. Shopkeepers brewed spiced cider near the entrance. Wooden racks groaned beneath stacks of local memoirs.",
+        "After two months of practice, his guitar playing sounded «miles» ahead of where it had started. Friends clapped loudly after the final chorus. He grinned and tucked the pick behind a string."
+      ]
+    },
+    {
+      "unit_id": "L12",
+      "when": "특정 시작 시점부터 이어지는 시간적 지속(since 1985, has been ... since, Since January 5, from the 1870s on)과 시간에 따른 상태 변화·진전(transformation into, decreases to ... for [단계], Prior to the shift, After the third moult ... takes on, By Part II, later)에 반응한다. 이유 의미의 since, 지속 시점 없는 수동태, 단순 공간 전치사 on·대상 for는 배제된다.",
+      "does": "since·from 뒤에는 시작 시점·on·지속 상태를, 변화 표현 뒤에는 전환되는 새 단계·집단·시기를 예측한다.",
+      "positives": [
+        "The harbor beacon opened in 1902 and was automated fifty years later. Renamed the North Light in 1958, it has «been» the port's sole guiding lantern since. Local sailors still paint its iron railings every spring.",
+        "The municipal council has used a ranked-choice ballot system «since» 1994. Voter turnout climbed steadily across the first three elections. Several neighboring towns later studied the ordinance for their own charters.",
+        "A drop in timber harvests forced three sawmills to close across the upper valley. Census tables record a steady decline in population from the 1930s «on». Several one-room schoolhouses shut down before the war ended.",
+        "The county has backed the conservative ticket in every general election since 1980. Prior to the «shift» toward rural conservatives, voters consistently supported agrarian labor candidates for nearly sixty years. Analysts link the change to suburban growth.",
+        "Young turtles shed their outer scutes up to four times each summer. As their shells harden with age, the rate slows to once every two years «for» mature adults. Biologists use growth rings to estimate age."
+      ],
+      "near_misses": [
+        "The paint on the hallway ceiling had «been» scratched slightly while movers carried up the tall bookcase. The landlord assured them a quick touch-up would cover the mark. They unpacked the dishes that evening.",
+        "«Since» the bus arrived ten minutes early, Maya missed her usual ride to the station. She shrugged and walked briskly down the sunny avenue. A bakery on the corner smelled warmly of cinnamon.",
+        "Two ceramic flowerpots rested neatly «on» the narrow brick ledge outside the kitchen window. Mint leaves spilled slightly over the glazed rims. Raindrops beaded softly across the green stems.",
+        "Press the left «shift» key firmly whenever you want to capitalize the first letter of a file name. The old laptop keyboard stuck slightly near the bottom corner. He wiped the keys gently with a cloth.",
+        "Mom packed an extra thermos of hot soup «for» the elderly neighbor shoveling snow. He thanked her warmly from the front steps. Steam curled upward into the crisp winter air."
+      ]
+    },
+    {
+      "unit_id": "L13",
+      "when": "나란히 배치되는 분할·대조·범위 구조의 연결어와 두 번째 항목—특히 방위 쌍(southern and eastern, southwest to northeast, Western and Southwestern), 숫자 범위(10-12, ten to twenty), 병렬 쌍(Training and Maintenance, creamy white or very pale red, distinct from ... Atlantic Ocean)—에 반응한다. 짝이나 범위 대비가 없는 단독 방위·숫자·단어는 배제된다.",
+      "does": "모름",
+      "positives": [
+        "The zoning map splits the waterfront into four distinct sectors. The northern and western strips house shipping piers, while the southern and «eastern» portions are reserved for public parks. Ferry terminals sit between the two zones.",
+        "A diagonal greenbelt cuts across the county from the southwest corner up to the «northeast» corner. Trail markers guide cyclists through wetlands and oak groves along the corridor. Planners linked three former rail beds to form the route.",
+        "Following the reorganization, the ministry merged its legacy Training and Logistics Bureaus. The combined Training and «Maintenance» Division took over fleet servicing across five regional depots. Staff moved into the new headquarters in April.",
+        "The upper academy covers grades 9-1«2» and enrolls roughly 1,100 students from four nearby towns. Classes meet on an eight-period rotating schedule. Science laboratories occupy the entire west wing.",
+        "The coloration separates the northern race from its coastal cousin. The throat scales of the inland lizard are bright amber, whereas those of the island population are pale grey or «very» dull brown. Field guides highlight the contrast in dorsal plates."
+      ],
+      "near_misses": [
+        "An «eastern» breeze fluttered the linen curtains beside the open bedroom window. Distant gulls circled slowly above the quiet marina. She poured a tall glass of iced water.",
+        "The flock of geese wheeled lazily toward the «northeast» over the dry cornfield. Children stopped swinging on the playground to point at the V-formation. Autumn clouds drifted steadily behind the ridge.",
+        "Routine «maintenance» on the elevator kept residents using the wooden stairs all Tuesday morning. A hand-lettered sign taped beside the button apologized for the noise. By dinner the bell chimed smoothly again.",
+        "He picked up «2» glossy magazines from the rack beside the dentist's reception desk. Both issues focused on home gardens and seasonal recipes. His name was called three minutes later.",
+        "The soup tasted «very» salty after the lid slipped off the ceramic shaker. They added diced potatoes and extra water to balance the broth. Everyone still asked for seconds with crusty bread."
+      ]
+    },
+    {
+      "unit_id": "L14",
+      "when": "법률·재판·소송, 공식적 거부·불인정(not recognised by, rebuffed), 인종·사회적 갈등과 폭동(Supreme Court, civil rights ... murders trial, discord ... court cases, tense ... riot, resented) 맥락 내부의 다양한 토큰(not, by, Supreme, civil, cases, with, a, the 등)에 반응한다. 법·갈등·거부 맥락이 없는 일상 용례는 배제된다.",
+      "does": "모름",
+      "positives": [
+        "A regional council proclaimed the harbor strip an independent customs zone in 1996. Its petition cited a lapsed nineteenth-century trade treaty with the mainland. This claim was «not» recognized by the national government.",
+        "In the same diplomatic dispute, the envoy demanded formal arbitration over fishing quotas in the strait. The proposal was rejected «by» the maritime tribunal within weeks. Both fleets later resumed talks under neutral observers.",
+        "Protesters assembled along the marble steps opposite the «Supreme» Court annex before oral arguments began. Barricades separated rival groups while reporters gathered beneath the colonnade. Justices issued their ruling on the voting-rights challenge in June.",
+        "Following a lengthy federal investigation, four organizers were indicted and two acquitted in the state «civil» rights conspiracy trial. Testimony spanned six weeks inside the crowded downtown courthouse. Legal historians later called the verdict a turning point.",
+        "Bitter land disputes between rival orchard owners escalated across the valley throughout the 1920s. The prolonged discord triggered several court «cases» over irrigation rights. Two families sold their holdings and relocated before the rulings arrived."
+      ],
+      "near_misses": [
+        "She was «not» entirely sure whether the library stayed open past six on Thursdays. Her phone battery had died near the subway turnstile. She hurried up the brick steps just in case.",
+        "The sturdy cedar table was crafted «by» a retired cabinetmaker down the lane. Its surface gleamed softly under the warm dining pendant. Visitors always ran their hands along the smooth edge.",
+        "Everyone voted for the «supreme» vegetable pizza loaded with olives and roasted peppers. Boxes stacked up quickly beside the paper plates. Leftover slices disappeared before the movie ended.",
+        "My cousin graduated as a «civil» engineer and now designs footbridges across small creeks. She travels frequently to inspect steel beams after heavy storms. Her desk stays cluttered with rolled blueprints.",
+        "Dockhands unloaded twenty wooden packing «cases» filled with glass jars before noon. Chalk marks along each lid indicated fragile tableware inside. Forklifts hummed quietly between the aisles."
+      ]
+    },
+    {
+      "unit_id": "L15",
+      "when": "일화·전기적 서사에서 발화·사고·인식·평가·거절 동사(told, thought, tell, refused, learning, praised, suggested)와 그 직후 시작되는 인용부호·보문·종속절(«, ', that, how, there, will, 주어 등)에 강하게 반응한다. 보문·인용이 없는 단순 명사 용법이나 공간적 위치·단순 동작 문맥은 배제된다.",
+      "does": "발화·사고·인지 동사 뒤에서 인용부호(')나 보문·간접화법(that, how, to, there, 주어·조동사)의 시작을 예측한다.",
+      "positives": [
+        "When the quartet arrived at the segregated hall, the manager barred them from entering through the lobby. The lead singer was «told» that if he returned after closing via the alley, he could collect his fee. The group canceled the tour stop in protest.",
+        "The distributor grew alarmed by the controversial lyrics printed on the inner sleeve. After reviewing advance press clippings, the parent label «refused» to release the record as scheduled. Copies finally appeared under a smaller imprint six months later.",
+        "Recalling the strange diary entry she found in the attic trunk, Clara paused halfway down the stairs. \"I «thought», 'This cannot possibly belong to my grandfather.'\" She checked the yellowed date stamped inside the cover.",
+        "While rehearsing the fast tempo shift before the chorus, the new violinist repeatedly missed the cue. Because the recording sounded muffled, he could not «tell» how many beats preceded the cymbal crash. The conductor tapped out the count slowly.",
+        "After the bridge section fell apart twice in rehearsal, the horn players gathered around the score. The bandleader told them «there» were six full measures before the key change. On the next run, the ensemble locked smoothly together."
+      ],
+      "near_misses": [
+        "Grandpa «told» a wildly exaggerated fishing story while everyone peeled apples on the porch. His eyes twinkled as the supposed pike grew longer every minute. The grandchildren dissolved into laughter.",
+        "A sudden «thought» crossed her mind while lacing up her hiking boots near the gate. She had left the kitchen kettle sitting close to the burner. She dashed inside to double-check the knob.",
+        "Could you «tell» the bright orange pepper apart from the ripe mango inside the grocery bag? Wait, the bag sat folded beneath the celery stalks. She peeked inside before guessing.",
+        "My neighbor politely «refused» the second slice of walnut pie with a warm smile. He had already finished a generous plate of roast squash. Rain pattered calmly against the veranda roof.",
+        "We spotted a red fox resting peacefully over «there» beside the stone fence. It twitched one ear before curling back into the tall grass. Nobody moved a muscle until it slipped away."
+      ]
+    },
+    {
+      "unit_id": "L16",
+      "when": "수동태·과거분사 구문(was written, based on, annotated to, set to, was returned, required for, a fixed, despite drawing)에 반응하며, 특히 노래·시·가사·캐릭터 등 창작·음악 작업의 제작·편곡·기원·표기 맥락에 강하게 치우쳐 있다. 능동형 사용이나 수동·분사 구조가 없는 단순 전치사 용례는 배제된다.",
+      "does": "수동·분사 어구 뒤에서 행위자·출처·목적 전치사나 병렬 분사(by, in, on, to, for, and produced)를 예측한다.",
+      "positives": [
+        "\"Harbor Bells\" is a folk ballad by Scottish singer Ewan Grant from his fourth album. It was «written» and arranged by Grant during a winter stay in Aberdeen. Acoustic cello accompanies his voice on the final chorus.",
+        "Critics noted that the protest anthem drew heavily on stories from an overnight rail strike in Chicago. The songwriter confirmed it was partly based «on» conversations he overheard at the union hall. Early demos featured only harmonica and foot stomps.",
+        "The hymn survives in an 1848 parish notebook preserved inside the city archives. Its simple melody is printed in triple meter and annotated «to» note that singers should slow at each refrain. Choirs still perform it at harvest services.",
+        "During the autumn storm, three fishing buoys snapped free and drifted toward the eastern reef. A damaged marker belonging to the northern port was «returned» to Halifax aboard a survey ship. Technicians replaced its beacon lens before winter.",
+        "Before the council authorized expanding the ferry pier, inspectors demanded updated tide charts. A detailed bathymetry report was the final document «required» for the environmental permit. Dredging began once the harbor board signed off."
+      ],
+      "near_misses": [
+        "He promised to «write» down the soup recipe on an index card after dinner. Most nights he just tossed herbs in by taste alone. Friends always asked for the exact pepper ratio.",
+        "The stray calico rested peacefully «on» the sun-warmed concrete steps outside the studio. A gentle breeze ruffled the tall lavender bushes nearby. Passersby smiled and stepped quietly around her.",
+        "She hurried «to» the corner post office before the afternoon pickup truck pulled away. Two birthday cards waited neatly inside her canvas tote. She barely caught the clerk locking the gate.",
+        "After two busy weeks visiting relatives abroad, Julia finally «returned» home late Sunday night. Her porch light glowed softly through the light mist. She boiled water for tea and unpacked a scarf.",
+        "Finishing the steep stone staircase «required» steady pacing and plenty of cool water. Tourists paused halfway up to photograph the red tiled rooftops below. A brass telescope stood at the summit."
+      ]
+    }
+  ]
+}
