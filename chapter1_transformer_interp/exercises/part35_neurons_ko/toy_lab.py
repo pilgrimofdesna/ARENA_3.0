@@ -247,16 +247,23 @@ def rosetta_polarization_demo(
             h = torch.relu(x @ W.T)
             out = torch.relu(h @ W + b)
             eval_loss = float((I_vec * (out - x) ** 2).mean())
-            V = torch.relu(W).T  # [n_feat, m]
+            # v2.1 fix (F2.1): use signed W.T (do NOT drop negative weights with relu before axis test)
+            # and count true single-feature neurons (exactly 1 active aligned feature maps to that neuron).
+            V = W.T  # [n_feat, m]
             norms = V.norm(dim=1)
             active = norms > 0.25
             Vn = V[active] / norms[active, None].clamp(min=1e-8)
-            max_axis_cos = Vn.max(dim=1).values if len(Vn) else torch.zeros(0)
+            max_axis_cos = Vn.abs().max(dim=1).values if len(Vn) else torch.zeros(0)
             if len(Vn):
-                best_neuron = Vn.argmax(dim=1)
-                n_mono_neurons = len(set(best_neuron[max_axis_cos > cos_thr].tolist()))
+                best_neuron = Vn.abs().argmax(dim=1)
+                aligned_neurons = best_neuron[max_axis_cos > cos_thr].tolist()
+                from collections import Counter
+                counts_per_n = Counter(aligned_neurons)
+                n_mono_neurons = sum(1 for _, c in counts_per_n.items() if c == 1)
+                n_mono_features = int((max_axis_cos > cos_thr).sum())
             else:
                 n_mono_neurons = 0
+                n_mono_features = 0
             # 활성 R² 순도 (상위 1개 특징이 뉴런 분산의 >80% 설명)
             alive = h.std(dim=0) > 1e-3
             if alive.any():
@@ -265,8 +272,8 @@ def rosetta_polarization_demo(
                 x_c = (x - x.mean(0)) / (x.std(0) + 1e-8)
                 max_r2 = ((ha_c.T @ x_c) / len(x)).pow(2).max(dim=1).values
                 n_r2_80 = int((max_r2 > 0.80).sum())
-                Wp = torch.relu(W[alive])
-                w_pur = Wp.pow(2).max(dim=1).values / (Wp.pow(2).sum(dim=1) + 1e-8)
+                Wa = W[alive]
+                w_pur = Wa.pow(2).max(dim=1).values / (Wa.pow(2).sum(dim=1) + 1e-8)
                 n_wpur_80 = int((w_pur > 0.80).sum())
             else:
                 n_r2_80 = 0
@@ -275,7 +282,7 @@ def rosetta_polarization_demo(
                 dict(
                     M=int(m),
                     n_represented=int(active.sum()),
-                    n_mono_features=int((max_axis_cos > cos_thr).sum()),
+                    n_mono_features=n_mono_features,
                     n_mono_neurons=int(n_mono_neurons),
                     mono_fraction=float(n_mono_neurons / m),
                     n_r2_80=n_r2_80,
@@ -296,4 +303,48 @@ def rosetta_polarization_demo(
         power_law_exponent=float(beta),
         power_law_r2=float(r2),
         config=dict(n_feat=n_feat, importance_exp=importance_exp, p_base=p_base, p_exp=p_exp, cos_thr=cos_thr, steps=steps, seed=seed),
+    )
+
+
+def rosetta_multiseed_demo(
+    m_list: tuple[int, ...] = (8, 16, 32, 64, 96),
+    seeds: tuple[int, ...] = tuple(range(10)),
+    **kwargs,
+) -> dict:
+    """Run rosetta_polarization_demo across multiple seeds and summarize count distribution & beta sign.
+
+    Honest check for F2.1: verifies whether a single-seed positive exponent survives multi-seed replication.
+    """
+    import numpy as np
+
+    per_seed = []
+    counts = {m: [] for m in m_list}
+    betas_all = []
+    betas_4 = []
+    for sd in seeds:
+        res = rosetta_polarization_demo(m_list=m_list, seed=sd, **kwargs)
+        c_map = {r["M"]: r["n_mono_neurons"] for r in res["rows"]}
+        for m in m_list:
+            counts[m].append(c_map[m])
+        betas_all.append(res["power_law_exponent"])
+        # Also fit on first 4 widths if len(m_list) >= 4
+        if len(m_list) >= 4:
+            xs4 = np.log(list(m_list[:4]))
+            ys4 = np.log([max(c_map[m], 0.5) for m in m_list[:4]])
+            b4, _ = np.polyfit(xs4, ys4, 1)
+            betas_4.append(float(b4))
+        per_seed.append(dict(seed=int(sd), counts=[c_map[m] for m in m_list], beta=float(res["power_law_exponent"])))
+    summary = {
+        str(m): dict(mean=float(np.mean(counts[m])), min=int(np.min(counts[m])), max=int(np.max(counts[m])))
+        for m in m_list
+    }
+    return dict(
+        m_list=list(m_list),
+        seeds=[int(s) for s in seeds],
+        per_seed=per_seed,
+        summary_by_m=summary,
+        n_negative_beta=int(sum(b < 0 for b in betas_all)),
+        beta_range=[float(min(betas_all)), float(max(betas_all))],
+        n_negative_beta_first4=int(sum(b < 0 for b in betas_4)) if betas_4 else None,
+        beta_first4_range=[float(min(betas_4)), float(max(betas_4))] if betas_4 else None,
     )

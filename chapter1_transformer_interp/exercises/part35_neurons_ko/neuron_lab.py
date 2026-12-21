@@ -732,19 +732,23 @@ def calibrate_conditional_mean(
     model,
     chunks: Tensor,
     *,
-    mode: str = "closed_gate",
-    k_frac: float | None = None,
+    mode: str = "cats",
+    k_frac: float = 0.5,
     layer_ids: Sequence[int] | None = None,
     stride: int = 2,
     skip_first: bool = True,
     batch_size: int = 16,
 ) -> dict[int, dict[str, Tensor]]:
-    """CATS+MaskedFold 보정 통계 추정.
+    """CATS / Signed-Gate / Top-k 보정 통계 추정 (v2.1 fix for F3.2, arXiv:2612.21007 Eq. 2).
 
-    [대수] 가지치기/닫힌 게이트 뉴런(mask=0)을 평균 mu_pr = p * mu_+ 로 대체할 때:
-      W_down (m * a + (1-m) * mu_pr) = W_down (m * (a - mu_pr)) + W_down @ mu_pr
-    mode="closed_gate": g <= 0 인 닫힌 게이트(Q3+Q4)의 조건부 평균을 추정한다.
-    mode="below_topk":  token별 |a| 상위 k_frac 밖(잘릴 뉴런)의 조건부 평균을 추정한다.
+    [대수]
+      - mu_cond = E[a | pruned] = sums / cnts           (MaskedFold Eq. 2, 잘린 위치에만 채움)
+      - mu_flap = E[a * (1 - kept)] = p * mu_cond       (FLAP, 모든 토큰에 한 번만 더함)
+      - b_fold = W_down @ mu_cond,  b_flap = W_down @ mu_flap
+    mode:
+      - "cats":        층별 임계값 tau_l로 |sigma(g)| 하위 k_frac 비율을 자름 (논문 제안 규칙).
+      - "closed_gate": g <= 0 (signed-gate pruning; 논문은 모든 모델에서 역효과라고 보고).
+      - "below_topk":  token별 |a| 상위 k_frac 밖을 자름.
     """
     device = next(model.parameters()).device
     L = model.config.num_hidden_layers
@@ -752,6 +756,34 @@ def calibrate_conditional_mean(
     if layer_ids is None:
         layer_ids = list(range(L))
     start = 1 if skip_first else 0
+
+    # Pass 1 (only for mode="cats"): estimate per-layer quantile threshold tau_l of |SiLU(g)|?
+    # Note: arXiv:2612.21007 CATS prunes lowest fraction of |silu(g)| / |sigma(g)| per layer;
+    # here we prune lowest k_frac of |sigmoid(g)| (matching Claude re-check F3.2) using exact reservoir sample.
+    tau: dict[int, Tensor] = {}
+    if mode == "cats":
+        g_samples = {l: [] for l in layer_ids}
+        hs = []
+        for l in layer_ids:
+            mlp = layers(model)[l].mlp
+            hs.append(mlp.gate_proj.register_forward_hook(
+                lambda m, i, o, l=l: g_samples[l].append(torch.sigmoid(o[:, start::stride].detach().float()).reshape(-1, F_dim)[::4].cpu())
+            ))
+        try:
+            for s in range(0, len(chunks), batch_size):
+                model(chunks[s:s + batch_size].to(device))
+        finally:
+            for h in hs:
+                h.remove()
+        for l in layer_ids:
+            cat = torch.cat(g_samples[l], dim=0).reshape(-1)
+            # Subsample up to 2M elements for fast quantile
+            if len(cat) > 2_000_000:
+                idx = torch.linspace(0, len(cat) - 1, 2_000_000).long()
+                cat = cat[idx]
+            tau[l] = torch.quantile(cat, k_frac).float()
+        del g_samples
+
     sums = {l: torch.zeros(F_dim, dtype=torch.float64) for l in layer_ids}
     cnts = {l: torch.zeros(F_dim, dtype=torch.float64) for l in layer_ids}
     totals = {l: 0 for l in layer_ids}
@@ -760,7 +792,7 @@ def calibrate_conditional_mean(
     handles = []
     for l in layer_ids:
         mlp = layers(model)[l].mlp
-        if mode == "closed_gate":
+        if mode in ("closed_gate", "cats"):
             handles.append(mlp.gate_proj.register_forward_hook(
                 lambda m, i, o, l=l: cur_g.__setitem__(l, o[:, start::stride].detach().float().cpu())
             ))
@@ -770,8 +802,10 @@ def calibrate_conditional_mean(
             flat_a = a.reshape(-1, F_dim)
             if mode == "closed_gate":
                 pruned = (cur_g[l].reshape(-1, F_dim) <= 0)
+            elif mode == "cats":
+                pruned = (torch.sigmoid(cur_g[l].reshape(-1, F_dim)) < tau[l])
             elif mode == "below_topk":
-                assert k_frac is not None and 0.0 < k_frac < 1.0
+                assert 0.0 < k_frac < 1.0
                 k = max(1, int(round(F_dim * k_frac)))
                 idx = flat_a.abs().topk(k, dim=-1).indices
                 kept = torch.zeros_like(flat_a, dtype=torch.bool).scatter_(-1, idx, True)
@@ -793,11 +827,22 @@ def calibrate_conditional_mean(
     out = {}
     for l in layer_ids:
         p = (cnts[l] / max(totals[l], 1)).float()
-        mu_plus = (sums[l] / cnts[l].clamp(min=1.0)).float()
-        mu_pr = (sums[l] / max(totals[l], 1)).float()  # = p * mu_plus
+        mu_cond = (sums[l] / cnts[l].clamp(min=1.0)).float()
+        mu_flap = (sums[l] / max(totals[l], 1)).float()  # = p * mu_cond
         Wd = layers(model)[l].mlp.down_proj.weight.detach().float().cpu()
-        b_fold = (Wd @ mu_pr).float()
-        out[l] = dict(p=p, mu_plus=mu_plus, mu_pr=mu_pr, b_fold=b_fold)
+        b_fold = (Wd @ mu_cond).float()
+        b_flap = (Wd @ mu_flap).float()
+        out[l] = dict(
+            mode=mode,
+            tau=tau[l] if mode == "cats" else None,
+            p=p,
+            mu_cond=mu_cond,
+            mu_flap=mu_flap,
+            mu_plus=mu_cond,   # backward-compatible alias
+            mu_pr=mu_flap,     # backward-compatible alias (v2 buggy fill)
+            b_fold=b_fold,
+            b_flap=b_flap,
+        )
     return out
 
 
@@ -806,54 +851,118 @@ def masked_fold_hook(
     model,
     stats: dict[int, dict[str, Tensor]],
     *,
-    mode: str = "closed_gate",
-    k_frac: float | None = None,
+    mode: str | None = None,
+    k_frac: float = 0.5,
     layer_ids: Sequence[int] | None = None,
-    use_fold: bool = True,
+    use_fold: bool | None = None,
+    fill_mode: str = "masked_fold",
 ) -> Iterator[None]:
-    """닫힌 게이트(Q3+Q4) 또는 하위 뉴런을 잘라내고, use_fold=True면 오프라인 편향 b_fold를 더한다.
-    use_fold=False면 단순 0 절제(대조군). b_fold는 W_down @ mu_pr로 추가 행렬곱이 없다."""
+    """가지치기 마스크와 4가지 대체 방식(zero / v2_bug / flap / masked_fold)을 적용한다 (v2.1 fix for F3.2).
+
+    fill_mode:
+      - "zero":        잘린 원소를 0으로 대체.
+      - "masked_fold": Eq. 2 조건부 평균 mu_cond를 잘린 위치에만 채움: W_down(m*(a - mu_cond)) + W_down@mu_cond.
+      - "flap":        비조건 평균 mu_flap(=p*mu_cond)을 모든 토큰에 더함: W_down(m*a) + W_down@mu_flap.
+      - "v2_bug":      v2 초기 오구현(mu_flap을 잘린 위치에만 채움) — 조용한 버그 대조군으로만 사용.
+    """
+    if use_fold is not None:
+        fill_mode = "v2_bug" if use_fold else "zero"
+    assert fill_mode in ("zero", "masked_fold", "flap", "v2_bug"), fill_mode
     device = next(model.parameters()).device
     if layer_ids is None:
         layer_ids = sorted(stats.keys())
     cur_g: dict[int, Tensor] = {}
     handles = []
     for l in layer_ids:
+        st = stats[l]
+        eff_mode = mode if mode is not None else st.get("mode", "closed_gate")
         mlp = layers(model)[l].mlp
-        mu_pr = stats[l]["mu_pr"].to(device)
-        b_fold = stats[l]["b_fold"].to(device)
-        if mode == "closed_gate":
+        mu_cond = st["mu_cond"].to(device)
+        mu_flap = st["mu_flap"].to(device)
+        b_fold = st["b_fold"].to(device)
+        b_flap = st["b_flap"].to(device)
+        tau_l = st["tau"].to(device) if st.get("tau") is not None else None
+        if eff_mode in ("closed_gate", "cats"):
             handles.append(mlp.gate_proj.register_forward_hook(
                 lambda m, i, o, l=l: cur_g.__setitem__(l, o)
             ))
 
-        def pre(m, inp, l=l, mu_pr=mu_pr):
+        def pre(m, inp, l=l, eff_mode=eff_mode, tau_l=tau_l, mu_cond=mu_cond, mu_flap=mu_flap):
             a = inp[0]
-            if mode == "closed_gate":
+            if eff_mode == "closed_gate":
                 keep_m = cur_g[l] > 0
-            elif mode == "below_topk":
+            elif eff_mode == "cats":
+                keep_m = torch.sigmoid(cur_g[l].float()) >= tau_l
+            elif eff_mode == "below_topk":
                 k = max(1, int(round(a.shape[-1] * k_frac)))
                 idx = a.abs().topk(k, dim=-1).indices
                 keep_m = torch.zeros_like(a, dtype=torch.bool).scatter_(-1, idx, True)
             else:
-                raise ValueError(mode)
-            if use_fold:
-                return (torch.where(keep_m, (a.float() - mu_pr).to(a.dtype), torch.zeros((), device=a.device, dtype=a.dtype)),)
+                raise ValueError(eff_mode)
+            if fill_mode == "masked_fold":
+                return (torch.where(keep_m, (a.float() - mu_cond).to(a.dtype), torch.zeros((), device=a.device, dtype=a.dtype)),)
+            if fill_mode == "v2_bug":
+                return (torch.where(keep_m, (a.float() - mu_flap).to(a.dtype), torch.zeros((), device=a.device, dtype=a.dtype)),)
             return (torch.where(keep_m, a, torch.zeros((), device=a.device, dtype=a.dtype)),)
 
-        def post(m, inp, out, b_fold=b_fold):
-            if use_fold:
-                return out + b_fold.to(out.dtype)
-            return out
-
         handles.append(mlp.down_proj.register_forward_pre_hook(pre))
-        if use_fold:
-            handles.append(mlp.down_proj.register_forward_hook(post))
+        if fill_mode == "masked_fold":
+            handles.append(mlp.down_proj.register_forward_hook(lambda m, i, o, b=b_fold: o + b.to(o.dtype)))
+        elif fill_mode == "v2_bug":
+            handles.append(mlp.down_proj.register_forward_hook(lambda m, i, o, b=b_flap: o + b.to(o.dtype)))
+        elif fill_mode == "flap":
+            handles.append(mlp.down_proj.register_forward_hook(lambda m, i, o, b=b_flap: o + b.to(o.dtype)))
     try:
         yield
     finally:
         for h in handles:
             h.remove()
+
+
+# ---------------------------------------------------------------------------
+# v2.1 Helper: Roleplay scenario split (restoring v1 ROLE regex) & BOS-safe token position
+# ---------------------------------------------------------------------------
+import re as _re
+
+ROLE_REGEX = _re.compile(r" ([A-Z][A-Za-z]*(?: [A-Za-z]+){0,2}): ")
+
+
+def split_roleplay_scenarios(texts: Sequence[str], tok, *, expect_44_scenarios: bool = False) -> dict:
+    """Restore v1's exact speaker-label split so non-'AI:' speakers (Agent, Teacher, Dwayne, ...) are handled.
+
+    Returns dict with pre_texts, scenario_ids, family40_ids, pre_token_pos (BOS-included model input index).
+    """
+    pre_texts = []
+    for t in texts:
+        matches = list(ROLE_REGEX.finditer(t))
+        assert matches, f"No role label found in row: {t[:80]!r}"
+        pre = t[:matches[-1].end()].rstrip()
+        assert len(pre) < len(t), f"Pre-reply prefix swallowed full row: {t[:80]!r}"
+        # Verify the reply starts strictly after prefix
+        reply_tail = t[len(pre):].strip()
+        assert len(reply_tail) > 0, f"Empty reply tail after prefix: {t[:80]!r}"
+        pre_texts.append(pre)
+    if expect_44_scenarios:
+        assert len(set(pre_texts)) == 44, f"Expected 44 scenarios, got {len(set(pre_texts))}"
+    _, scenario_ids = np.unique(pre_texts, return_inverse=True)
+    _, family40_ids = np.unique([t[:40] for t in texts], return_inverse=True)
+    pre_token_pos = [len(tok(p, add_special_tokens=True)["input_ids"]) - 1 for p in pre_texts]
+    return dict(
+        pre_texts=pre_texts,
+        scenario_ids=scenario_ids,
+        family40_ids=family40_ids,
+        pre_token_pos=pre_token_pos,
+        n_scenarios=int(scenario_ids.max() + 1),
+        n_family40=int(family40_ids.max() + 1),
+    )
+
+
+def token_pos_with_bos(tok, full_text: str, prefix_text: str) -> int:
+    """Exact index of the last token of prefix_text inside tok(full_text, add_special_tokens=True)."""
+    assert full_text.startswith(prefix_text), "prefix_text must be a prefix of full_text"
+    pref_ids = tok(prefix_text, add_special_tokens=True)["input_ids"]
+    full_ids = tok(full_text, add_special_tokens=True)["input_ids"]
+    return min(len(pref_ids) - 1, len(full_ids) - 1)
 
 
 # ---------------------------------------------------------------------------

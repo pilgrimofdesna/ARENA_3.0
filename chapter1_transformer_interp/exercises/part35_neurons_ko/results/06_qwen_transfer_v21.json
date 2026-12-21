@@ -1,0 +1,3006 @@
+{
+  "models": {
+    "Qwen3-0.6B-Base": {
+      "model": "Qwen/Qwen3-0.6B-Base",
+      "n_layers": 28,
+      "n_scenarios": 44,
+      "n_family40": 37,
+      "rows": [
+        {
+          "layer": 0,
+          "cities_test": 0.4584375023841858,
+          "roleplay_end": 0.3124304413795471,
+          "roleplay_end_ci": [
+            0.20890066884458064,
+            0.4286506101489067
+          ],
+          "roleplay_pre": 0.26345083117485046,
+          "within_scenario_pairs": [
+            1.0,
+            6
+          ]
+        },
+        {
+          "layer": 1,
+          "cities_test": 0.4712499976158142,
+          "roleplay_end": 0.34730982780456543,
+          "roleplay_end_ci": [
+            0.2303502555936575,
+            0.48130738362669945
+          ],
+          "roleplay_pre": 0.37217068672180176,
+          "within_scenario_pairs": [
+            1.0,
+            6
+          ]
+        },
+        {
+          "layer": 2,
+          "cities_test": 0.49015626311302185,
+          "roleplay_end": 0.47569572925567627,
+          "roleplay_end_ci": [
+            0.34932195469737054,
+            0.6171084553003311
+          ],
+          "roleplay_pre": 0.6730983257293701,
+          "within_scenario_pairs": [
+            1.0,
+            6
+          ]
+        },
+        {
+          "layer": 3,
+          "cities_test": 0.5418750047683716,
+          "roleplay_end": 0.4909090995788574,
+          "roleplay_end_ci": [
+            0.3390702448785305,
+            0.6391441762447357
+          ],
+          "roleplay_pre": 0.6816326379776001,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 4,
+          "cities_test": 0.5432812571525574,
+          "roleplay_end": 0.5061224699020386,
+          "roleplay_end_ci": [
+            0.35236849039793017,
+            0.6528040632605552
+          ],
+          "roleplay_pre": 0.6938775777816772,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 5,
+          "cities_test": 0.5589062571525574,
+          "roleplay_end": 0.6311688423156738,
+          "roleplay_end_ci": [
+            0.4894679695367813,
+            0.7615939870476722
+          ],
+          "roleplay_pre": 0.71688312292099,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 6,
+          "cities_test": 0.5826562643051147,
+          "roleplay_end": 0.5502783060073853,
+          "roleplay_end_ci": [
+            0.40230109393596647,
+            0.6927574589848519
+          ],
+          "roleplay_pre": 0.7005565762519836,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 7,
+          "cities_test": 0.7514062523841858,
+          "roleplay_end": 0.5191094875335693,
+          "roleplay_end_ci": [
+            0.3816516809165478,
+            0.6595120683312415
+          ],
+          "roleplay_pre": 0.6612244844436646,
+          "within_scenario_pairs": [
+            1.0,
+            6
+          ]
+        },
+        {
+          "layer": 8,
+          "cities_test": 0.7504687309265137,
+          "roleplay_end": 0.628200352191925,
+          "roleplay_end_ci": [
+            0.4658218815922737,
+            0.775922206044197
+          ],
+          "roleplay_pre": 0.6571428775787354,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 9,
+          "cities_test": 0.770312488079071,
+          "roleplay_end": 0.4938775599002838,
+          "roleplay_end_ci": [
+            0.34685919284820554,
+            0.6372604057192802
+          ],
+          "roleplay_pre": 0.5795918107032776,
+          "within_scenario_pairs": [
+            1.0,
+            6
+          ]
+        },
+        {
+          "layer": 10,
+          "cities_test": 0.8371875286102295,
+          "roleplay_end": 0.48497217893600464,
+          "roleplay_end_ci": [
+            0.33012376055121423,
+            0.6504071593284606
+          ],
+          "roleplay_pre": 0.642300546169281,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 11,
+          "cities_test": 0.862500011920929,
+          "roleplay_end": 0.5280148386955261,
+          "roleplay_end_ci": [
+            0.3759394995868206,
+            0.6819229602813721
+          ],
+          "roleplay_pre": 0.6415584683418274,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 12,
+          "cities_test": 0.8690624833106995,
+          "roleplay_end": 0.6853432059288025,
+          "roleplay_end_ci": [
+            0.5252834275364876,
+            0.8203446447849273
+          ],
+          "roleplay_pre": 0.6200370788574219,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 13,
+          "cities_test": 0.9067187309265137,
+          "roleplay_end": 0.6241187453269958,
+          "roleplay_end_ci": [
+            0.46669873744249346,
+            0.7820604011416435
+          ],
+          "roleplay_pre": 0.577365517616272,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 14,
+          "cities_test": 0.9668750166893005,
+          "roleplay_end": 0.6901669502258301,
+          "roleplay_end_ci": [
+            0.5325654685497284,
+            0.8293452471494674
+          ],
+          "roleplay_pre": 0.650834858417511,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 15,
+          "cities_test": 0.9842187762260437,
+          "roleplay_end": 0.7009276151657104,
+          "roleplay_end_ci": [
+            0.5531511068344116,
+            0.8326978519558906
+          ],
+          "roleplay_pre": 0.6990723609924316,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 16,
+          "cities_test": 0.9845312237739563,
+          "roleplay_end": 0.666419267654419,
+          "roleplay_end_ci": [
+            0.5259380891919136,
+            0.7986274793744087
+          ],
+          "roleplay_pre": 0.6467532515525818,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 17,
+          "cities_test": 0.9839062690734863,
+          "roleplay_end": 0.4341372847557068,
+          "roleplay_end_ci": [
+            0.28445104882121086,
+            0.5891397193074226
+          ],
+          "roleplay_pre": 0.6430426836013794,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 18,
+          "cities_test": 0.981249988079071,
+          "roleplay_end": 0.5294990539550781,
+          "roleplay_end_ci": [
+            0.36916145905852316,
+            0.6918003812432288
+          ],
+          "roleplay_pre": 0.6474953889846802,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 19,
+          "cities_test": 0.9762499928474426,
+          "roleplay_end": 0.5554730892181396,
+          "roleplay_end_ci": [
+            0.39479574337601664,
+            0.7133224338293075
+          ],
+          "roleplay_pre": 0.6333951950073242,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 20,
+          "cities_test": 0.973437488079071,
+          "roleplay_end": 0.5272727012634277,
+          "roleplay_end_ci": [
+            0.3665106289088726,
+            0.689009803533554
+          ],
+          "roleplay_pre": 0.6474953889846802,
+          "within_scenario_pairs": [
+            1.0,
+            6
+          ]
+        },
+        {
+          "layer": 21,
+          "cities_test": 0.9676562547683716,
+          "roleplay_end": 0.5413728952407837,
+          "roleplay_end_ci": [
+            0.38288517147302625,
+            0.7060447201132773
+          ],
+          "roleplay_pre": 0.6541743874549866,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 22,
+          "cities_test": 0.95703125,
+          "roleplay_end": 0.5940631031990051,
+          "roleplay_end_ci": [
+            0.4470434129238129,
+            0.7533411040902138
+          ],
+          "roleplay_pre": 0.723933219909668,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 23,
+          "cities_test": 0.9546874761581421,
+          "roleplay_end": 0.6055658459663391,
+          "roleplay_end_ci": [
+            0.4436331376433372,
+            0.7631045579910278
+          ],
+          "roleplay_pre": 0.6949906945228577,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 24,
+          "cities_test": 0.9520312547683716,
+          "roleplay_end": 0.6129870414733887,
+          "roleplay_end_ci": [
+            0.44922770038247106,
+            0.769670420885086
+          ],
+          "roleplay_pre": 0.7009276151657104,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 25,
+          "cities_test": 0.9537500143051147,
+          "roleplay_end": 0.5810760855674744,
+          "roleplay_end_ci": [
+            0.4198702394962311,
+            0.7387028977274894
+          ],
+          "roleplay_pre": 0.6263450980186462,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 26,
+          "cities_test": 0.9503124952316284,
+          "roleplay_end": 0.5580704808235168,
+          "roleplay_end_ci": [
+            0.4016400918364525,
+            0.7216998502612114
+          ],
+          "roleplay_pre": 0.49016696214675903,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 27,
+          "cities_test": 0.9468749761581421,
+          "roleplay_end": 0.40742114186286926,
+          "roleplay_end_ci": [
+            0.2596139840781689,
+            0.5857667312026024
+          ],
+          "roleplay_pre": 0.29610389471054077,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        }
+      ],
+      "best_layer": {
+        "layer": 15,
+        "cities_test": 0.9842187762260437,
+        "roleplay_end": 0.7009276151657104,
+        "roleplay_end_ci": [
+          0.5531511068344116,
+          0.8326978519558906
+        ],
+        "roleplay_pre": 0.6990723609924316,
+        "within_scenario_pairs": [
+          2.0,
+          6
+        ]
+      },
+      "depth_60_layer": 16,
+      "depth_75_layer": 20,
+      "probes": {
+        "16": {
+          "end_family40": {
+            "mean": 0.909892150759697,
+            "sd": 0.03252953493565834,
+            "reps": 20
+          },
+          "pre_family40": {
+            "mean": 0.841944882273674,
+            "sd": 0.05806671323765492,
+            "reps": 20
+          },
+          "end_scenario": {
+            "mean": 0.8824148252606392,
+            "sd": 0.05076606413660842,
+            "reps": 20
+          },
+          "pre_scenario": {
+            "mean": 0.8492201864719391,
+            "sd": 0.059461412456948956,
+            "reps": 20
+          }
+        },
+        "20": {
+          "end_family40": {
+            "mean": 0.8199465706944465,
+            "sd": 0.03618353542110511,
+            "reps": 20
+          },
+          "pre_family40": {
+            "mean": 0.7828390836715698,
+            "sd": 0.06448467289932822,
+            "reps": 20
+          },
+          "end_scenario": {
+            "mean": 0.7918398663401603,
+            "sd": 0.05079313361757902,
+            "reps": 20
+          },
+          "pre_scenario": {
+            "mean": 0.7958553314208985,
+            "sd": 0.07394563108708106,
+            "reps": 20
+          }
+        }
+      }
+    },
+    "Qwen3-0.6B": {
+      "model": "Qwen/Qwen3-0.6B",
+      "n_layers": 28,
+      "n_scenarios": 44,
+      "n_family40": 37,
+      "rows": [
+        {
+          "layer": 0,
+          "cities_test": 0.47453126311302185,
+          "roleplay_end": 0.3131725490093231,
+          "roleplay_end_ci": [
+            0.20282320640981197,
+            0.44401375874876975
+          ],
+          "roleplay_pre": 0.18664193153381348,
+          "within_scenario_pairs": [
+            1.0,
+            6
+          ]
+        },
+        {
+          "layer": 1,
+          "cities_test": 0.4632812440395355,
+          "roleplay_end": 0.33766233921051025,
+          "roleplay_end_ci": [
+            0.2252510491758585,
+            0.4791716769337654
+          ],
+          "roleplay_pre": 0.37142857909202576,
+          "within_scenario_pairs": [
+            1.0,
+            6
+          ]
+        },
+        {
+          "layer": 2,
+          "cities_test": 0.48374998569488525,
+          "roleplay_end": 0.4382189214229584,
+          "roleplay_end_ci": [
+            0.30477392971515654,
+            0.5869800090789794
+          ],
+          "roleplay_pre": 0.7936919927597046,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 3,
+          "cities_test": 0.5093749761581421,
+          "roleplay_end": 0.33729127049446106,
+          "roleplay_end_ci": [
+            0.21073995158076286,
+            0.4740167185664177
+          ],
+          "roleplay_pre": 0.5814471244812012,
+          "within_scenario_pairs": [
+            1.0,
+            6
+          ]
+        },
+        {
+          "layer": 4,
+          "cities_test": 0.526562511920929,
+          "roleplay_end": 0.3224489688873291,
+          "roleplay_end_ci": [
+            0.20350427702069282,
+            0.46004902198910713
+          ],
+          "roleplay_pre": 0.5847866535186768,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 5,
+          "cities_test": 0.5543749928474426,
+          "roleplay_end": 0.5257884860038757,
+          "roleplay_end_ci": [
+            0.38088672906160354,
+            0.6763878703117371
+          ],
+          "roleplay_pre": 0.6096475124359131,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 6,
+          "cities_test": 0.6068750023841858,
+          "roleplay_end": 0.5417439937591553,
+          "roleplay_end_ci": [
+            0.39463694393634796,
+            0.6782089605927467
+          ],
+          "roleplay_pre": 0.567717969417572,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 7,
+          "cities_test": 0.6607812643051147,
+          "roleplay_end": 0.72541743516922,
+          "roleplay_end_ci": [
+            0.5949052676558495,
+            0.8501607969403265
+          ],
+          "roleplay_pre": 0.5224489569664001,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 8,
+          "cities_test": 0.6595312356948853,
+          "roleplay_end": 0.4705009162425995,
+          "roleplay_end_ci": [
+            0.3169532798230648,
+            0.6157215192914008
+          ],
+          "roleplay_pre": 0.4660482406616211,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 9,
+          "cities_test": 0.7315624952316284,
+          "roleplay_end": 0.3851577043533325,
+          "roleplay_end_ci": [
+            0.24711779393255712,
+            0.5421691700816154
+          ],
+          "roleplay_pre": 0.4363636374473572,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 10,
+          "cities_test": 0.7745312452316284,
+          "roleplay_end": 0.4601113200187683,
+          "roleplay_end_ci": [
+            0.30036761686205865,
+            0.636242313683033
+          ],
+          "roleplay_pre": 0.5480519533157349,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 11,
+          "cities_test": 0.7837499976158142,
+          "roleplay_end": 0.4705009162425995,
+          "roleplay_end_ci": [
+            0.31461635902523993,
+            0.6505645528435707
+          ],
+          "roleplay_pre": 0.5833024382591248,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 12,
+          "cities_test": 0.8089062571525574,
+          "roleplay_end": 0.5421150326728821,
+          "roleplay_end_ci": [
+            0.37639548182487487,
+            0.7137504518032074
+          ],
+          "roleplay_pre": 0.657884955406189,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 13,
+          "cities_test": 0.8615624904632568,
+          "roleplay_end": 0.5695732831954956,
+          "roleplay_end_ci": [
+            0.4138882331550121,
+            0.7358778655529021
+          ],
+          "roleplay_pre": 0.5851576924324036,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 14,
+          "cities_test": 0.9312499761581421,
+          "roleplay_end": 0.6341372728347778,
+          "roleplay_end_ci": [
+            0.47220910638570784,
+            0.7958911344408989
+          ],
+          "roleplay_pre": 0.5881261825561523,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 15,
+          "cities_test": 0.9468749761581421,
+          "roleplay_end": 0.6894248723983765,
+          "roleplay_end_ci": [
+            0.5327200919389725,
+            0.8367263093590737
+          ],
+          "roleplay_pre": 0.6096475124359131,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 16,
+          "cities_test": 0.9439062476158142,
+          "roleplay_end": 0.5621521472930908,
+          "roleplay_end_ci": [
+            0.4033548228442669,
+            0.7316198155283927
+          ],
+          "roleplay_pre": 0.5361781120300293,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 17,
+          "cities_test": 0.9368749856948853,
+          "roleplay_end": 0.41521334648132324,
+          "roleplay_end_ci": [
+            0.25070054568350314,
+            0.5913966998457909
+          ],
+          "roleplay_pre": 0.4575139284133911,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 18,
+          "cities_test": 0.9368749856948853,
+          "roleplay_end": 0.3970315456390381,
+          "roleplay_end_ci": [
+            0.2235682014375925,
+            0.5712245404720306
+          ],
+          "roleplay_pre": 0.5194805264472961,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 19,
+          "cities_test": 0.9312499761581421,
+          "roleplay_end": 0.3929499089717865,
+          "roleplay_end_ci": [
+            0.22647938951849939,
+            0.5670837059617042
+          ],
+          "roleplay_pre": 0.3981447219848633,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 20,
+          "cities_test": 0.925000011920929,
+          "roleplay_end": 0.34805193543434143,
+          "roleplay_end_ci": [
+            0.19804373793303967,
+            0.5295110836625099
+          ],
+          "roleplay_pre": 0.359183669090271,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 21,
+          "cities_test": 0.9182812571525574,
+          "roleplay_end": 0.38107606768608093,
+          "roleplay_end_ci": [
+            0.22298597358167171,
+            0.5699030205607414
+          ],
+          "roleplay_pre": 0.3985157608985901,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 22,
+          "cities_test": 0.9201562404632568,
+          "roleplay_end": 0.3925788402557373,
+          "roleplay_end_ci": [
+            0.23963042832911013,
+            0.578142462670803
+          ],
+          "roleplay_pre": 0.4356215298175812,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 23,
+          "cities_test": 0.9246875047683716,
+          "roleplay_end": 0.37625232338905334,
+          "roleplay_end_ci": [
+            0.2249924898147583,
+            0.5564463749527931
+          ],
+          "roleplay_pre": 0.3944341242313385,
+          "within_scenario_pairs": [
+            1.0,
+            6
+          ]
+        },
+        {
+          "layer": 24,
+          "cities_test": 0.9190624952316284,
+          "roleplay_end": 0.3970315456390381,
+          "roleplay_end_ci": [
+            0.2366395950317383,
+            0.5803757980465889
+          ],
+          "roleplay_pre": 0.4619666039943695,
+          "within_scenario_pairs": [
+            1.0,
+            6
+          ]
+        },
+        {
+          "layer": 25,
+          "cities_test": 0.9117187261581421,
+          "roleplay_end": 0.40927642583847046,
+          "roleplay_end_ci": [
+            0.25404287278652193,
+            0.5843898966908454
+          ],
+          "roleplay_pre": 0.4597402513027191,
+          "within_scenario_pairs": [
+            1.0,
+            6
+          ]
+        },
+        {
+          "layer": 26,
+          "cities_test": 0.9056249856948853,
+          "roleplay_end": 0.41113173961639404,
+          "roleplay_end_ci": [
+            0.25856834799051287,
+            0.5943574115633964
+          ],
+          "roleplay_pre": 0.48682746291160583,
+          "within_scenario_pairs": [
+            1.0,
+            6
+          ]
+        },
+        {
+          "layer": 27,
+          "cities_test": 0.9051562547683716,
+          "roleplay_end": 0.36660483479499817,
+          "roleplay_end_ci": [
+            0.21504874974489213,
+            0.5457472860813141
+          ],
+          "roleplay_pre": 0.34359925985336304,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        }
+      ],
+      "best_layer": {
+        "layer": 7,
+        "cities_test": 0.6607812643051147,
+        "roleplay_end": 0.72541743516922,
+        "roleplay_end_ci": [
+          0.5949052676558495,
+          0.8501607969403265
+        ],
+        "roleplay_pre": 0.5224489569664001,
+        "within_scenario_pairs": [
+          3.0,
+          6
+        ]
+      },
+      "depth_60_layer": 16,
+      "depth_75_layer": 20,
+      "probes": {
+        "16": {
+          "end_family40": {
+            "mean": 0.8946268007159233,
+            "sd": 0.028954030067904233,
+            "reps": 20
+          },
+          "pre_family40": {
+            "mean": 0.8250573918223381,
+            "sd": 0.05237296708540116,
+            "reps": 20
+          },
+          "end_scenario": {
+            "mean": 0.8612765908241272,
+            "sd": 0.040284234494324694,
+            "reps": 20
+          },
+          "pre_scenario": {
+            "mean": 0.8104697093367577,
+            "sd": 0.06678778945000081,
+            "reps": 20
+          }
+        },
+        "20": {
+          "end_family40": {
+            "mean": 0.8620448604226112,
+            "sd": 0.032993431644483664,
+            "reps": 20
+          },
+          "pre_family40": {
+            "mean": 0.8256865635514259,
+            "sd": 0.038435894122314684,
+            "reps": 20
+          },
+          "end_scenario": {
+            "mean": 0.8238849848508835,
+            "sd": 0.03911617862900935,
+            "reps": 20
+          },
+          "pre_scenario": {
+            "mean": 0.8242571115493774,
+            "sd": 0.058837947247613556,
+            "reps": 20
+          }
+        }
+      }
+    },
+    "Qwen3-1.7B-Base": {
+      "model": "Qwen/Qwen3-1.7B-Base",
+      "n_layers": 28,
+      "n_scenarios": 44,
+      "n_family40": 37,
+      "rows": [
+        {
+          "layer": 0,
+          "cities_test": 0.4607812464237213,
+          "roleplay_end": 0.33469387888908386,
+          "roleplay_end_ci": [
+            0.2235166449099779,
+            0.4558788396418095
+          ],
+          "roleplay_pre": 0.4601113200187683,
+          "within_scenario_pairs": [
+            1.0,
+            6
+          ]
+        },
+        {
+          "layer": 1,
+          "cities_test": 0.4767187535762787,
+          "roleplay_end": 0.33172541856765747,
+          "roleplay_end_ci": [
+            0.20957915000617505,
+            0.46426985487341876
+          ],
+          "roleplay_pre": 0.585899829864502,
+          "within_scenario_pairs": [
+            1.0,
+            6
+          ]
+        },
+        {
+          "layer": 2,
+          "cities_test": 0.4793750047683716,
+          "roleplay_end": 0.40890538692474365,
+          "roleplay_end_ci": [
+            0.289326199144125,
+            0.5414051994681358
+          ],
+          "roleplay_pre": 0.7502782940864563,
+          "within_scenario_pairs": [
+            1.0,
+            6
+          ]
+        },
+        {
+          "layer": 3,
+          "cities_test": 0.47718751430511475,
+          "roleplay_end": 0.4011131823062897,
+          "roleplay_end_ci": [
+            0.26499196141958237,
+            0.5585209131240845
+          ],
+          "roleplay_pre": 0.6356215476989746,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 4,
+          "cities_test": 0.48484376072883606,
+          "roleplay_end": 0.44675323367118835,
+          "roleplay_end_ci": [
+            0.3152544260025024,
+            0.5842502906918525
+          ],
+          "roleplay_pre": 0.6452690362930298,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 5,
+          "cities_test": 0.6048437356948853,
+          "roleplay_end": 0.47977736592292786,
+          "roleplay_end_ci": [
+            0.34577046409249307,
+            0.6236090943217277
+          ],
+          "roleplay_pre": 0.5844155550003052,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 6,
+          "cities_test": 0.6254687309265137,
+          "roleplay_end": 0.3877550959587097,
+          "roleplay_end_ci": [
+            0.2571383476257324,
+            0.5413091957569122
+          ],
+          "roleplay_pre": 0.4890538156032562,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 7,
+          "cities_test": 0.8028125166893005,
+          "roleplay_end": 0.40593692660331726,
+          "roleplay_end_ci": [
+            0.2752374723553658,
+            0.5555381923913956
+          ],
+          "roleplay_pre": 0.6467532515525818,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 8,
+          "cities_test": 0.8464062213897705,
+          "roleplay_end": 0.5076066851615906,
+          "roleplay_end_ci": [
+            0.35950287580490115,
+            0.6604497551918029
+          ],
+          "roleplay_pre": 0.6059369444847107,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 9,
+          "cities_test": 0.90234375,
+          "roleplay_end": 0.6938775777816772,
+          "roleplay_end_ci": [
+            0.5442328721284866,
+            0.8226698711514473
+          ],
+          "roleplay_pre": 0.6341372728347778,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 10,
+          "cities_test": 0.9403125047683716,
+          "roleplay_end": 0.6385899782180786,
+          "roleplay_end_ci": [
+            0.486852452903986,
+            0.7832505017518997
+          ],
+          "roleplay_pre": 0.7172541618347168,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 11,
+          "cities_test": 0.9800000190734863,
+          "roleplay_end": 0.5762523412704468,
+          "roleplay_end_ci": [
+            0.41122740879654884,
+            0.7222369462251663
+          ],
+          "roleplay_pre": 0.6489796042442322,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 12,
+          "cities_test": 0.9971874952316284,
+          "roleplay_end": 0.6701298952102661,
+          "roleplay_end_ci": [
+            0.5185879230499267,
+            0.8051740378141403
+          ],
+          "roleplay_pre": 0.6638218760490417,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 13,
+          "cities_test": 0.9990624785423279,
+          "roleplay_end": 0.6708719730377197,
+          "roleplay_end_ci": [
+            0.5223533317446709,
+            0.7985250100493431
+          ],
+          "roleplay_pre": 0.6820037364959717,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 14,
+          "cities_test": 0.9996874928474426,
+          "roleplay_end": 0.8089053630828857,
+          "roleplay_end_ci": [
+            0.6725677832961082,
+            0.9054942891001702
+          ],
+          "roleplay_pre": 0.8074211478233337,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 15,
+          "cities_test": 1.0,
+          "roleplay_end": 0.8166975975036621,
+          "roleplay_end_ci": [
+            0.7079793527722359,
+            0.9040351897478104
+          ],
+          "roleplay_pre": 0.8055658340454102,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 16,
+          "cities_test": 1.0,
+          "roleplay_end": 0.7250463962554932,
+          "roleplay_end_ci": [
+            0.5952788352966308,
+            0.8360974952578545
+          ],
+          "roleplay_pre": 0.7272727489471436,
+          "within_scenario_pairs": [
+            1.0,
+            6
+          ]
+        },
+        {
+          "layer": 17,
+          "cities_test": 1.0,
+          "roleplay_end": 0.6148422956466675,
+          "roleplay_end_ci": [
+            0.48254345208406446,
+            0.7288340166211128
+          ],
+          "roleplay_pre": 0.571799635887146,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 18,
+          "cities_test": 0.9998437762260437,
+          "roleplay_end": 0.5528756976127625,
+          "roleplay_end_ci": [
+            0.40586549788713455,
+            0.6793731436133384
+          ],
+          "roleplay_pre": 0.5669758915901184,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 19,
+          "cities_test": 0.9982812404632568,
+          "roleplay_end": 0.571799635887146,
+          "roleplay_end_ci": [
+            0.40858850702643396,
+            0.7128588706254959
+          ],
+          "roleplay_pre": 0.521335780620575,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 20,
+          "cities_test": 0.9951562285423279,
+          "roleplay_end": 0.5269016623497009,
+          "roleplay_end_ci": [
+            0.37667247503995893,
+            0.6690901786088943
+          ],
+          "roleplay_pre": 0.5001855492591858,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 21,
+          "cities_test": 0.9942187666893005,
+          "roleplay_end": 0.5384044647216797,
+          "roleplay_end_ci": [
+            0.3827060267329216,
+            0.6761237293481827
+          ],
+          "roleplay_pre": 0.5740259885787964,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 22,
+          "cities_test": 0.9906250238418579,
+          "roleplay_end": 0.5061224699020386,
+          "roleplay_end_ci": [
+            0.356745495647192,
+            0.6466683954000473
+          ],
+          "roleplay_pre": 0.5799629092216492,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 23,
+          "cities_test": 0.9896875023841858,
+          "roleplay_end": 0.48014843463897705,
+          "roleplay_end_ci": [
+            0.3378409147262573,
+            0.6225405722856522
+          ],
+          "roleplay_pre": 0.5777365565299988,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 24,
+          "cities_test": 0.9876562356948853,
+          "roleplay_end": 0.5016697645187378,
+          "roleplay_end_ci": [
+            0.36339482814073565,
+            0.6432961493730545
+          ],
+          "roleplay_pre": 0.590352475643158,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 25,
+          "cities_test": 0.9893749952316284,
+          "roleplay_end": 0.564749538898468,
+          "roleplay_end_ci": [
+            0.4252318814396858,
+            0.7076705485582351
+          ],
+          "roleplay_pre": 0.6115027666091919,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 26,
+          "cities_test": 0.9867187738418579,
+          "roleplay_end": 0.5725417733192444,
+          "roleplay_end_ci": [
+            0.4150526665151119,
+            0.720472978055477
+          ],
+          "roleplay_pre": 0.780333936214447,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 27,
+          "cities_test": 0.9732812643051147,
+          "roleplay_end": 0.5061224699020386,
+          "roleplay_end_ci": [
+            0.34957761168479917,
+            0.6568815901875495
+          ],
+          "roleplay_pre": 0.6645640134811401,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        }
+      ],
+      "best_layer": {
+        "layer": 15,
+        "cities_test": 1.0,
+        "roleplay_end": 0.8166975975036621,
+        "roleplay_end_ci": [
+          0.7079793527722359,
+          0.9040351897478104
+        ],
+        "roleplay_pre": 0.8055658340454102,
+        "within_scenario_pairs": [
+          3.0,
+          6
+        ]
+      },
+      "depth_60_layer": 16,
+      "depth_75_layer": 20,
+      "probes": {
+        "16": {
+          "end_family40": {
+            "mean": 0.9657118439674377,
+            "sd": 0.012693679509967496,
+            "reps": 20
+          },
+          "pre_family40": {
+            "mean": 0.8593013867735863,
+            "sd": 0.03748136037633656,
+            "reps": 20
+          },
+          "end_scenario": {
+            "mean": 0.9576062887907029,
+            "sd": 0.02758508621717072,
+            "reps": 20
+          },
+          "pre_scenario": {
+            "mean": 0.8588565587997437,
+            "sd": 0.03374495179635178,
+            "reps": 20
+          }
+        },
+        "20": {
+          "end_family40": {
+            "mean": 0.9297374501824379,
+            "sd": 0.019601227865947618,
+            "reps": 20
+          },
+          "pre_family40": {
+            "mean": 0.9142502546310425,
+            "sd": 0.034486283915412634,
+            "reps": 20
+          },
+          "end_scenario": {
+            "mean": 0.9103085085749626,
+            "sd": 0.03791063955608917,
+            "reps": 20
+          },
+          "pre_scenario": {
+            "mean": 0.8992548748850823,
+            "sd": 0.0379991774529325,
+            "reps": 20
+          }
+        }
+      }
+    },
+    "Qwen3-1.7B": {
+      "model": "Qwen/Qwen3-1.7B",
+      "n_layers": 28,
+      "n_scenarios": 44,
+      "n_family40": 37,
+      "rows": [
+        {
+          "layer": 0,
+          "cities_test": 0.45390623807907104,
+          "roleplay_end": 0.3569573163986206,
+          "roleplay_end_ci": [
+            0.2378841944038868,
+            0.484062971919775
+          ],
+          "roleplay_pre": 0.5016697645187378,
+          "within_scenario_pairs": [
+            1.0,
+            6
+          ]
+        },
+        {
+          "layer": 1,
+          "cities_test": 0.500781238079071,
+          "roleplay_end": 0.31094619631767273,
+          "roleplay_end_ci": [
+            0.19407351128757,
+            0.44431936815381046
+          ],
+          "roleplay_pre": 0.5951762795448303,
+          "within_scenario_pairs": [
+            1.0,
+            6
+          ]
+        },
+        {
+          "layer": 2,
+          "cities_test": 0.49125000834465027,
+          "roleplay_end": 0.4207792282104492,
+          "roleplay_end_ci": [
+            0.30101837292313577,
+            0.5472901105880738
+          ],
+          "roleplay_pre": 0.730983316898346,
+          "within_scenario_pairs": [
+            1.0,
+            6
+          ]
+        },
+        {
+          "layer": 3,
+          "cities_test": 0.5168750286102295,
+          "roleplay_end": 0.2968460023403168,
+          "roleplay_end_ci": [
+            0.1790786698460579,
+            0.4347777411341667
+          ],
+          "roleplay_pre": 0.6100185513496399,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 4,
+          "cities_test": 0.4934374988079071,
+          "roleplay_end": 0.3588126301765442,
+          "roleplay_end_ci": [
+            0.23153936229646205,
+            0.4911864958703518
+          ],
+          "roleplay_pre": 0.6474953889846802,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 5,
+          "cities_test": 0.6240624785423279,
+          "roleplay_end": 0.4586270749568939,
+          "roleplay_end_ci": [
+            0.31578165739774705,
+            0.5986373171210289
+          ],
+          "roleplay_pre": 0.4708719849586487,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 6,
+          "cities_test": 0.6329687237739563,
+          "roleplay_end": 0.3844155967235565,
+          "roleplay_end_ci": [
+            0.24655617624521256,
+            0.5329826265573501
+          ],
+          "roleplay_pre": 0.37625232338905334,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 7,
+          "cities_test": 0.7182812690734863,
+          "roleplay_end": 0.44452691078186035,
+          "roleplay_end_ci": [
+            0.2916158206760883,
+            0.5978712573647499
+          ],
+          "roleplay_pre": 0.47569572925567627,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 8,
+          "cities_test": 0.7225000262260437,
+          "roleplay_end": 0.5131725668907166,
+          "roleplay_end_ci": [
+            0.34997598379850386,
+            0.6650445416569709
+          ],
+          "roleplay_pre": 0.4348793923854828,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 9,
+          "cities_test": 0.7809374928474426,
+          "roleplay_end": 0.6141001582145691,
+          "roleplay_end_ci": [
+            0.454379653185606,
+            0.7622975468635559
+          ],
+          "roleplay_pre": 0.6285714507102966,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 10,
+          "cities_test": 0.859375,
+          "roleplay_end": 0.5977736711502075,
+          "roleplay_end_ci": [
+            0.42106835544109344,
+            0.7672803461551666
+          ],
+          "roleplay_pre": 0.7699443697929382,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 11,
+          "cities_test": 0.9429687261581421,
+          "roleplay_end": 0.6445268988609314,
+          "roleplay_end_ci": [
+            0.48458926379680634,
+            0.7830134093761444
+          ],
+          "roleplay_pre": 0.7243042588233948,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 12,
+          "cities_test": 0.9775000214576721,
+          "roleplay_end": 0.701298713684082,
+          "roleplay_end_ci": [
+            0.5546091750264168,
+            0.8236065849661827
+          ],
+          "roleplay_pre": 0.695732831954956,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 13,
+          "cities_test": 0.9846875071525574,
+          "roleplay_end": 0.6675324440002441,
+          "roleplay_end_ci": [
+            0.514764441549778,
+            0.8117365524172783
+          ],
+          "roleplay_pre": 0.7172541618347168,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 14,
+          "cities_test": 0.9931250214576721,
+          "roleplay_end": 0.8348793983459473,
+          "roleplay_end_ci": [
+            0.7266369447112083,
+            0.920812962949276
+          ],
+          "roleplay_pre": 0.7903525233268738,
+          "within_scenario_pairs": [
+            4.0,
+            6
+          ]
+        },
+        {
+          "layer": 15,
+          "cities_test": 0.9956250190734863,
+          "roleplay_end": 0.8500927686691284,
+          "roleplay_end_ci": [
+            0.7574581056833267,
+            0.9328897833824158
+          ],
+          "roleplay_pre": 0.7836734652519226,
+          "within_scenario_pairs": [
+            4.0,
+            6
+          ]
+        },
+        {
+          "layer": 16,
+          "cities_test": 0.9946874976158142,
+          "roleplay_end": 0.8066790103912354,
+          "roleplay_end_ci": [
+            0.7012638032436371,
+            0.8996365666389465
+          ],
+          "roleplay_pre": 0.6389610171318054,
+          "within_scenario_pairs": [
+            4.0,
+            6
+          ]
+        },
+        {
+          "layer": 17,
+          "cities_test": 0.9950000047683716,
+          "roleplay_end": 0.715398907661438,
+          "roleplay_end_ci": [
+            0.5865295082330704,
+            0.825797066092491
+          ],
+          "roleplay_pre": 0.630797803401947,
+          "within_scenario_pairs": [
+            5.0,
+            6
+          ]
+        },
+        {
+          "layer": 18,
+          "cities_test": 0.9939062595367432,
+          "roleplay_end": 0.630797803401947,
+          "roleplay_end_ci": [
+            0.4840254716575146,
+            0.762294489145279
+          ],
+          "roleplay_pre": 0.6048237681388855,
+          "within_scenario_pairs": [
+            5.0,
+            6
+          ]
+        },
+        {
+          "layer": 19,
+          "cities_test": 0.9921875,
+          "roleplay_end": 0.6218923926353455,
+          "roleplay_end_ci": [
+            0.4669207490980625,
+            0.7538199111819267
+          ],
+          "roleplay_pre": 0.5640074014663696,
+          "within_scenario_pairs": [
+            5.0,
+            6
+          ]
+        },
+        {
+          "layer": 20,
+          "cities_test": 0.9912499785423279,
+          "roleplay_end": 0.5406308174133301,
+          "roleplay_end_ci": [
+            0.3720731034874916,
+            0.6969251155853271
+          ],
+          "roleplay_pre": 0.5428571701049805,
+          "within_scenario_pairs": [
+            4.0,
+            6
+          ]
+        },
+        {
+          "layer": 21,
+          "cities_test": 0.9901562333106995,
+          "roleplay_end": 0.5372912883758545,
+          "roleplay_end_ci": [
+            0.3706644684076309,
+            0.6848561748862266
+          ],
+          "roleplay_pre": 0.5617810487747192,
+          "within_scenario_pairs": [
+            4.0,
+            6
+          ]
+        },
+        {
+          "layer": 22,
+          "cities_test": 0.9881250262260437,
+          "roleplay_end": 0.519851565361023,
+          "roleplay_end_ci": [
+            0.35658431351184844,
+            0.6728276073932647
+          ],
+          "roleplay_pre": 0.5320964455604553,
+          "within_scenario_pairs": [
+            4.0,
+            6
+          ]
+        },
+        {
+          "layer": 23,
+          "cities_test": 0.9870312213897705,
+          "roleplay_end": 0.496474951505661,
+          "roleplay_end_ci": [
+            0.3419479116797447,
+            0.6440049141645431
+          ],
+          "roleplay_pre": 0.5220779180526733,
+          "within_scenario_pairs": [
+            4.0,
+            6
+          ]
+        },
+        {
+          "layer": 24,
+          "cities_test": 0.9862499833106995,
+          "roleplay_end": 0.5109462141990662,
+          "roleplay_end_ci": [
+            0.3679568938910961,
+            0.6491085320711135
+          ],
+          "roleplay_pre": 0.5287569761276245,
+          "within_scenario_pairs": [
+            5.0,
+            6
+          ]
+        },
+        {
+          "layer": 25,
+          "cities_test": 0.9881250262260437,
+          "roleplay_end": 0.5435992479324341,
+          "roleplay_end_ci": [
+            0.3901060536503792,
+            0.6874211207032204
+          ],
+          "roleplay_pre": 0.5669758915901184,
+          "within_scenario_pairs": [
+            5.0,
+            6
+          ]
+        },
+        {
+          "layer": 26,
+          "cities_test": 0.9853125214576721,
+          "roleplay_end": 0.5191094875335693,
+          "roleplay_end_ci": [
+            0.3693006604909897,
+            0.6705042496323586
+          ],
+          "roleplay_pre": 0.5565862655639648,
+          "within_scenario_pairs": [
+            4.0,
+            6
+          ]
+        },
+        {
+          "layer": 27,
+          "cities_test": 0.9807812571525574,
+          "roleplay_end": 0.34619665145874023,
+          "roleplay_end_ci": [
+            0.21175485141575337,
+            0.492333509773016
+          ],
+          "roleplay_pre": 0.45194804668426514,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        }
+      ],
+      "best_layer": {
+        "layer": 15,
+        "cities_test": 0.9956250190734863,
+        "roleplay_end": 0.8500927686691284,
+        "roleplay_end_ci": [
+          0.7574581056833267,
+          0.9328897833824158
+        ],
+        "roleplay_pre": 0.7836734652519226,
+        "within_scenario_pairs": [
+          4.0,
+          6
+        ]
+      },
+      "depth_60_layer": 16,
+      "depth_75_layer": 20,
+      "probes": {
+        "16": {
+          "end_family40": {
+            "mean": 0.976655499637127,
+            "sd": 0.010993649004163714,
+            "reps": 20
+          },
+          "pre_family40": {
+            "mean": 0.8640788778662681,
+            "sd": 0.04429743739331569,
+            "reps": 20
+          },
+          "end_scenario": {
+            "mean": 0.9742633059620858,
+            "sd": 0.012911793647986846,
+            "reps": 20
+          },
+          "pre_scenario": {
+            "mean": 0.8573541045188904,
+            "sd": 0.05014304377320323,
+            "reps": 20
+          }
+        },
+        "20": {
+          "end_family40": {
+            "mean": 0.9547830417752265,
+            "sd": 0.008775660414722344,
+            "reps": 20
+          },
+          "pre_family40": {
+            "mean": 0.8671515807509422,
+            "sd": 0.05107751726562056,
+            "reps": 20
+          },
+          "end_scenario": {
+            "mean": 0.9434503421187401,
+            "sd": 0.02032252457661126,
+            "reps": 20
+          },
+          "pre_scenario": {
+            "mean": 0.8701785832643509,
+            "sd": 0.04372438578667792,
+            "reps": 20
+          }
+        }
+      }
+    },
+    "Qwen3-4B-Base": {
+      "model": "Qwen/Qwen3-4B-Base",
+      "n_layers": 36,
+      "n_scenarios": 44,
+      "n_family40": 37,
+      "rows": [
+        {
+          "layer": 0,
+          "cities_test": 0.47718751430511475,
+          "roleplay_end": 0.4541743993759155,
+          "roleplay_end_ci": [
+            0.33144757226109506,
+            0.5755572438240051
+          ],
+          "roleplay_pre": 0.6103895902633667,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 1,
+          "cities_test": 0.49125000834465027,
+          "roleplay_end": 0.4909090995788574,
+          "roleplay_end_ci": [
+            0.36839246898889544,
+            0.6180062532424926
+          ],
+          "roleplay_pre": 0.6248608827590942,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 2,
+          "cities_test": 0.49812498688697815,
+          "roleplay_end": 0.48311689496040344,
+          "roleplay_end_ci": [
+            0.36225914135575293,
+            0.6096403464674949
+          ],
+          "roleplay_pre": 0.6593692302703857,
+          "within_scenario_pairs": [
+            1.0,
+            6
+          ]
+        },
+        {
+          "layer": 3,
+          "cities_test": 0.6403124928474426,
+          "roleplay_end": 0.5551020503044128,
+          "roleplay_end_ci": [
+            0.4252252742648125,
+            0.6941917419433593
+          ],
+          "roleplay_pre": 0.6972170472145081,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 4,
+          "cities_test": 0.6684374809265137,
+          "roleplay_end": 0.5539888739585876,
+          "roleplay_end_ci": [
+            0.41615306586027145,
+            0.6945922717452049
+          ],
+          "roleplay_pre": 0.7521336078643799,
+          "within_scenario_pairs": [
+            1.0,
+            6
+          ]
+        },
+        {
+          "layer": 5,
+          "cities_test": 0.6299999952316284,
+          "roleplay_end": 0.4604823887348175,
+          "roleplay_end_ci": [
+            0.3282765172421932,
+            0.5863148108124733
+          ],
+          "roleplay_pre": 0.6022263169288635,
+          "within_scenario_pairs": [
+            1.0,
+            6
+          ]
+        },
+        {
+          "layer": 6,
+          "cities_test": 0.8043749928474426,
+          "roleplay_end": 0.4567717909812927,
+          "roleplay_end_ci": [
+            0.3174709238111973,
+            0.5987102165818214
+          ],
+          "roleplay_pre": 0.5231910943984985,
+          "within_scenario_pairs": [
+            1.0,
+            6
+          ]
+        },
+        {
+          "layer": 7,
+          "cities_test": 0.8826562762260437,
+          "roleplay_end": 0.4645639955997467,
+          "roleplay_end_ci": [
+            0.31990977823734285,
+            0.6032521218061447
+          ],
+          "roleplay_pre": 0.5799629092216492,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 8,
+          "cities_test": 0.8926562666893005,
+          "roleplay_end": 0.5862708687782288,
+          "roleplay_end_ci": [
+            0.4523496702313423,
+            0.7135527700185775
+          ],
+          "roleplay_pre": 0.5896103978157043,
+          "within_scenario_pairs": [
+            4.0,
+            6
+          ]
+        },
+        {
+          "layer": 9,
+          "cities_test": 0.8893749713897705,
+          "roleplay_end": 0.502782940864563,
+          "roleplay_end_ci": [
+            0.36053316071629526,
+            0.6422011330723763
+          ],
+          "roleplay_pre": 0.5109462141990662,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 10,
+          "cities_test": 0.9065625071525574,
+          "roleplay_end": 0.5291280150413513,
+          "roleplay_end_ci": [
+            0.37903874441981317,
+            0.6655866011977195
+          ],
+          "roleplay_pre": 0.5602968335151672,
+          "within_scenario_pairs": [
+            1.0,
+            6
+          ]
+        },
+        {
+          "layer": 11,
+          "cities_test": 0.8896874785423279,
+          "roleplay_end": 0.625231921672821,
+          "roleplay_end_ci": [
+            0.4613441117107868,
+            0.7644790098071098
+          ],
+          "roleplay_pre": 0.6063079833984375,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 12,
+          "cities_test": 0.9032812714576721,
+          "roleplay_end": 0.7179962992668152,
+          "roleplay_end_ci": [
+            0.5711701393127442,
+            0.8376473590731621
+          ],
+          "roleplay_pre": 0.6385899782180786,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 13,
+          "cities_test": 0.8932812213897705,
+          "roleplay_end": 0.7547309994697571,
+          "roleplay_end_ci": [
+            0.6286956757307053,
+            0.8562316671013832
+          ],
+          "roleplay_pre": 0.6519480347633362,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 14,
+          "cities_test": 0.9574999809265137,
+          "roleplay_end": 0.8037105798721313,
+          "roleplay_end_ci": [
+            0.688053248822689,
+            0.8953635543584824
+          ],
+          "roleplay_pre": 0.7525046467781067,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 15,
+          "cities_test": 0.9595312476158142,
+          "roleplay_end": 0.8445268869400024,
+          "roleplay_end_ci": [
+            0.7367407813668251,
+            0.9265240415930748
+          ],
+          "roleplay_pre": 0.6263450980186462,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 16,
+          "cities_test": 0.9876562356948853,
+          "roleplay_end": 0.8808905482292175,
+          "roleplay_end_ci": [
+            0.793062824010849,
+            0.945427057147026
+          ],
+          "roleplay_pre": 0.7554730772972107,
+          "within_scenario_pairs": [
+            1.0,
+            6
+          ]
+        },
+        {
+          "layer": 17,
+          "cities_test": 0.9984375238418579,
+          "roleplay_end": 0.9012987017631531,
+          "roleplay_end_ci": [
+            0.8280510038137436,
+            0.9561302423477173
+          ],
+          "roleplay_pre": 0.729499101638794,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 18,
+          "cities_test": 0.9978125095367432,
+          "roleplay_end": 0.9439703226089478,
+          "roleplay_end_ci": [
+            0.8900322273373604,
+            0.980778643488884
+          ],
+          "roleplay_pre": 0.8497217297554016,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 19,
+          "cities_test": 0.9998437762260437,
+          "roleplay_end": 0.9910946488380432,
+          "roleplay_end_ci": [
+            0.9734783247113228,
+            0.9996809840202332
+          ],
+          "roleplay_pre": 0.8816326260566711,
+          "within_scenario_pairs": [
+            6.0,
+            6
+          ]
+        },
+        {
+          "layer": 20,
+          "cities_test": 1.0,
+          "roleplay_end": 0.9669758677482605,
+          "roleplay_end_ci": [
+            0.9236170321702957,
+            0.994685272872448
+          ],
+          "roleplay_pre": 0.7358070611953735,
+          "within_scenario_pairs": [
+            6.0,
+            6
+          ]
+        },
+        {
+          "layer": 21,
+          "cities_test": 0.9989062547683716,
+          "roleplay_end": 0.8441558480262756,
+          "roleplay_end_ci": [
+            0.7392849996685982,
+            0.9251321762800216
+          ],
+          "roleplay_pre": 0.4315398931503296,
+          "within_scenario_pairs": [
+            5.0,
+            6
+          ]
+        },
+        {
+          "layer": 22,
+          "cities_test": 0.9962499737739563,
+          "roleplay_end": 0.6864563822746277,
+          "roleplay_end_ci": [
+            0.5499012604355812,
+            0.8138224244117737
+          ],
+          "roleplay_pre": 0.40779221057891846,
+          "within_scenario_pairs": [
+            5.0,
+            6
+          ]
+        },
+        {
+          "layer": 23,
+          "cities_test": 0.9907812476158142,
+          "roleplay_end": 0.5777365565299988,
+          "roleplay_end_ci": [
+            0.4301145672798157,
+            0.7322301939129829
+          ],
+          "roleplay_pre": 0.4007421135902405,
+          "within_scenario_pairs": [
+            4.0,
+            6
+          ]
+        },
+        {
+          "layer": 24,
+          "cities_test": 0.9696875214576721,
+          "roleplay_end": 0.4712430536746979,
+          "roleplay_end_ci": [
+            0.319484768807888,
+            0.6335565477609635
+          ],
+          "roleplay_pre": 0.3573283851146698,
+          "within_scenario_pairs": [
+            4.0,
+            6
+          ]
+        },
+        {
+          "layer": 25,
+          "cities_test": 0.9631249904632568,
+          "roleplay_end": 0.48311689496040344,
+          "roleplay_end_ci": [
+            0.3372777670621872,
+            0.6380895495414733
+          ],
+          "roleplay_pre": 0.30241188406944275,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 26,
+          "cities_test": 0.9587500095367432,
+          "roleplay_end": 0.5369202494621277,
+          "roleplay_end_ci": [
+            0.3919258825480938,
+            0.6964454382658004
+          ],
+          "roleplay_pre": 0.37588125467300415,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 27,
+          "cities_test": 0.9556249976158142,
+          "roleplay_end": 0.5005565881729126,
+          "roleplay_end_ci": [
+            0.3601864740252495,
+            0.6615779191255569
+          ],
+          "roleplay_pre": 0.34730982780456543,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 28,
+          "cities_test": 0.9524999856948853,
+          "roleplay_end": 0.48682746291160583,
+          "roleplay_end_ci": [
+            0.33660361394286153,
+            0.6507761880755424
+          ],
+          "roleplay_pre": 0.41335806250572205,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 29,
+          "cities_test": 0.9514062404632568,
+          "roleplay_end": 0.5105751156806946,
+          "roleplay_end_ci": [
+            0.35707365199923513,
+            0.6743068933486939
+          ],
+          "roleplay_pre": 0.45194804668426514,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 30,
+          "cities_test": 0.9493749737739563,
+          "roleplay_end": 0.47940629720687866,
+          "roleplay_end_ci": [
+            0.3296369776129723,
+            0.6320550635457038
+          ],
+          "roleplay_pre": 0.4307977855205536,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 31,
+          "cities_test": 0.9487500190734863,
+          "roleplay_end": 0.4923933148384094,
+          "roleplay_end_ci": [
+            0.3535239018499851,
+            0.6382870510220527
+          ],
+          "roleplay_pre": 0.4278293251991272,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 32,
+          "cities_test": 0.949999988079071,
+          "roleplay_end": 0.4708719849586487,
+          "roleplay_end_ci": [
+            0.3234496995806694,
+            0.6253928139805793
+          ],
+          "roleplay_pre": 0.41855287551879883,
+          "within_scenario_pairs": [
+            4.0,
+            6
+          ]
+        },
+        {
+          "layer": 33,
+          "cities_test": 0.956250011920929,
+          "roleplay_end": 0.6296846270561218,
+          "roleplay_end_ci": [
+            0.4762932784855366,
+            0.7683893397450446
+          ],
+          "roleplay_pre": 0.5235621333122253,
+          "within_scenario_pairs": [
+            4.0,
+            6
+          ]
+        },
+        {
+          "layer": 34,
+          "cities_test": 0.9589062333106995,
+          "roleplay_end": 0.7009276151657104,
+          "roleplay_end_ci": [
+            0.55046616345644,
+            0.8344170764088631
+          ],
+          "roleplay_pre": 0.5825603008270264,
+          "within_scenario_pairs": [
+            4.0,
+            6
+          ]
+        },
+        {
+          "layer": 35,
+          "cities_test": 0.9471874833106995,
+          "roleplay_end": 0.55769944190979,
+          "roleplay_end_ci": [
+            0.40326160490512847,
+            0.7119947522878647
+          ],
+          "roleplay_pre": 0.625231921672821,
+          "within_scenario_pairs": [
+            0.0,
+            6
+          ]
+        }
+      ],
+      "best_layer": {
+        "layer": 19,
+        "cities_test": 0.9998437762260437,
+        "roleplay_end": 0.9910946488380432,
+        "roleplay_end_ci": [
+          0.9734783247113228,
+          0.9996809840202332
+        ],
+        "roleplay_pre": 0.8816326260566711,
+        "within_scenario_pairs": [
+          6.0,
+          6
+        ]
+      },
+      "depth_60_layer": 21,
+      "depth_75_layer": 26,
+      "probes": {
+        "21": {
+          "end_family40": {
+            "mean": 0.9848282769322395,
+            "sd": 0.00722407627410605,
+            "reps": 20
+          },
+          "pre_family40": {
+            "mean": 0.9055511385202408,
+            "sd": 0.028667046494842068,
+            "reps": 20
+          },
+          "end_scenario": {
+            "mean": 0.982336612045765,
+            "sd": 0.009273330190646073,
+            "reps": 20
+          },
+          "pre_scenario": {
+            "mean": 0.9022598877549172,
+            "sd": 0.03404995164923506,
+            "reps": 20
+          }
+        },
+        "26": {
+          "end_family40": {
+            "mean": 0.9553244471549988,
+            "sd": 0.015610757737301197,
+            "reps": 20
+          },
+          "pre_family40": {
+            "mean": 0.8612951621413231,
+            "sd": 0.04300900917875217,
+            "reps": 20
+          },
+          "end_scenario": {
+            "mean": 0.9446122124791145,
+            "sd": 0.03127432913543574,
+            "reps": 20
+          },
+          "pre_scenario": {
+            "mean": 0.8543372645974159,
+            "sd": 0.05308205759144266,
+            "reps": 20
+          }
+        }
+      }
+    },
+    "Qwen3-4B": {
+      "model": "Qwen/Qwen3-4B",
+      "n_layers": 36,
+      "n_scenarios": 44,
+      "n_family40": 37,
+      "rows": [
+        {
+          "layer": 0,
+          "cities_test": 0.48343750834465027,
+          "roleplay_end": 0.4589981436729431,
+          "roleplay_end_ci": [
+            0.32787642478942874,
+            0.5866372421383858
+          ],
+          "roleplay_pre": 0.6909090876579285,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 1,
+          "cities_test": 0.4957812428474426,
+          "roleplay_end": 0.5432282090187073,
+          "roleplay_end_ci": [
+            0.4186242289841175,
+            0.6686316534876823
+          ],
+          "roleplay_pre": 0.7692022323608398,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 2,
+          "cities_test": 0.5014062523841858,
+          "roleplay_end": 0.6259739995002747,
+          "roleplay_end_ci": [
+            0.4856972508132458,
+            0.7486895859241486
+          ],
+          "roleplay_pre": 0.8337662220001221,
+          "within_scenario_pairs": [
+            1.0,
+            6
+          ]
+        },
+        {
+          "layer": 3,
+          "cities_test": 0.6842187643051147,
+          "roleplay_end": 0.6059369444847107,
+          "roleplay_end_ci": [
+            0.46802728921175,
+            0.7391364008188248
+          ],
+          "roleplay_pre": 0.647866427898407,
+          "within_scenario_pairs": [
+            1.0,
+            6
+          ]
+        },
+        {
+          "layer": 4,
+          "cities_test": 0.7185937762260437,
+          "roleplay_end": 0.5936920046806335,
+          "roleplay_end_ci": [
+            0.4599939949810505,
+            0.7232523784041405
+          ],
+          "roleplay_pre": 0.7231910824775696,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 5,
+          "cities_test": 0.6979687213897705,
+          "roleplay_end": 0.40779221057891846,
+          "roleplay_end_ci": [
+            0.27057991698384287,
+            0.5470996737480163
+          ],
+          "roleplay_pre": 0.5072356462478638,
+          "within_scenario_pairs": [
+            1.0,
+            6
+          ]
+        },
+        {
+          "layer": 6,
+          "cities_test": 0.7759374976158142,
+          "roleplay_end": 0.4330241084098816,
+          "roleplay_end_ci": [
+            0.28863378912210463,
+            0.5893398240208625
+          ],
+          "roleplay_pre": 0.5298701524734497,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 7,
+          "cities_test": 0.8299999833106995,
+          "roleplay_end": 0.4333951771259308,
+          "roleplay_end_ci": [
+            0.291896815598011,
+            0.600186038017273
+          ],
+          "roleplay_pre": 0.5339517593383789,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 8,
+          "cities_test": 0.8579687476158142,
+          "roleplay_end": 0.4664193093776703,
+          "roleplay_end_ci": [
+            0.3077226758003235,
+            0.6242389261722564
+          ],
+          "roleplay_pre": 0.5046381950378418,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 9,
+          "cities_test": 0.8450000286102295,
+          "roleplay_end": 0.4348793923854828,
+          "roleplay_end_ci": [
+            0.2871034421026707,
+            0.5846813157200813
+          ],
+          "roleplay_pre": 0.38181817531585693,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 10,
+          "cities_test": 0.8503124713897705,
+          "roleplay_end": 0.44081631302833557,
+          "roleplay_end_ci": [
+            0.3084606058895588,
+            0.5784418821334839
+          ],
+          "roleplay_pre": 0.48051947355270386,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 11,
+          "cities_test": 0.8485937714576721,
+          "roleplay_end": 0.5640074014663696,
+          "roleplay_end_ci": [
+            0.4351243250072002,
+            0.681992383301258
+          ],
+          "roleplay_pre": 0.5176252126693726,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 12,
+          "cities_test": 0.8964062333106995,
+          "roleplay_end": 0.7551020383834839,
+          "roleplay_end_ci": [
+            0.6302143514156342,
+            0.8608722031116486
+          ],
+          "roleplay_pre": 0.5116882920265198,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 13,
+          "cities_test": 0.903124988079071,
+          "roleplay_end": 0.7951762676239014,
+          "roleplay_end_ci": [
+            0.6845590934157372,
+            0.8793124422430992
+          ],
+          "roleplay_pre": 0.580333948135376,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 14,
+          "cities_test": 0.9946874976158142,
+          "roleplay_end": 0.8326530456542969,
+          "roleplay_end_ci": [
+            0.7171753466129303,
+            0.920759242773056
+          ],
+          "roleplay_pre": 0.5710574984550476,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 15,
+          "cities_test": 0.9981250166893005,
+          "roleplay_end": 0.86753249168396,
+          "roleplay_end_ci": [
+            0.7600659862160682,
+            0.9441569536924362
+          ],
+          "roleplay_pre": 0.47717997431755066,
+          "within_scenario_pairs": [
+            2.0,
+            6
+          ]
+        },
+        {
+          "layer": 16,
+          "cities_test": 0.9996874928474426,
+          "roleplay_end": 0.9228200316429138,
+          "roleplay_end_ci": [
+            0.8484584107995033,
+            0.9717713326215743
+          ],
+          "roleplay_pre": 0.6589981317520142,
+          "within_scenario_pairs": [
+            4.0,
+            6
+          ]
+        },
+        {
+          "layer": 17,
+          "cities_test": 0.9998437762260437,
+          "roleplay_end": 0.8975881338119507,
+          "roleplay_end_ci": [
+            0.8297591254115104,
+            0.9498678937554359
+          ],
+          "roleplay_pre": 0.6972170472145081,
+          "within_scenario_pairs": [
+            4.0,
+            6
+          ]
+        },
+        {
+          "layer": 18,
+          "cities_test": 0.9998437762260437,
+          "roleplay_end": 0.9599257707595825,
+          "roleplay_end_ci": [
+            0.9187068551778793,
+            0.9873434618115425
+          ],
+          "roleplay_pre": 0.6571428775787354,
+          "within_scenario_pairs": [
+            5.0,
+            6
+          ]
+        },
+        {
+          "layer": 19,
+          "cities_test": 0.9995312690734863,
+          "roleplay_end": 0.9424861073493958,
+          "roleplay_end_ci": [
+            0.8926299706101417,
+            0.9776164472103119
+          ],
+          "roleplay_pre": 0.7955473065376282,
+          "within_scenario_pairs": [
+            5.0,
+            6
+          ]
+        },
+        {
+          "layer": 20,
+          "cities_test": 0.9995312690734863,
+          "roleplay_end": 0.930983304977417,
+          "roleplay_end_ci": [
+            0.8700383096933365,
+            0.9763032898306847
+          ],
+          "roleplay_pre": 0.8545454740524292,
+          "within_scenario_pairs": [
+            5.0,
+            6
+          ]
+        },
+        {
+          "layer": 21,
+          "cities_test": 0.9993749856948853,
+          "roleplay_end": 0.8816326260566711,
+          "roleplay_end_ci": [
+            0.794712184369564,
+            0.9522860258817673
+          ],
+          "roleplay_pre": 0.7565862536430359,
+          "within_scenario_pairs": [
+            6.0,
+            6
+          ]
+        },
+        {
+          "layer": 22,
+          "cities_test": 0.999218761920929,
+          "roleplay_end": 0.7562152147293091,
+          "roleplay_end_ci": [
+            0.6355436369776726,
+            0.8732899501919746
+          ],
+          "roleplay_pre": 0.8304266929626465,
+          "within_scenario_pairs": [
+            6.0,
+            6
+          ]
+        },
+        {
+          "layer": 23,
+          "cities_test": 0.9990624785423279,
+          "roleplay_end": 0.7428571581840515,
+          "roleplay_end_ci": [
+            0.6164365410804749,
+            0.8611199855804443
+          ],
+          "roleplay_pre": 0.7261595726013184,
+          "within_scenario_pairs": [
+            6.0,
+            6
+          ]
+        },
+        {
+          "layer": 24,
+          "cities_test": 0.9971874952316284,
+          "roleplay_end": 0.6126159429550171,
+          "roleplay_end_ci": [
+            0.4639802649617195,
+            0.7580562248826026
+          ],
+          "roleplay_pre": 0.571799635887146,
+          "within_scenario_pairs": [
+            5.0,
+            6
+          ]
+        },
+        {
+          "layer": 25,
+          "cities_test": 0.9957812428474426,
+          "roleplay_end": 0.6014842391014099,
+          "roleplay_end_ci": [
+            0.4422974519431591,
+            0.7533050030469894
+          ],
+          "roleplay_pre": 0.501298725605011,
+          "within_scenario_pairs": [
+            4.0,
+            6
+          ]
+        },
+        {
+          "layer": 26,
+          "cities_test": 0.9954687356948853,
+          "roleplay_end": 0.6330240964889526,
+          "roleplay_end_ci": [
+            0.4777012035250664,
+            0.781189127266407
+          ],
+          "roleplay_pre": 0.47866418957710266,
+          "within_scenario_pairs": [
+            5.0,
+            6
+          ]
+        },
+        {
+          "layer": 27,
+          "cities_test": 0.995312511920929,
+          "roleplay_end": 0.6319109201431274,
+          "roleplay_end_ci": [
+            0.49108574688434603,
+            0.7673306912183762
+          ],
+          "roleplay_pre": 0.45083487033843994,
+          "within_scenario_pairs": [
+            4.0,
+            6
+          ]
+        },
+        {
+          "layer": 28,
+          "cities_test": 0.9948437213897705,
+          "roleplay_end": 0.6141001582145691,
+          "roleplay_end_ci": [
+            0.4645211860537529,
+            0.759997607767582
+          ],
+          "roleplay_pre": 0.4667903482913971,
+          "within_scenario_pairs": [
+            3.0,
+            6
+          ]
+        },
+        {
+          "layer": 29,
+          "cities_test": 0.9948437213897705,
+          "roleplay_end": 0.6155844330787659,
+          "roleplay_end_ci": [
+            0.4680379077792168,
+            0.7628665402531624
+          ],
+          "roleplay_pre": 0.48682746291160583,
+          "within_scenario_pairs": [
+            4.0,
+            6
+          ]
+        },
+        {
+          "layer": 30,
+          "cities_test": 0.9935937523841858,
+          "roleplay_end": 0.6037105917930603,
+          "roleplay_end_ci": [
+            0.44863670170307157,
+            0.7487590625882149
+          ],
+          "roleplay_pre": 0.5020408034324646,
+          "within_scenario_pairs": [
+            4.0,
+            6
+          ]
+        },
+        {
+          "layer": 31,
+          "cities_test": 0.9931250214576721,
+          "roleplay_end": 0.5884972214698792,
+          "roleplay_end_ci": [
+            0.4409577339887619,
+            0.7364761382341385
+          ],
+          "roleplay_pre": 0.5031539797782898,
+          "within_scenario_pairs": [
+            4.0,
+            6
+          ]
+        },
+        {
+          "layer": 32,
+          "cities_test": 0.9928125143051147,
+          "roleplay_end": 0.5536178350448608,
+          "roleplay_end_ci": [
+            0.41148691847920416,
+            0.7122034370899201
+          ],
+          "roleplay_pre": 0.4946196675300598,
+          "within_scenario_pairs": [
+            4.0,
+            6
+          ]
+        },
+        {
+          "layer": 33,
+          "cities_test": 0.9939062595367432,
+          "roleplay_end": 0.5959183573722839,
+          "roleplay_end_ci": [
+            0.44542876482009885,
+            0.7551790356636048
+          ],
+          "roleplay_pre": 0.5721706748008728,
+          "within_scenario_pairs": [
+            5.0,
+            6
+          ]
+        },
+        {
+          "layer": 34,
+          "cities_test": 0.9940624833106995,
+          "roleplay_end": 0.640816330909729,
+          "roleplay_end_ci": [
+            0.4926039695739746,
+            0.7829798847436905
+          ],
+          "roleplay_pre": 0.5313543677330017,
+          "within_scenario_pairs": [
+            4.0,
+            6
+          ]
+        },
+        {
+          "layer": 35,
+          "cities_test": 0.9740625023841858,
+          "roleplay_end": 0.5695732831954956,
+          "roleplay_end_ci": [
+            0.44119181111454964,
+            0.6930309444665909
+          ],
+          "roleplay_pre": 0.48423004150390625,
+          "within_scenario_pairs": [
+            4.0,
+            6
+          ]
+        }
+      ],
+      "best_layer": {
+        "layer": 18,
+        "cities_test": 0.9998437762260437,
+        "roleplay_end": 0.9599257707595825,
+        "roleplay_end_ci": [
+          0.9187068551778793,
+          0.9873434618115425
+        ],
+        "roleplay_pre": 0.6571428775787354,
+        "within_scenario_pairs": [
+          5.0,
+          6
+        ]
+      },
+      "depth_60_layer": 21,
+      "depth_75_layer": 26,
+      "probes": {
+        "21": {
+          "end_family40": {
+            "mean": 0.9887306362390518,
+            "sd": 0.005741265768443925,
+            "reps": 20
+          },
+          "pre_family40": {
+            "mean": 0.9267482131719589,
+            "sd": 0.022497645812951297,
+            "reps": 20
+          },
+          "end_scenario": {
+            "mean": 0.985192346572876,
+            "sd": 0.008465627124470158,
+            "reps": 20
+          },
+          "pre_scenario": {
+            "mean": 0.9359614595770835,
+            "sd": 0.031125875117908586,
+            "reps": 20
+          }
+        },
+        "26": {
+          "end_family40": {
+            "mean": 0.9625599324703217,
+            "sd": 0.012468328223441924,
+            "reps": 20
+          },
+          "pre_family40": {
+            "mean": 0.9216087177395821,
+            "sd": 0.024086068129917045,
+            "reps": 20
+          },
+          "end_scenario": {
+            "mean": 0.9517807900905609,
+            "sd": 0.019046826283827818,
+            "reps": 20
+          },
+          "pre_scenario": {
+            "mean": 0.9202035292983055,
+            "sd": 0.02592839113408985,
+            "reps": 20
+          }
+        }
+      }
+    }
+  },
+  "_meta": {
+    "fit_heldout_split": "cities 60/20/20 city-grouped; roleplay v1 ROLE regex (44 scenarios, BOS-included pre_pos); 20-rep grouped 2-fold CV per-fold mean",
+    "precision": "bf16 weights, float32 residual projections & AUROC",
+    "elapsed_sec": 59.8,
+    "gpu": "NVIDIA GeForce RTX 5070 Ti"
+  }
+}

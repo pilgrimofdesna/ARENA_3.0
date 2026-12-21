@@ -78,12 +78,12 @@
 | 날짜 | 결정 | 누가 | 이유 |
 |---|---|---|---|
 | 12-21 | 기존 Claude v1의 방법론적 편향·누락 가능성 제기 및 전수 감사 요청 | **(User 의심)** | ① Vast 승인 후에도 `0.6B-Base` CPU 유지, ② Claude 단일 계열 `llm_cache` + 128토큰 단문맥 + `C0/C2b/C4` 부재, ③ Base 모델로 Instruct 역할극 거짓말 시험, ④ L17 단일층 개입, ⑤ MoE·밀집 스케일링·RelP·J-lens·SAE 맞대결 누락 |
-| 12-21 | 기존 `01`, `02`는 원본 보존 + 끝에 짧은 v2 보완 메모 추가. ③ 이후는 **4권(③④⑤⑥ → 총 6권)**으로 확장 | **(User 결정)** | User가 `02_상대_이론_superposition`까지 이미 학습 완료했고, 12월 최신 반론·실험을 압축으로 훼손하지 않기 위해 확장 허용 |
+| 12-21 | 기존 `01`, `02`는 원본 보존 + 끝에 짧은 v2 보완 메모 추가. ③ 이후는 **4권(③④⑤⑥ → 총 6권)**으로 확장 | **(User 결정)** | 12월 최신 반론·실험을 압축으로 훼손하지 않기 위해 확장 허용 *(학습 진도는 12-22 사용자 확인으로 정정: ① 본문 완료/점검 미완, ② §1–§3 완료/§4–§6 미시작)* |
 | 12-21 | `.ipynb`(배관 모듈화 + 소수 개념 `???` + 조용한 버그) + **출력·답을 가린 별도 워크북(`workbooks/01..06_workbook.md`)** 쌍 구성 | **(User 결정)** | 예측 스포일러 차단, Tutor 규칙(4요소 완료 판정, 기억 대상 조건, User 아이디어 기록)의 구조적 분리 |
 | 12-21 | **API 키 없이 격리된 읽기 전용 백지 Gemini 하위 에이전트(`flash_lite`/`flash`/`pro`)를 블라인드 교차 계열 판정관으로 사용**하고 기존 Claude `llm_cache/`와 교차 대조 | **(User 아이디어)** | Gemini Ultra 구독 활용, 단일 모델 계열(Claude) 편향 검증, 재현 가능한 `llm_cache/` 파일 저장 |
-| 12-21 | 하이브리드 인프라: 로컬 RTX 5070 Ti (16GB) 주력 + 대형/MoE만 Vast.ai (`< $1.50/hr`, 완료 즉시 삭제) | **(User 결정)** | 비용 통제와 실측 범위 극대화 (`Qwen3-0.6B/4B`, `Gemma-2-2B` 로컬 / `Qwen1.5-MoE-A2.7B`, `Llama-3.1-8B-Instruct` Vast) |
+| 12-21 | 하이브리드 인프라: 로컬 RTX 5070 Ti (16GB) 주력 + 대형/MoE만 Vast.ai (`< $1.50/hr`, 완료 즉시 삭제) | **(User 결정)** | 비용 통제와 실측 범위 극대화 (`Qwen3-0.6B/1.7B/4B` 로컬 / `Qwen1.5-MoE-A2.7B`, `Llama-3.1-8B` Base·Instruct Vast) |
 | 12-21 | `⑤`·`⑥`은 정직(`Llama-3.1-8B-Instruct` 역할극) + 아첨/페르소나·소형 LoRA 가중치 감사 이중 축 + Snowflake 체크리스트로 구성 | **(User 결정)** | `part31` 연속성과 Lifetime goal(Snowflake) 연결 |
-| 12-21 | 이전 `/home/pilgr/ai_workspace/vast` 전체를 `vast_archive/`(git 밖)로 이동, 로컬 WSL 주 저장 | **(User 결정)** | 워크스페이스 통합, git 비오염 |
+| 12-21 | 이전 외부 `vast/` 기록 전체를 워크스페이스 루트 `vast_archive/`(git 밖)로 이동, 로컬 WSL 주 저장 | **(User 결정)** | 워크스페이스 통합, git 비오염 |
 | 12-21 | `hf auth login` 완료 후 `Llama-3.1-8B-Instruct` + `Gemma-2-2B`(Gemma Scope SAE) 풀 라인업 사용 | **(User 결정)** | `part31` 연속성 및 공식 JumpReLU SAE 맞대결 |
 | 12-21 | `LADR4e.pdf` 연계는 2D 예시 + 2~3줄 핵심식(`[정의][대수][측정][근사]`) + `APPENDIX_LADR_Ch6.md` 한 쪽 다리로 구성 | **(User 결정)** | 결론을 좌우하는 대수 구조에만 집중 |
 
@@ -94,26 +94,30 @@
 | 문헌·시점 | 핵심 주장 / 반론 | 상태 (2026-12 기준) | 이 교재 위치 |
 |---|---|---|---|
 | Cammarata, *Neural Networks Are Already Clean* (Goodfire, 2026-10-15) | Qwen3-32B 뉴런 폴 ~90% 단일 주요 직무, 재귀적 일반화, 5+5 근접 오답 76% vs 11% | "매우 추측적" 선언, 입력 기준 90%는 inneratom이 기각 | ①, ②, ④ |
-| Tigges et al., *Neurons as an Interpretable Basis* (Goodfire, 2026-11-10) | 하위 92.2% 라우팅 뉴런 제거 시 +2.9% 손실, 지배적 인과 모드(≥90%), 시뮬레이션 KL 복구 72.7%(73%) | MoE 공유 전문가 제외 분모 이슈 지적, 코드 미공개(11월 말 기준) | ③, ④ |
-| Shilov et al., *Neuron Communities* (`arXiv:2611.23112`, 2026-11-17) | Llama-3.1-8B 1,941개 커뮤니티, 홀드아웃 프롬프트의 **10.3%**를 ≤128뉴런으로 설명 | 오픈소스(`neuron-communities`), 역으로 ~90%는 비희소/미설명 | ⑤ |
-| Arora et al., *RelP* (Transluce, ICML 2026 / `arXiv:2601.22594`) | MLP 활성화 기저 + LRP Half-Rule 단일 역전파 귀인으로 회로 크기 ~100배 축소 | 오픈소스, 교차 확인 | ⑤ |
-| Shabalin & Piotrowski (`arXiv:2610.24521`, 2026-10-17) | 후반층 트랜스코더 피처 다수는 `cos 0.6–0.9`의 "변장한 뉴런" (단, JumpReLU는 비뉴런 반복 피처 다수) | 독립 검증 | ⑤ |
-| Shone & Dunlap, *Returning to the Neuron Basis* (Anthropic, 2026-11-23) | `W_down[:, n]` J-lens, Type 3 ≤1%, 제로샷 프로브 AxBench 0.903 AUROC, LoRA/WMDP(14/23) 감사 | 입력-출력 일치도는 중간 J-share에서 31%로 급락 | ①, ⑤, ⑥ |
-| Dravid et al., *Rosetta Neuron Scaling* (BAIR·OpenAI, 2026-12-14) | 단의성 로제타 뉴런 절대 수는 $M^{0.5\text{--}0.7}$ 준선형 증가 → 비율은 감소(뉴런 양극화) | 독립 검증 | ② |
-| inneratom Part 1/2/3 (2026-11-25 ~ 12-08) | 공유 전문가 포함 시 81.9%, k-평균 라우터 정렬, 밀집 스케일링 20.5배; 블라인드 단일 직무 **49.4%**(Rogan–Gladen 36%) | 사전등록 블라인드 재현 | ③, ④ |
-| Kramár (`glassbox-precision`, 2026) | `bf16` 1/16 로짓 반올림으로 0-제거 42.6%가 가짜 `0`, `fp32`에서는 0.02%; 0-제거 vs 리샘플 $\rho^* \approx 0.52$ | 독립 정밀도 감사 | ③ |
-| *CATS+MaskedFold* (`arXiv:2612.21007`, 2026-12) | 심층 $Q_3/Q_4$ 누설 = 1비트 정적 편향; $b_{\text{fold}} = W_{\text{down}}\mu_{\text{pr}}$ 오프라인 폴딩으로 1.23–1.45× 가속 | 독립 후속 연구 | ③ |
-| Goodfire `reliance` (`arXiv:2611.07071`, 2026-11-05) | 의존성/표현 셰이핑으로 단축키·아첨 억제 (단, 비선형 우회 은닉 위험 → 모니터 가능성 병행 필수) | 오픈소스 | ⑥ |
+| Tigges et al., *Neurons as an Interpretable Basis* (Goodfire, 2026-11-10) | 하위 92.2% 라우팅 뉴런 제거 시 +2.9% 손실, 지배적 인과 모드(≥90%), 시뮬레이션 KL 복구 72.7%(73%) | **본문에서 공유 전문가 제외 선택을 투명하게 명시**(한정어가 빠진 곳은 요약 문장); Goodfire 원모델에서는 통합 `12.0%` 시 `+2.9%`(`+3.19%` vs `+2.86%`)로 재현됨 | ③, ④ |
+| Shilov et al., *Neuron Communities* (`arXiv:2611.23112`, 2026-11-17) | Llama-3.1-8B 1,941개 커뮤니티, 홀드아웃 프롬프트의 **10.3%**를 ≤128뉴런으로 설명 | 오픈소스(`neuron-communities`); 역으로 ~90%는 비희소/미설명 *(원문 직접 대조 미완)* | ⑤ |
+| Arora et al., *RelP* (Transluce, ICML 2026 / `arXiv:2601.22594`) | MLP 활성화 기저 + LRP Half-Rule 단일 역전파 귀인으로 회로 크기 ~100배 축소 | 오픈소스 *(원문 직접 대조 미완)* | ⑤ |
+| Shabalin & Piotrowski (`arXiv:2610.24521`, 2026-10-17) | 후반층 트랜스코더 피처 다수는 `cos 0.6–0.9`의 "변장한 뉴런" (단, JumpReLU는 비뉴런 반복 피처 다수) | 독립 검증 *(원문 직접 대조 미완)* | ⑤ |
+| Shone & Dunlap, *Returning to the Neuron Basis* (Anthropic, 2026-11-23) | `W_down[:, n]` J-lens, Type 3 ≤1%, 제로샷 프로브 AxBench 0.903 AUROC, LoRA/WMDP(14/23) 감사 | 입력-출력 일치도는 중간 J-share에서 31%로 급락 *(이 교재 §2는 야코비안 없는 직접 logit-lens 근사)* | ①, ⑤, ⑥ |
+| Dravid et al., *Rosetta Neuron Scaling* (BAIR·OpenAI, 2026-12-14) | 단의성 로제타 뉴런 절대 수는 $M^{0.5\text{--}0.7}$ 준선형 증가 → 비율은 감소(뉴런 양극화) | 독립 검증 *(단, ②권 장난감 모델은 10시드에서 이를 재현하지 못함)* | ② |
+| inneratom Part 1/2 (2026-11-25 ~ 12-08) | Part 1: Qwen1.5-MoE 공유 포함 시 `+17.6%`(routed-only `+3.7%`), Goodfire 원모델 재현, **밀집 `20.5×`는 Gemma 3(Qwen3 0.6B→14B는 `6.07×`, 1.7B 이후 비율 평탄·비단조)**, post-training이 교차점을 낮춤. Part 2: 블라인드 단일 직무 raw **`49.4% [43.7, 54.8]`**, Rogan–Gladen **`35.9% [25.1, 45.7]` (`DESCRIPTIVE`)** | **Part 2 핵심 한계:** `C2b` 15:5 포착 **`54.5%`**(자체 70% 기준 미달), 파일럿 후 판정 규칙 변경 공개, 사람 직접 라벨 검증 없음 | ③, ④ |
+| Kramár (`glassbox-precision`, 2026) | `bf16` 로짓 반올림으로 가짜 `0` 발생(**`bf16` 모델 위 `fp32` 로짓만으로는 불충분**); `0`-제거 vs 리샘플 $\rho^* \approx 0.517$ | **사전등록 뉴런 테스트는 두 정밀도 모두 `inconclusive` 판정** | ③, ④, ⑤ |
+| *CATS+MaskedFold* (`arXiv:2612.21007`, 2026-12) | Eq. 2 조건부 평균 $\mu_{\text{pr}} = \mathbb{E}[a\mid k=0]$ 오프라인 폴딩 (`CATS 50%`, 심층 40%). **`signed-gate`(`g <= 0`) 가지치기는 모든 모델에서 역효과**로 보고 | 독립 후속 연구 | ③ |
+| Goodfire `reliance` (`arXiv:2611.07071`, 2026-11-05) | 의존성/표현 셰이핑으로 단축키·아첨 억제 (단, 비선형 우회 은닉 위험 → 모니터 가능성 병행 필수) | 오픈소스 *(원문 직접 대조 미완)* | ⑥ |
 | bioRxiv `2026.11.19.767884v1` (단백질 LM ESMC) | 비전/언어 밖 도메인에서는 SAE가 여전히 64뉴런 조합으로도 못 잡는 개념을 더 많이 식별 | 도메인 경계 증거 | ⑤, ⑥ |
 
-## v2 Vast.ai 실행 비용 기록
+## Vast.ai 실행 비용 기록 (청구액 기준 — 다운로드 트래픽 포함)
 
-| 실행 | 인스턴스 ID | GPU / 단가(\$/hr) | 사용 시간 | 모델·목적 | 추정 비용(\$) | 삭제 확인 |
+| 실행 | 인스턴스 ID | GPU / 단가(\$/hr) | 청구 내역 (UTC 2026-12-20 기준) | 모델·목적 | 청구/추정 비용(\$) | 삭제 확인 |
 |---|---|---|---|---|---|---|
-| 1차 (Book ③ MoE) | `67007900` (이전 `67007652`는 부팅 직후 exited → 즉시 삭제, ~\$0) | RTX 6000Ada 48GB / \$0.578/hr | ~8분 (`Qwen1.5-MoE` 32.8s + 부팅/설치) | `Qwen/Qwen1.5-MoE-A2.7B` 공유 전문가 분모 · k-평균 라우터 정렬 | ~\$0.08 | 확인 (`Total: 0 instances`) |
-| 2차 (Book ⑤·⑥ 통합) | `67010189` | A40 48GB / \$0.563/hr | ~15분 (스크립트 280.1s + 부팅/다운로드/설치) | `meta-llama/Llama-3.1-8B-Instruct` + `Goodfire/Llama-3.1-8B-Instruct-SAE-l19` (J-lens, RelP Half-Rule, 커뮤니티, 동일 예산 SAE 대결, 역할극 정직 복구, 제로샷/조향, LoRA 감사, `reliance` 셰이핑) | ~\$0.14 | 확인 (`Total: 0 instances`) |
+| 1차 예비 | `67007652` | 부팅 직후 exited | GPU/스토리지 즉시 종료 | 예비 생성 실패 | ~\$0.003 | 확인 (`Total: 0 instances`) |
+| 1차 (Book ③ MoE) | `67007900` | RTX 6000Ada 48GB / \$0.578/hr | GPU **\$0.063** + **다운로드 트래픽 \$0.336** | `Qwen/Qwen1.5-MoE-A2.7B` 공유 전문가 분모 · k-평균 라우터 정렬 | ~\$0.399 | 확인 (`Total: 0 instances`) |
+| 2차 (Book ⑤·⑥ 통합) | `67010189` | A40 48GB / \$0.563/hr | compute + 트래픽 합계 | `meta-llama/Llama-3.1-8B-Instruct` + `Goodfire/Llama-3.1-8B-Instruct-SAE-l19` | ~\$0.163 | 확인 (`Total: 0 instances`) |
+| **3차 (v2.1 전면 재검증)** | **`67203367`** | **RTX A6000 48GB / \$0.436/hr, 다운로드 \$0.00/TB** | UTC `22:24–22:49` (~25분, 다운로드 `\$0.00`) | MoE L12 12k(`03_moe_v21`), Qwen3-4B Task D `bf16/fp32`, Llama Base 전층 전이, Book ⑤ `fp32` RelP/오라클/자연 동음이의어/200분할, Book ⑥ `ROLE`/양성 대조군/이중 해리/단일 행렬 LoRA/전 토큰 3시드 | ~\$0.18 | **확인 (`Total: 0 instances`)** |
 
-- **2026-12-21 Book ④~⑥ v2 완료 기록:**
-  - `google/gemma-2-2b`는 HF `403 GatedRepoError`(라이선스 미승인)여서 사용자 차단 없이 진행하기 위해 **`meta-llama/Llama-3.1-8B-Instruct` + 공개 `Goodfire/Llama-3.1-8B-Instruct-SAE-l19`**(`gated: False`, `d_sae=65,536`, `resid_post` L19)로 통합 실험(`05_llama_circuits.json`, `06_safety_snowflake.json`). `Gemma Scope JumpReLU` · 단백질 LM(`ESMC`)은 Book ⑤ 문헌 맥락으로 보존.
-  - `(User 아이디어, 2026-12-21)` 백지 읽기 전용 Gemini 하위 에이전트 9회 실행(`flash_lite`/`flash`/`pro`)으로 Book ④ 사전 약정 5+5(SHA-256 `bd44c9520f350c90...`), `C0/C2b/C4` 감사, Claude v1(`V01..V12`) 교차 계열 `κ` 완료.
-  - 6권 전체(`01`~`06`), 스포일러 방지 워크북 6권(`workbooks/01..06_workbook.md`), `APPENDIX_LADR_Ch6.md`, `archive_v1/` 보존, `0 errors / 0 glyph warnings` 검증 완료. 총 Vast GPU 비용 약 **\$0.22** (상한 `< \$1.50/hr` 준수).
+- **비용 정정 메모 (2026-12-22):** 기존 v2 기록의 `\$0.22`는 compute만 계산한 값이었다. 계정 실제 청구액은 **1·2차 합계 약 `\$0.57` (이 중 다운로드 트래픽 약 `\$0.34`)**였다. 3차 실행(`67203367`)은 다운로드 단가 `\$0.00/TB` 오퍼를 사용해 약 `\$0.18`(compute 전용), 1·2·3차 누적 약 **`\$0.75`**였다.
+- **2026-12-22 v2.1 검수 수정 기록 (Claude 5.6 피드백 P0–P2 / T1–T6 반영):**
+  - `(User 확인, 2026-12-22)` 실제 학습 진도: ① 본문 완료(졸업 점검 미완), ② §1–§3 완료(§2/§3 점검 미완, **§4–§6 미시작**).
+  - `(User 확인, 2026-12-22)` 저장소 공개 여부: Snowflake 장기 목표 문구 유지 허용. 로컬 절대 경로와 matplotlib stderr 경고는 제거.
+  - `workbooks/01..06_workbook.md`에서 기억 카드를 `workbooks/cards/01..06_card.md`로 완전 분리하고 중립 제목·원문 귀속(`User` vs `구체화: Gemini Neon`) 적용.
+  - `archive_v1/README_ERRATUM.md`에 v1 L17 단일 층 정오표 기록.

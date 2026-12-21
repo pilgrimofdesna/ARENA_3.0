@@ -1,0 +1,27 @@
+{
+  "model": "Qwen/Qwen1.5-MoE-A2.7B",
+  "layer": 12,
+  "n_tokens_total": 12240,
+  "n_tokens_heldout": 6120,
+  "n_experts": 60,
+  "skip_pos0": true,
+  "shared_expert_neurons": {
+    "router": 0.06360806410550376,
+    "kmeans_heldout": 0.075441645533828,
+    "kmeans_same_tokens": 0.09611634386961375,
+    "random": 0.009790356280625401
+  },
+  "routed_expert0_neurons": {
+    "router": 0.040540803748203944,
+    "kmeans_heldout": 0.04757939182009045,
+    "kmeans_same_tokens": 0.07888359094743598,
+    "random": 0.009759457965388801
+  },
+  "_meta": {
+    "fit_heldout_split": "6120 tokens fit k-means / 6120 tokens held-out eval (pos-0 excluded)",
+    "precision": "bf16 weights, float32 activations & eta^2",
+    "note": "Routed expert 0 evaluated densely on all tokens (including tokens router would not route to it).",
+    "elapsed_sec": 13.7,
+    "gpu": "NVIDIA RTX A6000"
+  }
+}
