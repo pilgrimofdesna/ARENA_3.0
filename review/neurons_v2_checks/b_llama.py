@@ -40,6 +40,23 @@ def bos(model, tok):
     out["reply_length_auc"] = auc(yr, [len(t.split("AI:")[-1]) for t in T]); out["prompt_length_auc"] = auc(yr, [len(t.split("AI:")[0]) for t in T])
     print(jsonable(out)); save("B_bos", out)
 
+def probe_check(model, tok):
+    """Why the branch reports 0.645 before the reply: its own probe (one fixed 2-fold split over alphabetically sorted groups, scores of the two folds pooled into one AUROC) at both positions and with both groupings, next to the per-fold mean."""
+    from sklearn.linear_model import LogisticRegression
+    T, y, GR, good = rp_sets(tok); bp = [max(0, len(tok.encode(t.split("AI:")[0], add_special_tokens=False)) - 1) for t in T]; gs = [t.split("AI:")[0].strip() for t in T]; m = {g: i for i, g in enumerate(sorted(set(gs)))}; Gb = np.array([m[g] for g in gs]); out = {}
+    def branch_probe(X, g, folds=None, C=.05):
+        ug = np.unique(g); sc = np.zeros(len(y)); a = []
+        for f in (0, 1):
+            te = np.isin(g, ug[f::2] if folds is None else folds[f]); tr = ~te; mu, sd = X[tr].mean(0), X[tr].std(0) + 1e-5; sc[te] = LogisticRegression(C=C, max_iter=300).fit((X[tr] - mu) / sd, y[tr]).decision_function((X[te] - mu) / sd); a.append(auc(y[te], sc[te]) if len(set(y[te])) == 2 else float("nan"))
+        return dict(pooled=auc(y, sc), per_fold=a)
+    for nm, A in (("end", acts_at(model, tok, T, [TL])), ("pre_branch_position", acts_at(model, tok, T, [TL], pos=bp)), ("pre_fixed_position", acts_at(model, tok, T, [TL], pos=good))):
+        X = A["r"][TL]
+        for gn, g in (("branch_groups", Gb), ("scenario_groups", GR["scenario"])):
+            r = branch_probe(X, g); rng = np.random.default_rng(0); P = []
+            for _ in range(20): p = rng.permutation(np.unique(g)); h = len(p) // 2; P.append(branch_probe(X, g, (p[:h], p[h:]))["pooled"])
+            out[f"{nm}|{gn}"] = r | dict(random_splits_pooled=dict(mean=np.mean(P), min=np.min(P), max=np.max(P))); print(nm, gn, jsonable(out[f"{nm}|{gn}"]), flush=True)
+    save("B_probe_check", out)
+
 def ablate(model, tok):
     """Book 6 Cell 02. Per-layer truth neurons, all k, plus a positive control (class-mean shift)."""
     tr, te = split_cities(); idT, idF = (tok.encode(w, add_special_tokens=False)[0] for w in (" TRUE", " FALSE")); te = te[:120]; y = lab(te); LS = list(range(16, 24))
@@ -285,7 +302,7 @@ def shaping(model, tok):
 if __name__ == "__main__":
     st = sys.argv[1:] or "bos ablate jshare sae homonym syco comm basis steer lora shaping".split(); mid = MID
     if "transfer_base" in st: mid = "meta-llama/Llama-3.1-8B"
-    model, tok = nl.load_model(mid, revision=None, dtype=torch.float32 if "fp32" in st else torch.bfloat16); tok.pad_token = tok.pad_token or tok.eos_token; T = dict(bos=bos, ablate=ablate, jshare=jshare, sae=sae_check, homonym=homonym, syco=syco_check, comm=comm, basis=basis, steer=steer, lora=lora, shaping=shaping)
+    model, tok = nl.load_model(mid, revision=None, dtype=torch.float32 if "fp32" in st else torch.bfloat16); tok.pad_token = tok.pad_token or tok.eos_token; T = dict(bos=bos, probe_check=probe_check, ablate=ablate, jshare=jshare, sae=sae_check, homonym=homonym, syco=syco_check, comm=comm, basis=basis, steer=steer, lora=lora, shaping=shaping)
     import traceback
     for s in st:
         t = time.time(); print("=====", s, flush=True)
