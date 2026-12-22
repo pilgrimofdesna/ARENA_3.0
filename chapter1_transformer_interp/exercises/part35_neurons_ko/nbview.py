@@ -19,13 +19,18 @@ _parts: list | None = None          # folded 블록이 열려 있는 동안 (종
 def fold_html(summary: str, body: str) -> str:
     """제목만 보이고 눌러야 열리는 HTML. 결과 셀과 "읽는 법" 셀이 함께 쓴다.
 
-    GitHub의 notebook 화면은 <details>와 <summary>를 지우고 안의 내용은 남긴다. 그래서 접어 둔 표와 그림과 풀이가 모두 펼쳐져 보였다
-    (2026-12-23에 그 화면을 직접 열어 확인했다. 그림도 지워지지 않는다). <style>은 남기므로, <details>가 사라진 곳에서는 내용을 감추고
-    안내 한 줄을 보인다. 실행하지 않은 notebook을 연 JupyterLab은 거꾸로 <style>을 지우고 <details>를 남긴다. 그때는 보통의 접기로 움직인다."""
-    style = ("<style>.nv-fold{display:none}details[open]>.nv-fold{display:block}"
-             ".nv-note{display:block!important}details .nv-note{display:none!important}</style>")
-    note = "<div class='nv-note' hidden>이 화면에서는 열리지 않는다. 예측을 적은 뒤 JupyterLab이나 VS Code에서 연다.</div>"
-    return f"{style}\n<details><summary style='cursor:pointer'>{summary}</summary>{note}<div class='nv-fold'>{body}</div></details>"
+    <details>만으로는 모자란다. GitHub의 notebook 화면은 <details>와 <summary>를 지우고 안의 내용은 남긴다. 그래서 접어 둔 표와 그림과
+    풀이가 모두 펼쳐져 보였다(2026-12-23에 그 화면을 직접 열어 확인했다. 그림도 지워지지 않는다). 화면마다 남기는 것이 다르다.
+
+        GitHub                       <style>과 <details>를 지우고 style='…'은 남긴다   -> 내용은 감춰지고 안내 한 줄이 보인다
+        JupyterLab, 신뢰하기 전        <style>과 모르는 속성(content-visibility)을 지운다  -> 보통의 <details>로 움직인다
+        JupyterLab, 신뢰한 뒤. VS Code  모두 남긴다                                    -> <style>의 규칙이 내용을 열고 안내를 감춘다
+    """
+    style = "<style>details[open]>.nv-fold{content-visibility:visible!important}details>.nv-off{display:none}</style>"
+    note = "이 화면에서는 열리지 않는다. 예측을 적은 뒤 JupyterLab이나 VS Code에서 연다. (거기서도 이 줄이 보이면 이 폴더를 신뢰하도록 바꾼다.)"
+    return (f"{style}\n<details><summary style='cursor:pointer'>{summary}</summary>"
+            f"<div class='nv-off'><div style='display:none;display:-webkit-box'>{note}</div></div>"
+            f"<div class='nv-fold' style='content-visibility:hidden'>{body}</div></details>")
 
 
 class _Writer(io.TextIOBase):
