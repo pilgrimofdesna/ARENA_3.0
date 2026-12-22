@@ -1,0 +1,432 @@
+{
+  "n_packets": 44,
+  "n_real": 16,
+  "judges": {
+    "trivial_constant_token": {
+      "real_single": {
+        "k": 0,
+        "n": 16,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.2059072142078227
+        ]
+      },
+      "real_single_or_related": {
+        "k": 0,
+        "n": 16,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.2059072142078227
+        ]
+      },
+      "C0_functional_single": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.3694166475528192
+        ]
+      },
+      "C2b_caught_multi": {
+        "k": 10,
+        "n": 10,
+        "rate": 1.0,
+        "ci": [
+          0.6915028921812392,
+          1.0
+        ]
+      },
+      "C2b_false_unification": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.3084971078187607
+        ]
+      },
+      "C4_2L_non_single": {
+        "k": 6,
+        "n": 6,
+        "rate": 1.0,
+        "ci": [
+          0.5407418735600995,
+          1.0
+        ]
+      },
+      "rogan_gladen_single": null,
+      "rg_denom": 0.0,
+      "retest_agreement": 1.0,
+      "beats_trivial_on_c0_and_c2b": false,
+      "by_type_counts": {
+        "C0_functional_varied": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 8,
+          "uninterpretable": 0
+        },
+        "real": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 16,
+          "uninterpretable": 0
+        },
+        "C4_random_init_2L": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 6,
+          "uninterpretable": 0
+        },
+        "C2b_mixed_15_5": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 10,
+          "uninterpretable": 0
+        },
+        "real_retest": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 4,
+          "uninterpretable": 0
+        }
+      }
+    },
+    "flash_lite": {
+      "real_single": {
+        "k": 3,
+        "n": 16,
+        "rate": 0.1875,
+        "ci": [
+          0.040473733905945886,
+          0.4564565462316117
+        ]
+      },
+      "real_single_or_related": {
+        "k": 3,
+        "n": 16,
+        "rate": 0.1875,
+        "ci": [
+          0.040473733905945886,
+          0.4564565462316117
+        ]
+      },
+      "C0_functional_single": {
+        "k": 4,
+        "n": 8,
+        "rate": 0.5,
+        "ci": [
+          0.15701277048705795,
+          0.842987229512942
+        ]
+      },
+      "C2b_caught_multi": {
+        "k": 7,
+        "n": 10,
+        "rate": 0.7,
+        "ci": [
+          0.3475471499400027,
+          0.9332604888222655
+        ]
+      },
+      "C2b_false_unification": {
+        "k": 3,
+        "n": 10,
+        "rate": 0.3,
+        "ci": [
+          0.06673951117773447,
+          0.6524528500599973
+        ]
+      },
+      "C4_2L_non_single": {
+        "k": 6,
+        "n": 6,
+        "rate": 1.0,
+        "ci": [
+          0.5407418735600995,
+          1.0
+        ]
+      },
+      "rogan_gladen_single": 0.0,
+      "rg_denom": 0.19999999999999996,
+      "retest_agreement": 0.75,
+      "beats_trivial_on_c0_and_c2b": false,
+      "by_type_counts": {
+        "C0_functional_varied": {
+          "single_job": 4,
+          "related_dual": 0,
+          "unrelated_multi": 2,
+          "uninterpretable": 2
+        },
+        "real": {
+          "single_job": 3,
+          "related_dual": 0,
+          "unrelated_multi": 0,
+          "uninterpretable": 13
+        },
+        "C4_random_init_2L": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 4,
+          "uninterpretable": 2
+        },
+        "C2b_mixed_15_5": {
+          "single_job": 3,
+          "related_dual": 0,
+          "unrelated_multi": 3,
+          "uninterpretable": 4
+        },
+        "real_retest": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 1,
+          "uninterpretable": 3
+        }
+      }
+    },
+    "flash": {
+      "real_single": {
+        "k": 0,
+        "n": 16,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.2059072142078227
+        ]
+      },
+      "real_single_or_related": {
+        "k": 0,
+        "n": 16,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.2059072142078227
+        ]
+      },
+      "C0_functional_single": {
+        "k": 8,
+        "n": 8,
+        "rate": 1.0,
+        "ci": [
+          0.6305833524471807,
+          1.0
+        ]
+      },
+      "C2b_caught_multi": {
+        "k": 10,
+        "n": 10,
+        "rate": 1.0,
+        "ci": [
+          0.6915028921812392,
+          1.0
+        ]
+      },
+      "C2b_false_unification": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.3084971078187607
+        ]
+      },
+      "C4_2L_non_single": {
+        "k": 6,
+        "n": 6,
+        "rate": 1.0,
+        "ci": [
+          0.5407418735600995,
+          1.0
+        ]
+      },
+      "rogan_gladen_single": 0.0,
+      "rg_denom": 1.0,
+      "retest_agreement": 1.0,
+      "beats_trivial_on_c0_and_c2b": true,
+      "by_type_counts": {
+        "C0_functional_varied": {
+          "single_job": 8,
+          "related_dual": 0,
+          "unrelated_multi": 0,
+          "uninterpretable": 0
+        },
+        "real": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 2,
+          "uninterpretable": 14
+        },
+        "C4_random_init_2L": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 2,
+          "uninterpretable": 4
+        },
+        "C2b_mixed_15_5": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 2,
+          "uninterpretable": 8
+        },
+        "real_retest": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 0,
+          "uninterpretable": 4
+        }
+      }
+    },
+    "pro": {
+      "real_single": {
+        "k": 4,
+        "n": 16,
+        "rate": 0.25,
+        "ci": [
+          0.07266203825288216,
+          0.5237708198961273
+        ]
+      },
+      "real_single_or_related": {
+        "k": 7,
+        "n": 16,
+        "rate": 0.4375,
+        "ci": [
+          0.19753414053266788,
+          0.7012231009168222
+        ]
+      },
+      "C0_functional_single": {
+        "k": 8,
+        "n": 8,
+        "rate": 1.0,
+        "ci": [
+          0.6305833524471807,
+          1.0
+        ]
+      },
+      "C2b_caught_multi": {
+        "k": 10,
+        "n": 10,
+        "rate": 1.0,
+        "ci": [
+          0.6915028921812392,
+          1.0
+        ]
+      },
+      "C2b_false_unification": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.3084971078187607
+        ]
+      },
+      "C4_2L_non_single": {
+        "k": 6,
+        "n": 6,
+        "rate": 1.0,
+        "ci": [
+          0.5407418735600995,
+          1.0
+        ]
+      },
+      "rogan_gladen_single": 0.25,
+      "rg_denom": 1.0,
+      "retest_agreement": 1.0,
+      "beats_trivial_on_c0_and_c2b": true,
+      "by_type_counts": {
+        "C0_functional_varied": {
+          "single_job": 8,
+          "related_dual": 0,
+          "unrelated_multi": 0,
+          "uninterpretable": 0
+        },
+        "real": {
+          "single_job": 4,
+          "related_dual": 3,
+          "unrelated_multi": 5,
+          "uninterpretable": 4
+        },
+        "C4_random_init_2L": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 2,
+          "uninterpretable": 4
+        },
+        "C2b_mixed_15_5": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 8,
+          "uninterpretable": 2
+        },
+        "real_retest": {
+          "single_job": 0,
+          "related_dual": 1,
+          "unrelated_multi": 0,
+          "uninterpretable": 3
+        }
+      }
+    }
+  },
+  "kappa_real_only": {
+    "flash_lite_vs_flash": {
+      "kappa": 0.0,
+      "ci": [
+        0.0,
+        1.0
+      ],
+      "four_label_agree": 0.75,
+      "n": 16
+    },
+    "flash_lite_vs_pro": {
+      "kappa": -0.2727272727272727,
+      "ci": [
+        -0.46666666666666656,
+        0.0
+      ],
+      "four_label_agree": 0.25,
+      "n": 16
+    },
+    "flash_vs_pro": {
+      "kappa": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "four_label_agree": 0.3125,
+      "n": 16
+    }
+  },
+  "kappa_all_pooled_contrast": {
+    "flash_lite_vs_flash": {
+      "kappa": 0.30379746835443033,
+      "ci": [
+        -0.0657439446366781,
+        0.6206896551724137
+      ],
+      "n": 44
+    },
+    "flash_lite_vs_pro": {
+      "kappa": 0.15384615384615397,
+      "ci": [
+        -0.1578947368421053,
+        0.455460504841693
+      ],
+      "n": 44
+    },
+    "flash_vs_pro": {
+      "kappa": 0.7441860465116279,
+      "ci": [
+        0.467741935483871,
+        0.9411764705882353
+      ],
+      "n": 44
+    }
+  },
+  "_meta": {
+    "note": "Rebuilt v2.1 controls: functional-varied C0, entropy-matched C2b, 2-layer random-init C4, trivial rule baseline, real-only kappa"
+  }
+}

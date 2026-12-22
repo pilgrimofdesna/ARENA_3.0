@@ -131,3 +131,19 @@ Return "answers": one {id, choice} for each of the 24 questions in the file (use
 - 판정자 A는 무작위 방향 채점에서 0을 거의 쓰지 않고 1을 바닥으로 썼다(눈금의 범위 1–9). AUROC와 순위 상관은 이 차이에 영향받지 않는다.
 - 짝짓기는 조합마다 24문항뿐이다. 정답률의 표준오차가 약 10%p라서 조합 사이의 차이는 크게 벌어진 것만 읽는다.
 - 호출마다 한 번씩만 했다. 같은 판정자가 같은 입력을 다시 받았을 때의 흔들림은 재지 않았다(역할 수 세기의 "같은 예문, 다른 순서" 13쌍이 유일한 예외다).
+
+---
+
+## v2 추가: Gemini 백지 블라인드 교차 감사 (`User 아이디어, 2026-12-21`)
+
+기존 v1(`04_*.json`, `05_match.json`)은 **전부 Claude 계열만** 판정관으로 썼고, 문맥도 128토큰으로 짧으며 `C0/C2b/C4` 통제군이 없었다 `(User 의심, 2026-12-21)`.
+외부 API 키 없이 **격리된 읽기 전용 백지 Gemini 하위 에이전트(`blind_neuron_judge`, 파일 쓰기·검색·다른 파일 열람 차단)** 9개를 서로 다른 등급(`flash_lite`, `flash`, `pro`)으로 독립 호출해 교차 감사를 수행했다 `(User 아이디어, 2026-12-21)`.
+
+| 파일 | 작업 | 모델 등급 | 가린 것 |
+|---|---|---|---|
+| `gemini_audit/A1_short.json` | `Qwen3-4B` L18 사전고정 16뉴런 단문맥(48 tok) 설명 + 사전약정 5+5 문장 | `pro` | 뉴런 ID, 실제 활성, 층 정보 |
+| `gemini_audit/A2_long.json` | 같은 16뉴런 장문맥(240 tok) 설명 + 사전약정 5+5 문장 | `pro` | 뉴런 ID, 실제 활성, 층 정보 |
+| `commitments/v2_commitments_pre.json` + `.sha256` | forward pass **전** 해시 잠금된 5+5 경계 문장 (`measured: false`, SHA-256 `bd44c9520f350c90...`) | - | 측정 전 잠금 |
+| `gemini_audit/C_audit_{flash_lite,flash,pro}.json` | `inneratom` 블라인드 감사 30묶음(실제 12 + 재시험 4 + `C0` 4 + `C2b` 15:5 함정 6 + `C4` 무작위 초기화 4) | `flash_lite`, `flash`, `pro` | 제어군 여부, 활성, 뉴런 ID |
+| `gemini_audit/C_v1cross_{flash,pro}.json` | Claude v1 `04_packets.json`과 **똑같은 12묶음**(`V01..V12`) 교차 판정 | `flash`, `pro` | 뉴런 ID, Claude v1 판정 |
+| `gemini_audit/D_{own,other}_flash.json` | `heldout` 시험 문항 188개에 대한 0–9 모사 채점 (자기 설명 vs 5칸 민 다른 뉴런 설명) | `flash` | 띠 이름(`강/중/아슬아슬/먼`), 실제 활성, 설명 일치 여부 |

@@ -1,0 +1,181 @@
+{
+  "trivial_rule_old_v2": {
+    "C0_lexical_monosemantic": {
+      "n_single": 4,
+      "n": 4,
+      "rate": 1.0
+    },
+    "C2b_mixed_15_5": {
+      "n_single": 0,
+      "n": 6,
+      "rate": 0.0
+    },
+    "real": {
+      "n_single": 0,
+      "n": 12,
+      "rate": 0.0
+    },
+    "C4_random_init": {
+      "n_single": 0,
+      "n": 4,
+      "rate": 0.0
+    },
+    "real_retest": {
+      "n_single": 0,
+      "n": 4,
+      "rate": 0.0
+    }
+  },
+  "trivial_rule_new_v21": {
+    "C0_functional_varied": {
+      "n_single": 0,
+      "n": 8,
+      "rate": 0.0
+    },
+    "real": {
+      "n_single": 0,
+      "n": 16,
+      "rate": 0.0
+    },
+    "C4_random_init_2L": {
+      "n_single": 0,
+      "n": 6,
+      "rate": 0.0
+    },
+    "C2b_mixed_15_5": {
+      "n_single": 0,
+      "n": 10,
+      "rate": 0.0
+    },
+    "real_retest": {
+      "n_single": 0,
+      "n": 4,
+      "rate": 0.0
+    }
+  },
+  "old_v2_real_only_kappa": {
+    "n_real": 12,
+    "flash_vs_pro_kappa_real_only": {
+      "kappa": 0.0,
+      "ci": [
+        0.0,
+        1.0
+      ]
+    },
+    "four_label_agree": 0.5833333333333334
+  },
+  "old_v2_exact_cis": {
+    "real_0_of_12": [
+      0.0,
+      0.2646484693970512
+    ],
+    "real_1_of_12": [
+      0.0021075932318602264,
+      0.38479616515094406
+    ],
+    "C2b_6_of_6": [
+      0.5407418735600995,
+      1.0
+    ],
+    "C0_4_of_4": [
+      0.3976353643835253,
+      1.0
+    ],
+    "C4_4_of_4": [
+      0.3976353643835253,
+      1.0
+    ]
+  },
+  "short_vs_long_tests": {
+    "fisher_pos_p": 0.5264214079823505,
+    "fisher_nm_p": 0.495067804715305,
+    "paired_pos_diff_mean": 0.06250000000000001,
+    "paired_pos_diff_ci": [
+      -0.07499999999999998,
+      0.21250000000000002
+    ],
+    "paired_pos_wilcoxon_p": 0.26969466293184996,
+    "paired_nm_diff_mean": -0.037500000000000006,
+    "paired_nm_diff_ci": [
+      -0.1,
+      0.025
+    ],
+    "paired_nm_wilcoxon_p": 0.25683925795785656
+  },
+  "v1_cross_family_kappa_ci": {
+    "claude_A_vs_claude_B": {
+      "kappa": 0.75,
+      "ci": [
+        0.0,
+        1.0
+      ]
+    },
+    "claude_A_vs_claude_C": {
+      "kappa": 0.75,
+      "ci": [
+        0.0,
+        1.0
+      ]
+    },
+    "claude_A_vs_gemini_flash": {
+      "kappa": 1.0,
+      "ci": [
+        1.0,
+        1.0
+      ]
+    },
+    "claude_A_vs_gemini_pro": {
+      "kappa": 0.75,
+      "ci": [
+        0.0,
+        1.0
+      ]
+    },
+    "claude_B_vs_claude_C": {
+      "kappa": 0.5555555555555556,
+      "ci": [
+        -0.125,
+        1.0
+      ]
+    },
+    "claude_B_vs_gemini_flash": {
+      "kappa": 0.75,
+      "ci": [
+        0.0,
+        1.0
+      ]
+    },
+    "claude_B_vs_gemini_pro": {
+      "kappa": 0.5555555555555556,
+      "ci": [
+        -0.125,
+        1.0
+      ]
+    },
+    "claude_C_vs_gemini_flash": {
+      "kappa": 0.75,
+      "ci": [
+        0.0,
+        1.0
+      ]
+    },
+    "claude_C_vs_gemini_pro": {
+      "kappa": 0.5555555555555556,
+      "ci": [
+        -0.125,
+        1.0
+      ]
+    },
+    "gemini_flash_vs_gemini_pro": {
+      "kappa": 0.75,
+      "ci": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "elapsed_sec": 16.5,
+  "_meta": {
+    "note": "Pre-audit stats + trivial-rule scores + rebuilt v2.1 blind audit metadata"
+  }
+}

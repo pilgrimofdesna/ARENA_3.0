@@ -1,0 +1,175 @@
+{
+  "model": "Qwen/Qwen1.5-MoE-A2.7B",
+  "architecture": {
+    "n_layers": 24,
+    "n_experts": 60,
+    "top_k": 4,
+    "F_expert": 1408,
+    "F_shared": 5632,
+    "routed_active_per_tok": 5632,
+    "shared_share_of_active": 0.5,
+    "total_active_per_tok": 11264
+  },
+  "noop_check": {
+    "base_loss": 2.1893045902252197,
+    "noop_loss": 2.1893045902252197,
+    "noop_kl": 0.0,
+    "full_routed_kl": 0.0010089149000123143
+  },
+  "ablate_shared_only": {
+    "loss_base": 2.559468984603882,
+    "loss": 12.099019050598145,
+    "rel": 3.727159861431436,
+    "kl": 9.538779258728027
+  },
+  "ablate_routed_only": {
+    "loss_base": 2.559468984603882,
+    "loss": 7.496682167053223,
+    "rel": 1.9289990275906597,
+    "kl": 5.01378059387207
+  },
+  "routed_only_curve": [
+    {
+      "routed_keep_frac": 0.05,
+      "reported_removed_frac": 0.95,
+      "true_kept_incl_shared": 0.525,
+      "true_removed_incl_shared": 0.475,
+      "loss_base": 2.559468984603882,
+      "loss": 2.774953603744507,
+      "rel": 0.084191142942869,
+      "kl": 0.23654618859291077
+    },
+    {
+      "routed_keep_frac": 0.08,
+      "reported_removed_frac": 0.92,
+      "true_kept_incl_shared": 0.54,
+      "true_removed_incl_shared": 0.45999999999999996,
+      "loss_base": 2.559468984603882,
+      "loss": 2.6935057640075684,
+      "rel": 0.05236897974148769,
+      "kl": 0.1452186405658722
+    },
+    {
+      "routed_keep_frac": 0.12,
+      "reported_removed_frac": 0.88,
+      "true_kept_incl_shared": 0.56,
+      "true_removed_incl_shared": 0.43999999999999995,
+      "loss_base": 2.559468984603882,
+      "loss": 2.6391453742980957,
+      "rel": 0.03113004696423194,
+      "kl": 0.0888984203338623
+    },
+    {
+      "routed_keep_frac": 0.2,
+      "reported_removed_frac": 0.8,
+      "true_kept_incl_shared": 0.6,
+      "true_removed_incl_shared": 0.4,
+      "loss_base": 2.559468984603882,
+      "loss": 2.5963869094848633,
+      "rel": 0.014424056358196102,
+      "kl": 0.040212586522102356
+    },
+    {
+      "routed_keep_frac": 0.35,
+      "reported_removed_frac": 0.65,
+      "true_kept_incl_shared": 0.6749999999999999,
+      "true_removed_incl_shared": 0.32500000000000007,
+      "loss_base": 2.559468984603882,
+      "loss": 2.5676534175872803,
+      "rel": 0.003197707427841756,
+      "kl": 0.012272917665541172
+    },
+    {
+      "routed_keep_frac": 0.5,
+      "reported_removed_frac": 0.5,
+      "true_kept_incl_shared": 0.75,
+      "true_removed_incl_shared": 0.25,
+      "loss_base": 2.559468984603882,
+      "loss": 2.5604190826416016,
+      "rel": 0.00037120904509291286,
+      "kl": 0.004313203971832991
+    }
+  ],
+  "unified_curve": [
+    {
+      "unified_keep_frac": 0.05,
+      "true_removed_incl_shared": 0.95,
+      "loss_base": 2.559468984603882,
+      "loss": 3.5312130451202393,
+      "rel": 0.3796662770136088,
+      "kl": 0.9487897753715515
+    },
+    {
+      "unified_keep_frac": 0.08,
+      "true_removed_incl_shared": 0.92,
+      "loss_base": 2.559468984603882,
+      "loss": 3.0892751216888428,
+      "rel": 0.20699845955232665,
+      "kl": 0.5277892351150513
+    },
+    {
+      "unified_keep_frac": 0.12,
+      "true_removed_incl_shared": 0.88,
+      "loss_base": 2.559468984603882,
+      "loss": 2.88664174079895,
+      "rel": 0.1278283730582903,
+      "kl": 0.3005659580230713
+    },
+    {
+      "unified_keep_frac": 0.2,
+      "true_removed_incl_shared": 0.8,
+      "loss_base": 2.559468984603882,
+      "loss": 2.699462652206421,
+      "rel": 0.05469637196021937,
+      "kl": 0.11484716832637787
+    },
+    {
+      "unified_keep_frac": 0.35,
+      "true_removed_incl_shared": 0.65,
+      "loss_base": 2.559468984603882,
+      "loss": 2.589836597442627,
+      "rel": 0.01186480985759819,
+      "kl": 0.028265036642551422
+    },
+    {
+      "unified_keep_frac": 0.5,
+      "true_removed_incl_shared": 0.5,
+      "loss_base": 2.559468984603882,
+      "loss": 2.567497491836548,
+      "rel": 0.0031367862947198066,
+      "kl": 0.008829085156321526
+    }
+  ],
+  "random_8pct": {
+    "routed_only": {
+      "loss_base": 2.4743735790252686,
+      "loss": 6.965236663818359,
+      "rel": 1.8149494978693475,
+      "kl": 4.685949802398682
+    },
+    "unified": {
+      "loss_base": 2.4743735790252686,
+      "loss": 13.263038635253906,
+      "rel": 4.360160142220167,
+      "kl": 10.88248062133789
+    }
+  },
+  "router_vs_kmeans": {
+    "layer": 12,
+    "n_tokens": 2048,
+    "n_router_groups": 60,
+    "router_eta2_mean": 0.08447288029221717,
+    "kmeans_eta2_mean": 0.13591569850754098,
+    "random_eta2_mean": 0.029533179204133713,
+    "kmeans_over_router": 1.6089861981427365,
+    "ari_router_vs_kmeans": 0.1592724014998371
+  },
+  "_meta": {
+    "fit_heldout_split": "wikitext-103-raw-v1 test (2048 tokens)",
+    "precision": "weights bf16, loss/KL/scores computed in float32",
+    "moe_denominator": "explicitly reported BOTH routed-only (shared untouched) and unified (routed+shared)",
+    "pre_selected_units": true,
+    "elapsed_sec": 32.8,
+    "gpu": "NVIDIA RTX 6000 Ada Generation"
+  }
+}
