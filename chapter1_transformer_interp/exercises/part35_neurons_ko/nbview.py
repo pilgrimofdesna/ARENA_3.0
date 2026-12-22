@@ -27,7 +27,7 @@ class _Writer(io.TextIOBase):
 
 def table(head: list[str], rows: list[list], note: str = "") -> None:
     """표 하나. folded 블록 밖에서는 글로 찍는다."""
-    rows = [[str(c) for c in r] for r in rows]
+    head, *rows = [[str(c) for c in r] for r in [head, *rows]]
     if _parts is None:
         print("\n".join(" | ".join(r) for r in [head, *rows]) + (f"\n{note}" if note else ""))
     else:
