@@ -60,8 +60,12 @@ def homonym():
 def completeness():
     import torch, neuron_lab as nl
     m, tok = nl.load_model(SMALL, revision=None, dtype=torch.float32); L = m.config.num_hidden_layers; ids = tok("The capital city of France is", return_tensors="pt")["input_ids"].to(next(m.parameters()).device); a, b = (tok.encode(w, add_special_tokens=False)[0] for w in (" Paris", " London"))
+    R = {}
     for half in (True, False):
-        for n, ls in {"[17], the live cell": [17], "17 and later": list(range(17, L)), "0 to 17": list(range(18)), "all (None)": None}.items(): r = nl.relp_attribution(m, ids, lambda l: l[a] - l[b], layer_ids=ls, use_half_rule=half); print(f"half rule {half!s:5s} layer_ids {n:20s} embedding sum / metric = {r['total_embed_allpos'] / r['metric']:.4f}")
+        for n, ls in {"[17], the live cell": [17], "17 and later": list(range(17, L)), "0 to 17": list(range(18)), "all (None)": None}.items(): r = nl.relp_attribution(m, ids, lambda l: l[a] - l[b], layer_ids=ls, use_half_rule=half); R[half, n] = r["attr_neuron"][17]; print(f"half rule {half!s:5s} layer_ids {n:20s} embedding sum / metric = {r['total_embed_allpos'] / r['metric']:.4f}")
+    # The score of a layer 17 neuron depends only on the rules used above layer 17: with layer_ids=[17] the half rule can't change the ranking at all.
+    for x, y in (((True, "[17], the live cell"), (False, "[17], the live cell")), ((True, "[17], the live cell"), (True, "all (None)")), ((True, "17 and later"), (True, "all (None)"))):
+        print(f"layer 17 neuron scores, {x} vs {y}: max |difference| {np.abs(R[x] - R[y]).max():.2e}, r {np.corrcoef(R[x], R[y])[0, 1]:.6f}, shared top 10 {len(set(np.argsort(-np.abs(R[x]))[:10]) & set(np.argsort(-np.abs(R[y]))[:10]))}/10")
 
 def noop_small(layer=17, neuron=100):
     import torch, neuron_lab as nl
