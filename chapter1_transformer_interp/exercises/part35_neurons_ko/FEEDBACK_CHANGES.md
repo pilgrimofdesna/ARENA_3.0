@@ -1,0 +1,161 @@
+# What changed on `feedback-neurons-v2.2`, and why
+
+**This file is safe to read before studying books ③–⑥.** It names no result and gives no answer to a question in the workbooks. The findings behind each change, with quotes and numbers, are in [`FEEDBACK_DETAILS_SPOILERS.md`](FEEDBACK_DETAILS_SPOILERS.md). Open the part on a book only after you have finished that book.
+
+- Base: `neurons-v2` at `8804c86` (v2.2.1, Gemini Neon and Carbon). Neither `neurons-v2` nor `main` was touched.
+- Author of the changes: Claude (Opus 5.6), at the User's request of 2026-12-22: apply the changes you think best to the textbook, reversibly, and write down in English why each was made and what the earlier problem was.
+- **Conflict of interest.** Claude also wrote v1 of this book and the two earlier reviews of v2, and some changes bring v1 material back. So every change that rests on a judgement of what is correct is backed by a quote, a file or a new measurement in the details file, where anyone can check it. Mistakes that Claude made on the way are listed there too.
+
+## 1. How to undo
+
+Nothing was deleted from the history. The commands assume you are on `feedback-neurons-v2.2`, in the root of the repository.
+
+**Everything.** `neurons-v2` was not touched, so `git switch neurons-v2` is enough. To take this branch itself back to v2.2.1 without rewriting its history:
+
+```bash
+git revert --no-edit 8804c86..HEAD
+```
+
+**One book.** Set `N` to 3, 4, 5 or 6. This brings back the notebook, workbook, card and builder of v2.2.1 and leaves the other books as they are.
+
+```bash
+cd chapter1_transformer_interp/exercises/part35_neurons_ko
+N=5
+git checkout 8804c86 -- "0${N}_*.ipynb" workbooks/0${N}_workbook.md workbooks/cards/0${N}_card.md scripts/build_book${N}_nb.py
+```
+
+Nothing is final until you commit: for the new version again, run the same line with `HEAD` in place of `8804c86`. After a commit, `git revert HEAD` does it. No result file, module or script of v2.2.1 other than the builders was changed, so an old book still finds everything it reads.
+
+**One change.** Every commit message says why, what, and how to undo it (`git log 8804c86..feedback-neurons-v2.2`). `git revert <commit>` works alone for most of them. Where a later commit touched the same file git reports a conflict, and the command for one book is the easier way.
+
+**Both versions side by side.** `git worktree add ../ARENA_3.0_v2.2.1 8804c86` puts the old version in a folder of its own.
+
+All of these were tried in a scratch copy: each book came back identical to v2.2.1, and reverting everything left no difference.
+
+## 2. What was kept
+
+These are the User's decisions of 2026-12-21 and Neon's structure. They were not reopened.
+
+- Six books. ① and ② keep their text (one pointer in the closing memo of ② was corrected, see 4.0).
+- `.ipynb` with the plumbing in modules, a few `???` lines and silent bugs, paired with a separate workbook that hides outputs and answers.
+- Isolated blank Gemini agents as blind judges, the User's idea. Their verdicts are still the main data of ④ §5.
+- Local 5070 Ti first, Vast only for the larger models.
+- ⑤ and ⑥ keep both axes, honesty and sycophancy, and end in the Snowflake checklist.
+- The marks `[정의]` `[대수]` `[측정]` `[근사]` and the one-page bridge to LADR.
+- The attribution lines under "User 아이디어 · 의심 기록" in every workbook, word for word.
+- All of Neon's and Carbon's result files. The new books read most of their numbers from them.
+- The questions that v2 added and v1 did not have: model size, mixture of experts, gate rules, precision, blind judges, SAE comparison, transfer across models, backdoor and penalty experiments.
+
+## 3. Changes that apply to all of ③–⑥
+
+### 3.1 Results no longer stand in front of the predictions
+- **Before.** The workbook asked for a prediction first, but the notebook gave results away on the way there: figure titles written as conclusions, code comments that name the winner, a question that contained the measured ratio, and a model answer printed in plain sight in ⑥ §9.
+- **Why it matters.** A prediction is only worth making if it can be wrong. Someone who scrolls to the cell they want to run has already read the answer.
+- **Now.** Titles are questions or neutral names. Every table, figure and reading of a result sits in a closed block that opens on a click (`nbview.folded`). The workbook comes before each section, and the notebook says so at the place where it matters.
+
+### 3.2 One section for one claim, always in the same order
+- **Before.** A section often mixed two or three questions, and the reason for asking was missing or came after the result. One item of the old workbook ④ asked for fifteen numbers and a mechanism at once.
+- **Why it matters.** The rule for this book is that an experiment starts from "why is this worth asking?". A learner who only sees a table learns the table.
+- **Now.** Each section runs: why ask, definitions, what is done, workbook first, result (closed), how to read it (closed). The core sections are separate from the optional ones, and the opening table says which is which.
+
+### 3.3 Terms are defined where they first appear
+- **Before.** Names such as `LayerNec`, `J-share`, `C2b`, `R(ceil)`, `DiD` or `MaskedFold` were used before they were explained, or only in code. Sentences were compressed into arrows and slashes.
+- **Now.** Every term gets a definition in general form at its first use, with the English name. A symbol is introduced only if it is used again.
+
+### 3.4 Four verdicts, and the conditions in their own column
+- **Before.** The ledgers used "유지", "유지*", "기각 (범위 한정 `유지*`)", "기각 (미확인)", "시험 안 됨", "판정 불가", "미확인".
+- **Why it matters.** "Kept, with a star" hides the condition that decides whether the claim can be used, and that condition is the thing to remember.
+- **Now.** Only 유지, 기각, 보류 and 문헌 (copied from a paper, not measured here). What the verdict covers stands in a column of its own. The learner writes their own verdict before opening the ledger.
+
+### 3.5 Blanks that can be wrong
+- **Before.** The `???` were two text variables per book, with the answer behind `SHOW_ANSWER = True`. Nothing was checked, and in all four books the question in the comment gave a measured result away.
+- **Now.** Each book has three one-line functions, each a concept the book rests on. `nbview.check` compares them with a reference and shows where the values differ, without printing the reference. A sentence in place of code is allowed. The checks were run with right and with typical wrong answers.
+
+### 3.6 Numbers in the text come from the files
+- **Before.** Numbers were typed into the prose by hand, so nothing would have noticed if a rerun had changed the table above them.
+- **Now.** The builder scripts take the measured numbers in the prose from `results/*.json`, and an `assert` stops the build when a sentence no longer fits its data. It did so once while this branch was being written. (Numbers quoted from papers are typed and marked as 문헌. The answers are plain Markdown, so their numbers are typed too.)
+
+### 3.7 Blind check questions, scope question, answers
+- **Before.** No way to test out of a section, no question on the scope of a claim, and no answers to compare with.
+- **Now.** The workbook has two check questions per section (pass, and the explanation can be skipped), one prediction, one question on scope after the result, and a three-line graduation check that covers the four elements of the Tutor rules. The answers are in `workbooks/answers/`, one closed block per section.
+
+### 3.8 Cards follow the ledger
+- **Before.** Cards mixed conditions worth remembering with implementation details, and a few rows claimed more than the book had measured.
+- **Now.** One card row per claim that a learner needs in order not to be misled later: a claim, or a condition that would change the conclusion. No toy numbers.
+
+### 3.9 The book does not tell its own revision history
+- Following R7.1, which v2.2 had already begun to apply: what v1, v2 or a review said is in `HISTORY.md` and in these two files, not in the notebooks.
+
+### 3.10 Builders and stable cells
+- **Before.** Each builder held a whole notebook as escaped strings, and every build gave all cells new ids, so the `git diff` of a small edit was hard to read.
+- **Now.** `scripts/nbkit.py` takes named cells written as plain text. Cell ids are stable, and `--text-only` rebuilds the prose and keeps the outputs. It refuses bold marks that Markdown would print as literal `**`, which had happened in ④, ⑤ and ⑥.
+
+## 4. Changes by book, without results
+
+### 4.0 ①, ② and the appendix
+- ② (closing memo): the pointer to the gate experiment in ③ now names the right section.
+- `APPENDIX_LADR_Ch6.md`: it is meant to be opened early, but it reported results of ③ and ⑤. Those sentences now say what the algebra is used for, and the outcome stays in the books. One of them rested on a verdict that did not hold (details, 5.1).
+- ① promises four things "in ⑤". v2's ⑤ no longer contained them. Two are answered again (⑤ §1, ⑥ §1). The others are named in the hole ledgers.
+
+### 4.1 Book ③ — 조금만 남겨도 되나
+| What changed | Kind of problem |
+|---|---|
+| The paper's own control is back in §1, for every kept fraction | A control was missing, so the first claim of the book could not be judged |
+| The comparison of model sizes now has intervals for the differences | Differences were read off point estimates |
+| Base models and the chat model are no longer in one series | Two things changed at once |
+| Router and precision results are cut to what was measured, and one of them moved to the hole ledger | One layer, one split, no interval |
+| The live cell now stands in the section whose question it answers | It stood at the end, apart from the section it belongs to |
+
+### 4.2 Book ④ — 설명이 질 수 있나
+| What changed | Kind of problem |
+|---|---|
+| v1's strongest tests are back in the main text (§1–§3), next to v2's sentences written in advance | They had been reduced to one line |
+| The learner grades items and packets before the judge does | The learner never met the task that the judge was scored on |
+| The replacement test has new arms (§4, new measurement) | A control was missing. The score could not be read the way it was read |
+| One-line rules stand next to the LLM judges as judges of equal rank (§5) | The conclusion drawn from the control packets was stronger than the packets allow |
+| Three explanations for changed verdicts were separated (§5, new measurement) | Several things had changed at once, and one of them was named as the cause |
+| The table of published rates was removed | It put numbers side by side that count different things |
+
+### 4.3 Book ⑤ — 회로 · 출력 기저 · SAE 비교
+| What changed | Kind of problem |
+|---|---|
+| §1 is new: what a neuron writes, and a check against really switching it off and planting it | ① had promised it. The old §1 never checked the reading against an intervention |
+| The comparison of attribution scores was measured again (3 models, 12 layers, 96 prompts) | Too few prompts, one layer, and a choice in the analysis that decided the outcome |
+| The four neuron-versus-SAE tests are read as tests first | The winner was discussed before asking whether the test could have a winner |
+| The claim about neurons that are hard to read was measured again with the source's own ruler, and that ruler is tested in each model first (§6) | A published claim was marked 기각 with a different ruler from the one it was made with |
+| The community result is now "could this test have been passed?" | The word "oracle" promised more than the code did |
+
+### 4.4 Book ⑥ — 안전성 응용
+| What changed | Kind of problem |
+|---|---|
+| §1 is new: does the model use what the probe reads? | ① had promised it, and v1's test had been dropped |
+| The layer where the answer arrives was measured directly (§2) | The old conclusion was drawn from removing MLPs while attention was left running |
+| Model comparisons have intervals, and the layer is not chosen on the scored rows (§3) | Eight single numbers were compared, each at its best layer |
+| The probe score is compared with the score before the reply (§4) | The control was in the data but not in the verdict |
+| Steering was measured again: controls, new words, held-out questions, and the replies themselves (§5) | A direction was scored in a way that could hardly fail |
+| Backdoor and penalty experiments are optional, and say what they can and cannot show (§6, §7) | The verdict covered both "catches" and "misses" at once |
+| The final task (rewrite the abstract, fill the checklist) is done by the learner first | The model answer was printed above the learner's own attempt |
+| The goal is described neutrally in the notebook | This repository is public |
+
+## 5. New files
+
+| File | What it is |
+|---|---|
+| `nbview.py` | closed result blocks, tables, and the checker for the blanks |
+| `attribution_lab.py`, `honesty_lab.py` | plumbing for ⑤ and ⑥, so that the notebooks show concepts only |
+| `scripts/nbkit.py`, `scripts/build_book3_nb.py` … `build_book6_nb.py` | builders. `python scripts/build_book5_nb.py` runs on a CPU in under three minutes |
+| `scripts/run_book*_fb1_*.py`, `scripts/fb_common.py` | the new measurements. Each file says at the top why it exists, what it needs and what it writes |
+| `results/*_fb1*` | their results, each with the machine, the precision and the time in `_meta` |
+| `scripts/rerun_check.py` | runs copies of the notebooks on your machine and lists every output line that differs from the saved one |
+| `workbooks/answers/` | answers, and the reference lines for the blanks |
+
+New GPU time cost about $1.51 on four rented Vast instances (all below $1.5 per hour, all destroyed after their results were copied and checked). The rest ran on the local RTX 5070 Ti and on a CPU.
+
+## 6. What was not done
+
+- Nobody but Claude has reviewed this branch. A second reader from another model family should start with the details file, section 8.
+- ③–⑥ have not been studied by the User yet, so the level of the explanations is a guess from the notes on ① and ②.
+- The look was checked in rendered HTML, not in VS Code.
+- The answers show one good answer each, written by the author of the questions. A different answer that names the same reason is as good.
+- Two rows of the literature table in `HISTORY.md` do not match the abstracts I read. I left the table alone and wrote the two rows down in the details file, 5.6.
+- What each book leaves out is in its own ledger of skipped topics (구멍 장부), closed at the end of the notebook.

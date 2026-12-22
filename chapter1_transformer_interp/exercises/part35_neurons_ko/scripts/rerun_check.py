@@ -12,6 +12,7 @@ import time
 from pathlib import Path
 
 import nbformat
+import torch
 from nbclient import NotebookClient
 
 
@@ -28,6 +29,7 @@ def said(nb) -> list[tuple[str, str]]:
 
 def main(out: Path, paths: list[Path]):
     out.mkdir(parents=True, exist_ok=True)
+    print("live cells run on", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "the CPU", flush=True)          # neuron_lab.load_model makes the same choice
     for path in paths:
         saved, nb, started = nbformat.read(path, 4), nbformat.read(path, 4), time.time()
         try:
