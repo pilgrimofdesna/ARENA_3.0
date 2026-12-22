@@ -460,21 +460,29 @@ B.read("communities-read", f"""
 """)
 
 # ================================================================ 6
-WRITES = {m: J(f"05_writes_fb1_{m}") for m in ("Qwen3-0.6B-Base", "Qwen3-1.7B-Base", "Qwen3-4B-Base", "Llama-3.1-8B-Instruct") if (ROOT / f"results/05_writes_fb1_{m}.json").exists()}
+MODELS_6 = ("Qwen3-0.6B-Base", "Qwen3-1.7B-Base", "Llama-3.1-8B-Instruct")
+WRITES = {m: J(f"05_writes_fb1_{m}") for m in MODELS_6}
+LENS = J("05_lens_check_fb1")["models"]
 cells = [(m, r) for m, d in WRITES.items() for r in d["layers"]]
-RULERS = {"원문의 자": ("jlens", "many_heads"), "가벼운 자": ("direct", "one_row_cos")}
-group = lambda r, ruler: r[RULERS[ruler][0]][RULERS[ruler][1]]
 apart = lambda g: g["low"]["ci"][0] > g["all"]["ci"][1]                                # the low group stands clear of all neurons
 layer = lambda m, l: next(r for name, r in cells if name == m and r["layer"] == l)
-small, big = layer("Qwen3-0.6B-Base", 17), layer("Llama-3.1-8B-Instruct", 19)
-light = [r for m, r in cells if apart(group(r, "가벼운 자"))]
-bowl, slope = group(big, "가벼운 자"), big["direct"]["rank_r"]["one_row_cos"]
-clear, unclear = ([(m, r) for m, r in cells if apart(group(r, "원문의 자")) == yes] for yes in (True, False))
-assert len(cells) == 10 and [(m, r["layer"], group(r, "원문의 자")["low"]["n"]) for m, r in unclear] == [("Qwen3-1.7B-Base", 22, 3)] and not apart(group(small, "가벼운 자"))
-assert all(group(r, "원문의 자")["low"]["share"] > 1.95 * group(r, "원문의 자")["all"]["share"] for m, r in clear if (m, r["layer"]) != ("Llama-3.1-8B-Instruct", 12))
-assert slope > .15 and apart(bowl) and bowl["middle"]["share"] < bowl["high"]["share"] < bowl["low"]["share"]
 pc = lambda g: f"{g['share']:.0%}"
-n_low = lambda ruler: sorted(group(r, ruler)["low"]["n"] for m, r in cells)
+# the ruler itself: in 1.7B the J-lens sends all token directions to a few axes, so its three layers do not count
+axes = {m: dict(direct=LENS[m][0]["direct"]["axes"], jlens=[r["plain"]["axes"] for r in LENS[m]]) for m in LENS}
+assert max(axes["Qwen3-1.7B-Base"]["jlens"]) < 4 < 60 < axes["Qwen3-1.7B-Base"]["direct"] and min(axes["Qwen3-0.6B-Base"]["jlens"]) > 8
+for variant in ("same_size", "late_positions"):
+    assert all(abs(r[variant]["axes"] / r["plain"]["axes"] - 1) < .1 for r in LENS["Qwen3-1.7B-Base"])         # neither a few contexts nor early positions
+null = {m: [r["jlens"]["random_median"] / r["direct"]["random_median"] for r in WRITES[m]["layers"]] for m in MODELS_6}
+assert max(null["Qwen3-1.7B-Base"]) < .1 and min(null["Qwen3-0.6B-Base"] + null["Llama-3.1-8B-Instruct"]) > .3
+assert max(r["jlens"]["random_median"] for r in WRITES["Qwen3-1.7B-Base"]["layers"]) < .01
+counted = {lens: [(m, r) for m, r in cells if (m, lens) != ("Qwen3-1.7B-Base", "jlens")] for lens in ("jlens", "direct")}
+clear = {(lens, ruler): sum(apart(r[lens][ruler]) for m, r in counted[lens]) for lens in counted for ruler in ("many_heads", "one_row_cos")}
+assert len(counted["jlens"]) == clear["jlens", "many_heads"] == clear["jlens", "one_row_cos"] == 7 and len(cells) == 10
+assert clear["direct", "many_heads"] == 9 and clear["direct", "one_row_cos"] == 5 and all(apart(r["direct"]["many_heads"]) for r in WRITES["Qwen3-1.7B-Base"]["layers"])
+assert all(r["jlens"]["many_heads"]["low"]["share"] > 2 * r["jlens"]["many_heads"]["all"]["share"] for m, r in counted["jlens"] if (m, r["layer"]) != ("Llama-3.1-8B-Instruct", 12))
+small, big = layer("Qwen3-0.6B-Base", 17), layer("Llama-3.1-8B-Instruct", 19)
+bowl, slope = big["direct"]["one_row_cos"], big["direct"]["rank_r"]["one_row_cos"]
+assert slope > .15 and apart(bowl) and bowl["middle"]["share"] < bowl["high"]["share"] < bowl["low"]["share"] and not apart(small["direct"]["one_row_cos"])
 
 B.md("s6", """
 ---
@@ -487,6 +495,7 @@ B.md("s6", """
 - **안 읽히는 뉴런**: 읽히는 몫이 무작위 방향의 99%보다도 작은 뉴런.
 - **여러 head가 읽는 뉴런**: 뒤 층의 head마다, query 행렬이 이 쓰기 벡터를 무작위 방향의 99%보다 크게 읽는지 본다. 그런 head의 수가 무작위 방향에서 나오는 수의 99%보다 많으면 여기에 넣는다.
 - **순위상관**: 뉴런을 읽히는 몫으로 줄 세운 순서와, query가 읽는 정도로 줄 세운 순서가 얼마나 같은가. 1이면 같고 −1이면 거꾸로다.
+- **쓰는 축의 수**: 낱말 방향 전체가 실제로 퍼져 있는 축의 수. 모두 한쪽만 가리키면 1이고, 축 $n$개에 고르게 퍼져 있으면 $n$이다.
 
 **무엇을 하나.** 층마다 뉴런 3,072개를 뽑아 두 가지를 잰다. 그런데 "읽힌다"를 재는 자도, "query가 읽는다"를 재는 자도 하나가 아니다. 두 벌로 잰다.
 
@@ -495,36 +504,55 @@ B.md("s6", """
 | 원문의 자 | 뒤 층을 지나게 한 낱말 방향(J-lens) | 크게 읽는 head의 **수** |
 | 가벼운 자 | 낱말 방향 그대로 | query 행렬의 **행 하나**와 가장 나란한 \\|cos\\| |
 
+자가 제대로 서는지도 모델마다 본다. J-lens는 여러 글에서 평균한 행렬을 거친다. 거치고 난 낱말 방향들이 서로 다른 쪽을 가리켜야 "낱말로 읽힌다"는 말이 뜻을 가진다.
+
 > 워크북 §6을 먼저 적는다.
 
 #### Cell 10 · 같은 주장, 두 벌의 자
 
 - **이번 셀의 질문:** 안 읽히는 뉴런은 정말 뒤 층의 query 쪽으로 더 말하는가?
-- **출력에서 볼 것:** 그림에서 선마다 맨 왼쪽 점과 나머지 두 점을 견준다. 그다음 표에서 순위상관의 부호가 그 비교와 같은 말을 하는지 본다.
+- **출력에서 볼 것:** 결과 9에서 자부터 본다. 결과 10의 그림에서는 선마다 맨 왼쪽 점과 나머지 두 점을 견준다. 그다음 표에서 순위상관의 부호가 그 비교와 같은 말을 하는지 본다.
 - **해석 범위:** 가중치에서 잰 관계다. 그 head가 실제 글에서 이 뉴런을 읽어 무엇을 바꾸는지는 재지 않았다.
 """)
 B.code("queries", """
 WHO = {"Qwen3-0.6B-Base": ("0.6B", "#257de0"), "Qwen3-1.7B-Base": ("1.7B", "#00b894"), "Llama-3.1-8B-Instruct": ("Llama 8B", "#f47230")}
-writes = [(name, color, r) for m, (name, color) in WHO.items() if (ROOT / f"results/05_writes_fb1_{m}.json").exists() for r in result(f"05_writes_fb1_{m}")["layers"]]
-RULERS = [("원문의 자", "jlens", "many_heads", "ruler of the paper"), ("가벼운 자", "direct", "one_row_cos", "light ruler")]
+writes, lens_check = {m: result(f"05_writes_fb1_{m}")["layers"] for m in WHO}, result("05_lens_check_fb1")["models"]
+def span(x, form): return f"{min(x):{form}} ~ {max(x):{form}}"
+def axes(m, lens): return [r[lens]["axes"] for r in lens_check[m]]
+with folded("결과 9 · 자를 먼저 시험한다"):
+    table(["모델 (범위는 층마다 잰 값)", "무작위 방향이 읽히는 몫: 낱말 방향 그대로", "같은 것, J-lens", "낱말 방향이 쓰는 축의 수: 그대로", "같은 것, J-lens"],
+          [[name, f"{R[0]['direct']['random_median']:.1%}", span([r["jlens"]["random_median"] for r in R], ".1%"),
+            *([f"{axes(m, 'direct')[0]:.0f}", span(axes(m, "plain"), ".0f")] if m in lens_check else ["재지 않음"] * 2)] for (m, (name, _)), R in zip(WHO.items(), writes.values())])
+
+lines = [(name, color, r) for m, (name, color) in WHO.items() for r in writes[m]]
+RULERS = [("jlens", "many_heads", "ruler of the paper"), ("direct", "many_heads", "direct reading, number of heads"), ("direct", "one_row_cos", "light ruler (direct reading, one row)")]
+def counts(name, lens): return (name, lens) != ("1.7B", "jlens")          # 결과 9를 본 뒤에 정했다. 까닭은 읽는 법에 있다
 def low(g): return f"{g['share']:.0%} [{g['ci'][0]:.0%}, {g['ci'][1]:.0%}]"
-with folded("결과 9 · 안 읽히는 뉴런은 query 쪽으로 말하는가"):
-    fig, axes = plt.subplots(1, 2, figsize=(10, 3.3), sharey=True)
-    for ax, (_, lens, ruler, title) in zip(axes, RULERS):
-        for name, color, r in writes:
-            seen = name in ax.get_legend_handles_labels()[1]
-            ax.plot([0, 1, 2], [r[lens][ruler][k]["share"] if r[lens][ruler][k]["n"] >= 10 else np.nan for k in ("low", "middle", "high")], "o-", lw=2, ms=5, color=color, label=None if seen else name)
-        ax.set_xticks([0, 1, 2], ["not readable\\nas words", "in between", "readable\\nas words"]); ax.set_title(title, fontsize=10); ax.set_ylim(0, 1)
-    axes[0].set_ylabel("share read by later queries"); axes[1].legend(fontsize=8)
-    table(["query가 읽는 뉴런의 몫"] + [f"{ruler[0]}: {c}" for ruler in RULERS for c in ("안 읽히는 뉴런", "모든 뉴런", "순위상관")],
-          [[f"{name} {r['layer']}층"] + [c for _, lens, ruler, _ in RULERS for c in (low(r[lens][ruler]["low"]), f"{r[lens][ruler]['all']['share']:.0%}", f"{r[lens]['rank_r'][ruler]:+.2f}")] for name, _, r in writes],
-          note="그림의 선 하나가 층 하나다. 뉴런이 10개가 안 되는 무리는 점을 찍지 않았다. 원문의 자에서는 여러 head가 읽는 뉴런의 몫, 가벼운 자에서는 행 하나와 나란한 뉴런의 몫. 대괄호는 95% 구간")
+def clear(lens, ruler):
+    G = [r[lens][ruler] for name, _, r in lines if counts(name, lens)]
+    return f"{sum(g['low']['ci'][0] > g['all']['ci'][1] for g in G)} / {len(G)}"
+with folded("결과 10 · 안 읽히는 뉴런은 query 쪽으로 말하는가"):
+    fig, panels = plt.subplots(1, 3, figsize=(11, 3.2), sharey=True)
+    for ax, (lens, ruler, title) in zip(panels, RULERS):
+        for name, color, r in lines:
+            if counts(name, lens):
+                seen = name in ax.get_legend_handles_labels()[1]
+                ax.plot([0, 1, 2], [r[lens][ruler][k]["share"] for k in ("low", "middle", "high")], "o-", lw=2, ms=5, color=color, label=None if seen else name)
+        ax.set_xticks([0, 1, 2], ["not readable\\nas words", "in between", "readable\\nas words"], fontsize=8); ax.set_title(title, fontsize=9); ax.set_ylim(0, 1)
+    panels[0].set_ylabel("share read by later queries"); panels[1].legend(fontsize=8)
+    table(["query가 읽는 뉴런의 몫", "head의 수: 모든 뉴런", "안 읽히는 뉴런 (J-lens)", "안 읽히는 뉴런 (그대로)", "행 하나: 모든 뉴런", "안 읽히는 뉴런 (그대로)", "순위상관 (그대로)"],
+          [[f"{name} {r['layer']}층", f"{r['jlens']['many_heads']['all']['share']:.0%}", low(r["jlens"]["many_heads"]["low"]) if counts(name, "jlens") else "세지 않음", low(r["direct"]["many_heads"]["low"]),
+            f"{r['direct']['one_row_cos']['all']['share']:.0%}", low(r["direct"]["one_row_cos"]["low"]), f"{r['direct']['rank_r']['one_row_cos']:+.2f}"] for name, _, r in lines],
+          note="그림의 선 하나가 층 하나다. 첫 두 칸을 견주면 원문의 자, 마지막 세 칸은 가벼운 자다. 대괄호는 95% 구간")
+    table(["안 읽히는 뉴런의 구간이 모든 뉴런과 갈리는 층", "head의 수 (원문)", "행 하나 (가벼운 자)"],
+          [[name, clear(lens, "many_heads"), clear(lens, "one_row_cos")] for name, lens in (("J-lens (원문)", "jlens"), ("낱말 방향 그대로 (가벼운 자)", "direct"))])
 """)
 B.read("queries-read", f"""
-- **원문의 자로 재면 주장이 선다.** 잰 {len(cells)}개 층 가운데 {len(clear)}개에서, 여러 head가 읽는 뉴런은 안 읽히는 쪽에 더 많다. Llama의 12층을 빼면 전체의 두 배쯤이거나 그보다 많다. 남은 한 층(1.7B의 22층)은 안 읽히는 뉴런이 3개뿐이라 말할 수 없다. 0.6B의 17층에서는 {pc(group(small, '원문의 자')['low'])} 대 {pc(group(small, '원문의 자')['all'])}, Llama의 19층에서는 {pc(group(big, '원문의 자')['low'])} 대 {pc(group(big, '원문의 자')['all'])}이다. 원문이 보고한 값은 53–76% 대 23–36%다.
+- **자부터 본다. 1.7B에서는 J-lens를 쓸 수 없다.** 낱말 방향은 그대로 두면 축 {axes['Qwen3-1.7B-Base']['direct']:.0f}개쯤에 퍼져 있다. 뒤 층을 지나게 하면 {min(axes['Qwen3-1.7B-Base']['jlens']):.0f}~{max(axes['Qwen3-1.7B-Base']['jlens']):.0f}개로 뭉친다. 그러면 "낱말로 읽히는 몫"은 낱말이 아니라 그 몇 축과 얼마나 나란한지를 잰다. 무작위 방향이 1%도 읽히지 않는 것이 그 표시다. 글 몇 개나 맨 앞 token들의 탓은 아니었고, 까닭은 찾지 못했다. 그래서 1.7B는 낱말 방향 그대로 잰 값만 센다. 숫자가 나왔다고 자가 선 것은 아니다.
+- **원문의 자로 재면 주장이 선다.** 남은 일곱 층(0.6B와 Llama) 모두에서, 여러 head가 읽는 뉴런은 안 읽히는 쪽에 더 많다. Llama의 12층을 빼면 전체의 두 배가 넘는다. 0.6B의 17층에서는 {pc(small['jlens']['many_heads']['low'])} 대 {pc(small['jlens']['many_heads']['all'])}, Llama의 19층에서는 {pc(big['jlens']['many_heads']['low'])} 대 {pc(big['jlens']['many_heads']['all'])}이다. 원문이 보고한 값은 53–76% 대 23–36%다.
 - **순위상관은 이 주장을 시험하지 못한다.** Llama의 19층을 가벼운 자로 본다. 순위상관은 {slope:+.2f}, **양수**다. 이것만 보면 잘 읽히는 뉴런일수록 query도 크게 읽는다. 그런데 안 읽히는 뉴런만 떼어 보면 {pc(bowl['low'])}로, 전체({pc(bowl['all'])})보다 훨씬 많다. 양 끝이 높고 가운데({pc(bowl['middle'])})가 낮은 **U자 모양**이기 때문이다. 순위상관은 한쪽으로 기우는 관계만 본다. 게다가 뉴런 대부분은 가운데에 있다.
-- **자를 바꾸면 보이던 것이 안 보이기도 한다.** 가벼운 자로는 {len(cells)}개 층 가운데 {len(light)}개에서만 구간이 갈린다. 0.6B의 17층에서는 {pc(group(small, '가벼운 자')['low'])} 대 {pc(group(small, '가벼운 자')['all'])}이고 구간이 겹친다. 가벼운 자는 뒤 층이 바꾸어 놓은 낱말 방향을 모르고, head 전체가 아니라 행 하나만 본다. 이 자로 재고 "주장이 틀렸다"고 적으면 안 된다.
-- 다른 사람의 주장을 기각하기 전에 두 가지를 맞춘다. **같은 자로 쟀는가? 주장이 말한 그 무리를 보았는가?**
+- **자를 바꾸면 보이던 것이 안 보이기도 한다.** 가벼운 자 둘로 재면 열 층 가운데 {clear['direct', 'one_row_cos']}개에서만 구간이 갈린다. 0.6B의 17층에서는 {pc(small['direct']['one_row_cos']['low'])} 대 {pc(small['direct']['one_row_cos']['all'])}이고 구간이 겹친다. 이 자로 재고 "주장이 틀렸다"고 적으면 안 된다. 둘 가운데 하나만 원문의 자로 바꾸어도 거의 다 갈린다. query 쪽만 바꾸면 열 층 가운데 {clear['direct', 'many_heads']}개, 읽히는 몫만 바꾸면 일곱 층 모두다.
+- 다른 사람의 주장을 기각하기 전에 세 가지를 묻는다. **같은 자로 쟀는가? 그 자가 이 모델에서도 서는가? 주장이 말한 그 무리를 보았는가?**
 """)
 
 # ================================================================ 7
@@ -588,7 +616,7 @@ B.read("ledger", """
 | 뉴런은 SAE 특징만큼 개념을 잘 찾는다 (또는 못 찾는다) | 보류 | 시험지 넷이 모두 누설이나 천장에 걸렸다 | Cell 08 |
 | SAE 특징의 대부분은 뉴런 하나의 다른 이름이다 | 기각 | Goodfire의 19층 SAE에서 살아 있는 특징, 0–19층 뉴런 | Cell 08 |
 | (확장) 뉴런 128개 이하의 모음이 답을 설명한다 | 보류 | 여덟 층을 한꺼번에 요구한 시험. 원문보다 어렵고, 유리한 조건에서도 통과하지 못했다 | Cell 09 |
-| (확장) 단어로 안 읽히는 뉴런에는 뒤 층의 query가 읽는 뉴런이 유난히 많다 | 유지 | 가중치에서 잰 관계. 원문의 자로, 세 모델의 층 10개 중 9개. 나머지 하나는 안 읽히는 뉴런이 3개뿐이다 | Cell 10 |
+| (확장) 단어로 안 읽히는 뉴런에는 뒤 층의 query가 읽는 뉴런이 유난히 많다 | 유지 | 가중치에서 잰 관계. 원문의 자로 두 모델의 일곱 층 모두. J-lens가 서지 않는 1.7B는 낱말 방향 그대로 쟀고, 세 층 모두 같은 쪽이다 | Cell 10 |
 | 주어와 동사의 수를 맞추는 일은 뉴런 백 개 남짓으로 움직인다 | 문헌 | Arora et al. 이 권에서는 층 하나씩만 지웠다 | |
 """, title="주장 장부 (자기 판정을 적은 뒤에)")
 B.md("holes-head", """
@@ -602,6 +630,7 @@ B.read("holes", """
 | 여러 층과 여러 token을 지나는 길 | 이 권은 층 하나의 마지막 token만 지웠다. 앞 token에 쓴 것을 뒤의 attention이 옮기는 길은 보지 않았다 | ⑥ |
 | 다른 문장의 값으로 바꾸기 | 0으로 지우는 대신 다른 문장의 활성을 넣으면 변화가 훨씬 크다. RelP 논문의 시험이 이쪽이고, 그때도 보통 기울기가 앞서는지는 재지 않았다 | |
 | head가 읽어서 무엇을 하는가 | §6은 가중치의 관계만 보았다. 그 head의 무늬가 실제로 바뀌는지는 재지 않았다 | |
+| 1.7B에서 J-lens가 무너진 까닭 | 낱말 방향이 뒤 층을 지나며 몇 축으로 뭉쳤다. 모든 낱말에 공통된 성분 하나가 커졌기 때문일 수 있다. 그것을 빼고 다시 재지는 않았다 | |
 | 뉴런의 입력 쪽 | 무엇이 이 뉴런을 켰는가를 앞 층의 몫으로 나누는 일은 하지 않았다. ①의 구멍 장부가 여기로 미룬 것이다 | |
 | 다른 과제 | §3의 문장 96개는 모두 한 가지 틀이다 | |
 | 뉴런과 SAE를 견줄 시험지 | 글자 규칙이 찍기 수준이고, 둘 다 천장보다 아래여야 한다 | |
