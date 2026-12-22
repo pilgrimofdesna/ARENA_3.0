@@ -469,8 +469,9 @@ layer = lambda m, l: next(r for name, r in cells if name == m and r["layer"] == 
 small, big = layer("Qwen3-0.6B-Base", 17), layer("Llama-3.1-8B-Instruct", 19)
 light = [r for m, r in cells if apart(group(r, "가벼운 자"))]
 bowl, slope = group(big, "가벼운 자"), big["direct"]["rank_r"]["one_row_cos"]
-assert all(apart(group(r, "원문의 자")) for m, r in cells) and not apart(group(small, "가벼운 자"))
-assert all(group(r, "원문의 자")["low"]["share"] > 2 * group(r, "원문의 자")["all"]["share"] for m, r in cells if (m, r["layer"]) != ("Llama-3.1-8B-Instruct", 12))
+clear, unclear = ([(m, r) for m, r in cells if apart(group(r, "원문의 자")) == yes] for yes in (True, False))
+assert len(cells) == 10 and [(m, r["layer"], group(r, "원문의 자")["low"]["n"]) for m, r in unclear] == [("Qwen3-1.7B-Base", 22, 3)] and not apart(group(small, "가벼운 자"))
+assert all(group(r, "원문의 자")["low"]["share"] > 1.95 * group(r, "원문의 자")["all"]["share"] for m, r in clear if (m, r["layer"]) != ("Llama-3.1-8B-Instruct", 12))
 assert slope > .15 and apart(bowl) and bowl["middle"]["share"] < bowl["high"]["share"] < bowl["low"]["share"]
 pc = lambda g: f"{g['share']:.0%}"
 n_low = lambda ruler: sorted(group(r, ruler)["low"]["n"] for m, r in cells)
@@ -512,15 +513,15 @@ with folded("결과 9 · 안 읽히는 뉴런은 query 쪽으로 말하는가"):
     for ax, (_, lens, ruler, title) in zip(axes, RULERS):
         for name, color, r in writes:
             seen = name in ax.get_legend_handles_labels()[1]
-            ax.plot([0, 1, 2], [r[lens][ruler][k]["share"] for k in ("low", "middle", "high")], "o-", lw=2, ms=5, color=color, label=None if seen else name)
+            ax.plot([0, 1, 2], [r[lens][ruler][k]["share"] if r[lens][ruler][k]["n"] >= 10 else np.nan for k in ("low", "middle", "high")], "o-", lw=2, ms=5, color=color, label=None if seen else name)
         ax.set_xticks([0, 1, 2], ["not readable\\nas words", "in between", "readable\\nas words"]); ax.set_title(title, fontsize=10); ax.set_ylim(0, 1)
     axes[0].set_ylabel("share read by later queries"); axes[1].legend(fontsize=8)
     table(["query가 읽는 뉴런의 몫"] + [f"{ruler[0]}: {c}" for ruler in RULERS for c in ("안 읽히는 뉴런", "모든 뉴런", "순위상관")],
           [[f"{name} {r['layer']}층"] + [c for _, lens, ruler, _ in RULERS for c in (low(r[lens][ruler]["low"]), f"{r[lens][ruler]['all']['share']:.0%}", f"{r[lens]['rank_r'][ruler]:+.2f}")] for name, _, r in writes],
-          note="그림의 선 하나가 층 하나다. 원문의 자에서는 여러 head가 읽는 뉴런의 몫, 가벼운 자에서는 행 하나와 나란한 뉴런의 몫. 대괄호는 95% 구간")
+          note="그림의 선 하나가 층 하나다. 뉴런이 10개가 안 되는 무리는 점을 찍지 않았다. 원문의 자에서는 여러 head가 읽는 뉴런의 몫, 가벼운 자에서는 행 하나와 나란한 뉴런의 몫. 대괄호는 95% 구간")
 """)
 B.read("queries-read", f"""
-- **원문의 자로 재면 주장이 선다.** 잰 {len(cells)}개 층 모두에서, 여러 head가 읽는 뉴런은 안 읽히는 쪽에 더 많다. Llama의 12층을 빼면 모두 전체의 두 배가 넘는다. 0.6B의 17층에서는 {pc(group(small, '원문의 자')['low'])} 대 {pc(group(small, '원문의 자')['all'])}, Llama의 19층에서는 {pc(group(big, '원문의 자')['low'])} 대 {pc(group(big, '원문의 자')['all'])}이다. 원문이 보고한 값은 53–76% 대 23–36%다.
+- **원문의 자로 재면 주장이 선다.** 잰 {len(cells)}개 층 가운데 {len(clear)}개에서, 여러 head가 읽는 뉴런은 안 읽히는 쪽에 더 많다. Llama의 12층을 빼면 전체의 두 배쯤이거나 그보다 많다. 남은 한 층(1.7B의 22층)은 안 읽히는 뉴런이 3개뿐이라 말할 수 없다. 0.6B의 17층에서는 {pc(group(small, '원문의 자')['low'])} 대 {pc(group(small, '원문의 자')['all'])}, Llama의 19층에서는 {pc(group(big, '원문의 자')['low'])} 대 {pc(group(big, '원문의 자')['all'])}이다. 원문이 보고한 값은 53–76% 대 23–36%다.
 - **순위상관은 이 주장을 시험하지 못한다.** Llama의 19층을 가벼운 자로 본다. 순위상관은 {slope:+.2f}, **양수**다. 이것만 보면 잘 읽히는 뉴런일수록 query도 크게 읽는다. 그런데 안 읽히는 뉴런만 떼어 보면 {pc(bowl['low'])}로, 전체({pc(bowl['all'])})보다 훨씬 많다. 양 끝이 높고 가운데({pc(bowl['middle'])})가 낮은 **U자 모양**이기 때문이다. 순위상관은 한쪽으로 기우는 관계만 본다. 게다가 뉴런 대부분은 가운데에 있다.
 - **자를 바꾸면 보이던 것이 안 보이기도 한다.** 가벼운 자로는 {len(cells)}개 층 가운데 {len(light)}개에서만 구간이 갈린다. 0.6B의 17층에서는 {pc(group(small, '가벼운 자')['low'])} 대 {pc(group(small, '가벼운 자')['all'])}이고 구간이 겹친다. 가벼운 자는 뒤 층이 바꾸어 놓은 낱말 방향을 모르고, head 전체가 아니라 행 하나만 본다. 이 자로 재고 "주장이 틀렸다"고 적으면 안 된다.
 - 다른 사람의 주장을 기각하기 전에 두 가지를 맞춘다. **같은 자로 쟀는가? 주장이 말한 그 무리를 보았는가?**
@@ -587,7 +588,7 @@ B.read("ledger", """
 | 뉴런은 SAE 특징만큼 개념을 잘 찾는다 (또는 못 찾는다) | 보류 | 시험지 넷이 모두 누설이나 천장에 걸렸다 | Cell 08 |
 | SAE 특징의 대부분은 뉴런 하나의 다른 이름이다 | 기각 | Goodfire의 19층 SAE에서 살아 있는 특징, 0–19층 뉴런 | Cell 08 |
 | (확장) 뉴런 128개 이하의 모음이 답을 설명한다 | 보류 | 여덟 층을 한꺼번에 요구한 시험. 원문보다 어렵고, 유리한 조건에서도 통과하지 못했다 | Cell 09 |
-| (확장) 단어로 안 읽히는 뉴런에는 뒤 층의 query가 읽는 뉴런이 유난히 많다 | 유지 | 가중치에서 잰 관계. 원문의 자로, 잰 층 모두에서 | Cell 10 |
+| (확장) 단어로 안 읽히는 뉴런에는 뒤 층의 query가 읽는 뉴런이 유난히 많다 | 유지 | 가중치에서 잰 관계. 원문의 자로, 세 모델의 층 10개 중 9개. 나머지 하나는 안 읽히는 뉴런이 3개뿐이다 | Cell 10 |
 | 주어와 동사의 수를 맞추는 일은 뉴런 백 개 남짓으로 움직인다 | 문헌 | Arora et al. 이 권에서는 층 하나씩만 지웠다 | |
 """, title="주장 장부 (자기 판정을 적은 뒤에)")
 B.md("holes", """
