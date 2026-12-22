@@ -25,7 +25,7 @@ contexts and the same neurons, for every model:
   jlens_norm       the Jacobian of the OUTPUT of the final RMSNorm, which drops whatever only changes the length of h_final
                    (suggested by Gemini Carbon, 2026-12-23)
 
-usage: python scripts/run_book5_fb1_writes.py MODEL_ID...     Qwen3 0.6B, 1.7B (fp32) and 4B (bf16) fit on 16 GB; Llama-3.1-8B (bf16) needs about 30 GB
+usage: python scripts/run_book5_fb1_writes.py MODEL_ID...     GPU memory with both Jacobians: Qwen3-0.6B (fp32) fits on 16 GB, Qwen3-1.7B (fp32) needs about 25 GB, Llama-3.1-8B (bf16) about 30 GB
 writes results/05_writes_fb1_<model>.json
 """
 from __future__ import annotations
