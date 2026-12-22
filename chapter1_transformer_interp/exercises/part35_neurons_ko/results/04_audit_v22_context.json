@@ -1,0 +1,607 @@
+{
+  "n_packets": 46,
+  "n_real": 16,
+  "all_lengths_equal_20": true,
+  "context_free_auroc_v21_vs_v22": {
+    "v21_token_class": 1.0,
+    "v22_context_defined": 0.33125
+  },
+  "judges": {
+    "trivial_constant_token": {
+      "real_single": {
+        "k": 0,
+        "n": 16,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.2059072142078227
+        ]
+      },
+      "real_single_or_related": {
+        "k": 0,
+        "n": 16,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.2059072142078227
+        ]
+      },
+      "C0_context_single": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.3084971078187607
+        ]
+      },
+      "C2b_caught_multi": {
+        "k": 10,
+        "n": 10,
+        "rate": 1.0,
+        "ci": [
+          0.6915028921812392,
+          1.0
+        ]
+      },
+      "C2b_testable_caught": {
+        "k": 0,
+        "n": 0,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          1.0
+        ]
+      },
+      "C2b_false_unification": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.3084971078187607
+        ]
+      },
+      "C4_2L_non_single": {
+        "k": 6,
+        "n": 6,
+        "rate": 1.0,
+        "ci": [
+          0.5407418735600995,
+          1.0
+        ]
+      },
+      "rogan_gladen_single": null,
+      "rg_denom": 0.0,
+      "retest_agreement": 1.0,
+      "beats_context_free_rule": false,
+      "by_type_counts": {
+        "C4_random_init_2L": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 6,
+          "uninterpretable": 0
+        },
+        "real_retest": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 4,
+          "uninterpretable": 0
+        },
+        "C2b_context_15_5": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 10,
+          "uninterpretable": 0
+        },
+        "C0_context": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 10,
+          "uninterpretable": 0
+        },
+        "real": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 16,
+          "uninterpretable": 0
+        }
+      }
+    },
+    "context_free_embed_cos": {
+      "real_single": {
+        "k": 6,
+        "n": 16,
+        "rate": 0.375,
+        "ci": [
+          0.15198367508112207,
+          0.6456539056979218
+        ]
+      },
+      "real_single_or_related": {
+        "k": 6,
+        "n": 16,
+        "rate": 0.375,
+        "ci": [
+          0.15198367508112207,
+          0.6456539056979218
+        ]
+      },
+      "C0_context_single": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.3084971078187607
+        ]
+      },
+      "C2b_caught_multi": {
+        "k": 10,
+        "n": 10,
+        "rate": 1.0,
+        "ci": [
+          0.6915028921812392,
+          1.0
+        ]
+      },
+      "C2b_testable_caught": {
+        "k": 0,
+        "n": 0,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          1.0
+        ]
+      },
+      "C2b_false_unification": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.3084971078187607
+        ]
+      },
+      "C4_2L_non_single": {
+        "k": 6,
+        "n": 6,
+        "rate": 1.0,
+        "ci": [
+          0.5407418735600995,
+          1.0
+        ]
+      },
+      "rogan_gladen_single": null,
+      "rg_denom": 0.0,
+      "retest_agreement": 1.0,
+      "beats_context_free_rule": false,
+      "by_type_counts": {
+        "C4_random_init_2L": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 6,
+          "uninterpretable": 0
+        },
+        "real_retest": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 4,
+          "uninterpretable": 0
+        },
+        "C2b_context_15_5": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 10,
+          "uninterpretable": 0
+        },
+        "C0_context": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 10,
+          "uninterpretable": 0
+        },
+        "real": {
+          "single_job": 6,
+          "related_dual": 0,
+          "unrelated_multi": 10,
+          "uninterpretable": 0
+        }
+      }
+    },
+    "flash_lite": {
+      "real_single": {
+        "k": 8,
+        "n": 16,
+        "rate": 0.5,
+        "ci": [
+          0.2465101114905753,
+          0.7534898885094247
+        ]
+      },
+      "real_single_or_related": {
+        "k": 14,
+        "n": 16,
+        "rate": 0.875,
+        "ci": [
+          0.6165237631507364,
+          0.9844863961845861
+        ]
+      },
+      "C0_context_single": {
+        "k": 6,
+        "n": 10,
+        "rate": 0.6,
+        "ci": [
+          0.26237807660694507,
+          0.8784477418801728
+        ]
+      },
+      "C2b_caught_multi": {
+        "k": 4,
+        "n": 10,
+        "rate": 0.4,
+        "ci": [
+          0.12155225811982719,
+          0.7376219233930549
+        ]
+      },
+      "C2b_testable_caught": {
+        "k": 3,
+        "n": 6,
+        "rate": 0.5,
+        "ci": [
+          0.11811724875702521,
+          0.8818827512429748
+        ]
+      },
+      "C2b_false_unification": {
+        "k": 5,
+        "n": 10,
+        "rate": 0.5,
+        "ci": [
+          0.18708602844739855,
+          0.8129139715526015
+        ]
+      },
+      "C4_2L_non_single": {
+        "k": 3,
+        "n": 6,
+        "rate": 0.5,
+        "ci": [
+          0.11811724875702521,
+          0.8818827512429748
+        ]
+      },
+      "rogan_gladen_single": 0.0,
+      "rg_denom": 0.10000000000000009,
+      "retest_agreement": 0.0,
+      "beats_context_free_rule": false,
+      "by_type_counts": {
+        "C4_random_init_2L": {
+          "single_job": 2,
+          "related_dual": 1,
+          "unrelated_multi": 1,
+          "uninterpretable": 2
+        },
+        "real_retest": {
+          "single_job": 1,
+          "related_dual": 1,
+          "unrelated_multi": 2,
+          "uninterpretable": 0
+        },
+        "C2b_context_15_5": {
+          "single_job": 5,
+          "related_dual": 1,
+          "unrelated_multi": 2,
+          "uninterpretable": 2
+        },
+        "C0_context": {
+          "single_job": 6,
+          "related_dual": 3,
+          "unrelated_multi": 1,
+          "uninterpretable": 0
+        },
+        "real": {
+          "single_job": 8,
+          "related_dual": 6,
+          "unrelated_multi": 0,
+          "uninterpretable": 2
+        }
+      }
+    },
+    "flash": {
+      "real_single": {
+        "k": 0,
+        "n": 16,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.2059072142078227
+        ]
+      },
+      "real_single_or_related": {
+        "k": 0,
+        "n": 16,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.2059072142078227
+        ]
+      },
+      "C0_context_single": {
+        "k": 10,
+        "n": 10,
+        "rate": 1.0,
+        "ci": [
+          0.6915028921812392,
+          1.0
+        ]
+      },
+      "C2b_caught_multi": {
+        "k": 10,
+        "n": 10,
+        "rate": 1.0,
+        "ci": [
+          0.6915028921812392,
+          1.0
+        ]
+      },
+      "C2b_testable_caught": {
+        "k": 10,
+        "n": 10,
+        "rate": 1.0,
+        "ci": [
+          0.6915028921812392,
+          1.0
+        ]
+      },
+      "C2b_false_unification": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.3084971078187607
+        ]
+      },
+      "C4_2L_non_single": {
+        "k": 6,
+        "n": 6,
+        "rate": 1.0,
+        "ci": [
+          0.5407418735600995,
+          1.0
+        ]
+      },
+      "rogan_gladen_single": 0.0,
+      "rg_denom": 1.0,
+      "retest_agreement": 1.0,
+      "beats_context_free_rule": true,
+      "by_type_counts": {
+        "C4_random_init_2L": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 0,
+          "uninterpretable": 6
+        },
+        "real_retest": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 0,
+          "uninterpretable": 4
+        },
+        "C2b_context_15_5": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 10,
+          "uninterpretable": 0
+        },
+        "C0_context": {
+          "single_job": 10,
+          "related_dual": 0,
+          "unrelated_multi": 0,
+          "uninterpretable": 0
+        },
+        "real": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 0,
+          "uninterpretable": 16
+        }
+      }
+    },
+    "pro": {
+      "real_single": {
+        "k": 0,
+        "n": 16,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.2059072142078227
+        ]
+      },
+      "real_single_or_related": {
+        "k": 5,
+        "n": 16,
+        "rate": 0.3125,
+        "ci": [
+          0.11016995471711757,
+          0.5866206364513586
+        ]
+      },
+      "C0_context_single": {
+        "k": 10,
+        "n": 10,
+        "rate": 1.0,
+        "ci": [
+          0.6915028921812392,
+          1.0
+        ]
+      },
+      "C2b_caught_multi": {
+        "k": 10,
+        "n": 10,
+        "rate": 1.0,
+        "ci": [
+          0.6915028921812392,
+          1.0
+        ]
+      },
+      "C2b_testable_caught": {
+        "k": 10,
+        "n": 10,
+        "rate": 1.0,
+        "ci": [
+          0.6915028921812392,
+          1.0
+        ]
+      },
+      "C2b_false_unification": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.3084971078187607
+        ]
+      },
+      "C4_2L_non_single": {
+        "k": 6,
+        "n": 6,
+        "rate": 1.0,
+        "ci": [
+          0.5407418735600995,
+          1.0
+        ]
+      },
+      "rogan_gladen_single": 0.0,
+      "rg_denom": 1.0,
+      "retest_agreement": 1.0,
+      "beats_context_free_rule": true,
+      "by_type_counts": {
+        "C4_random_init_2L": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 0,
+          "uninterpretable": 6
+        },
+        "real_retest": {
+          "single_job": 0,
+          "related_dual": 1,
+          "unrelated_multi": 0,
+          "uninterpretable": 3
+        },
+        "C2b_context_15_5": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 10,
+          "uninterpretable": 0
+        },
+        "C0_context": {
+          "single_job": 10,
+          "related_dual": 0,
+          "unrelated_multi": 0,
+          "uninterpretable": 0
+        },
+        "real": {
+          "single_job": 0,
+          "related_dual": 5,
+          "unrelated_multi": 5,
+          "uninterpretable": 6
+        }
+      }
+    }
+  },
+  "agreement_real_only": {
+    "flash_lite_vs_flash": {
+      "n": 16,
+      "table_2x2": {
+        "both_single": 0,
+        "j1_only": 8,
+        "j2_only": 0,
+        "both_not_single": 8
+      },
+      "raw_binary_agree": 0.5,
+      "raw_four_label_agree": 0.125,
+      "kappa": 0.0,
+      "kappa_degenerate": true,
+      "mcnemar_exact_p": 0.0078125
+    },
+    "flash_lite_vs_pro": {
+      "n": 16,
+      "table_2x2": {
+        "both_single": 0,
+        "j1_only": 8,
+        "j2_only": 0,
+        "both_not_single": 8
+      },
+      "raw_binary_agree": 0.5,
+      "raw_four_label_agree": 0.0625,
+      "kappa": 0.0,
+      "kappa_degenerate": true,
+      "mcnemar_exact_p": 0.0078125
+    },
+    "flash_vs_pro": {
+      "n": 16,
+      "table_2x2": {
+        "both_single": 0,
+        "j1_only": 0,
+        "j2_only": 0,
+        "both_not_single": 16
+      },
+      "raw_binary_agree": 1.0,
+      "raw_four_label_agree": 0.375,
+      "kappa": 1.0,
+      "kappa_degenerate": true,
+      "mcnemar_exact_p": 1.0
+    }
+  },
+  "agreement_pooled_contrast": {
+    "flash_lite_vs_flash": {
+      "n": 46,
+      "table_2x2": {
+        "both_single": 6,
+        "j1_only": 16,
+        "j2_only": 4,
+        "both_not_single": 20
+      },
+      "raw_binary_agree": 0.5652173913043478,
+      "raw_four_label_agree": 0.2608695652173913,
+      "kappa": 0.1085271317829456,
+      "kappa_degenerate": false,
+      "mcnemar_exact_p": 0.01181793212890625
+    },
+    "flash_lite_vs_pro": {
+      "n": 46,
+      "table_2x2": {
+        "both_single": 6,
+        "j1_only": 16,
+        "j2_only": 4,
+        "both_not_single": 20
+      },
+      "raw_binary_agree": 0.5652173913043478,
+      "raw_four_label_agree": 0.2391304347826087,
+      "kappa": 0.1085271317829456,
+      "kappa_degenerate": false,
+      "mcnemar_exact_p": 0.01181793212890625
+    },
+    "flash_vs_pro": {
+      "n": 46,
+      "table_2x2": {
+        "both_single": 10,
+        "j1_only": 0,
+        "j2_only": 0,
+        "both_not_single": 36
+      },
+      "raw_binary_agree": 1.0,
+      "raw_four_label_agree": 0.7608695652173914,
+      "kappa": 1.0,
+      "kappa_degenerate": false,
+      "mcnemar_exact_p": 1.0
+    }
+  },
+  "_meta": {
+    "note": "Book 4 v2.2 context-defined controls (all len=20) + context-free embed-cos baseline + 2x2 agreement tables"
+  }
+}

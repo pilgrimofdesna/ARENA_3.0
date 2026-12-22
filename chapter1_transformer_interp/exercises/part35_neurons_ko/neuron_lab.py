@@ -739,17 +739,20 @@ def calibrate_conditional_mean(
     skip_first: bool = True,
     batch_size: int = 16,
 ) -> dict[int, dict[str, Tensor]]:
-    """CATS / Signed-Gate / Top-k 보정 통계 추정 (v2.1 fix for F3.2, arXiv:2612.21007 Eq. 2).
+    """CATS (|SiLU(g)|) / Signed-Gate 50% (CG-Fold) / Closed-Gate (g<=0) / Top-k 보정 통계 추정 (arXiv:2612.21007 Eq. 2).
 
     [대수]
       - mu_cond = E[a | pruned] = sums / cnts           (MaskedFold Eq. 2, 잘린 위치에만 채움)
       - mu_flap = E[a * (1 - kept)] = p * mu_cond       (FLAP, 모든 토큰에 한 번만 더함)
       - b_fold = W_down @ mu_cond,  b_flap = W_down @ mu_flap
     mode:
-      - "cats":        층별 임계값 tau_l로 |sigma(g)| 하위 k_frac 비율을 자름 (논문 제안 규칙).
-      - "closed_gate": g <= 0 (signed-gate pruning; 논문은 모든 모델에서 역효과라고 보고).
+      - "cats":        층별 임계값 tau_l로 |SiLU(g)| 하위 k_frac 비율을 자름 (논문 제안 CATS 규칙).
+      - "signed_50":   층별 임계값 tau_l로 부호 있는 g 하위 k_frac 비율을 자름 (논문 §5.2 signed-gate / CG-Fold; 모든 모델에서 역효과 보고).
+      - "closed_gate": g <= 0 (더 거친 고정 절단, 76–83%).
       - "below_topk":  token별 |a| 상위 k_frac 밖을 자름.
     """
+    import torch.nn.functional as F
+
     device = next(model.parameters()).device
     L = model.config.num_hidden_layers
     F_dim = model.config.intermediate_size
@@ -757,17 +760,18 @@ def calibrate_conditional_mean(
         layer_ids = list(range(L))
     start = 1 if skip_first else 0
 
-    # Pass 1 (only for mode="cats"): estimate per-layer quantile threshold tau_l of |SiLU(g)|?
-    # Note: arXiv:2612.21007 CATS prunes lowest fraction of |silu(g)| / |sigma(g)| per layer;
-    # here we prune lowest k_frac of |sigmoid(g)| (matching Claude re-check F3.2) using exact reservoir sample.
     tau: dict[int, Tensor] = {}
-    if mode == "cats":
+    if mode in ("cats", "signed_50"):
         g_samples = {l: [] for l in layer_ids}
         hs = []
         for l in layer_ids:
             mlp = layers(model)[l].mlp
+            if mode == "cats":
+                score_fn = lambda t: F.silu(t).abs()
+            else:
+                score_fn = lambda t: t
             hs.append(mlp.gate_proj.register_forward_hook(
-                lambda m, i, o, l=l: g_samples[l].append(torch.sigmoid(o[:, start::stride].detach().float()).reshape(-1, F_dim)[::4].cpu())
+                lambda m, i, o, l=l, sf=score_fn: g_samples[l].append(sf(o[:, start::stride].detach().float()).reshape(-1, F_dim)[::4].cpu())
             ))
         try:
             for s in range(0, len(chunks), batch_size):
@@ -777,7 +781,6 @@ def calibrate_conditional_mean(
                 h.remove()
         for l in layer_ids:
             cat = torch.cat(g_samples[l], dim=0).reshape(-1)
-            # Subsample up to 2M elements for fast quantile
             if len(cat) > 2_000_000:
                 idx = torch.linspace(0, len(cat) - 1, 2_000_000).long()
                 cat = cat[idx]
@@ -786,13 +789,15 @@ def calibrate_conditional_mean(
 
     sums = {l: torch.zeros(F_dim, dtype=torch.float64) for l in layer_ids}
     cnts = {l: torch.zeros(F_dim, dtype=torch.float64) for l in layer_ids}
+    closed_pruned = {l: 0.0 for l in layer_ids}
+    total_pruned = {l: 0.0 for l in layer_ids}
     totals = {l: 0 for l in layer_ids}
     cur_g: dict[int, Tensor] = {}
 
     handles = []
     for l in layer_ids:
         mlp = layers(model)[l].mlp
-        if mode in ("closed_gate", "cats"):
+        if mode in ("closed_gate", "cats", "signed_50"):
             handles.append(mlp.gate_proj.register_forward_hook(
                 lambda m, i, o, l=l: cur_g.__setitem__(l, o[:, start::stride].detach().float().cpu())
             ))
@@ -801,20 +806,29 @@ def calibrate_conditional_mean(
             a = inp[0][:, start::stride].detach().float().cpu()
             flat_a = a.reshape(-1, F_dim)
             if mode == "closed_gate":
-                pruned = (cur_g[l].reshape(-1, F_dim) <= 0)
+                gf = cur_g[l].reshape(-1, F_dim)
+                pruned = (gf <= 0)
             elif mode == "cats":
-                pruned = (torch.sigmoid(cur_g[l].reshape(-1, F_dim)) < tau[l])
+                gf = cur_g[l].reshape(-1, F_dim)
+                pruned = (F.silu(gf).abs() < tau[l])
+            elif mode == "signed_50":
+                gf = cur_g[l].reshape(-1, F_dim)
+                pruned = (gf < tau[l])
             elif mode == "below_topk":
                 assert 0.0 < k_frac < 1.0
                 k = max(1, int(round(F_dim * k_frac)))
                 idx = flat_a.abs().topk(k, dim=-1).indices
                 kept = torch.zeros_like(flat_a, dtype=torch.bool).scatter_(-1, idx, True)
                 pruned = ~kept
+                gf = None
             else:
                 raise ValueError(mode)
             sums[l] += torch.where(pruned, flat_a, torch.zeros_like(flat_a)).double().sum(0)
             cnts[l] += pruned.double().sum(0)
             totals[l] += flat_a.shape[0]
+            if gf is not None:
+                closed_pruned[l] += float((pruned & (gf <= 0)).sum().item())
+                total_pruned[l] += float(pruned.sum().item())
 
         handles.append(mlp.down_proj.register_forward_pre_hook(take))
     try:
@@ -832,14 +846,16 @@ def calibrate_conditional_mean(
         Wd = layers(model)[l].mlp.down_proj.weight.detach().float().cpu()
         b_fold = (Wd @ mu_cond).float()
         b_flap = (Wd @ mu_flap).float()
+        cg_share = (closed_pruned[l] / max(total_pruned[l], 1.0)) if total_pruned[l] > 0 else float("nan")
         out[l] = dict(
             mode=mode,
-            tau=tau[l] if mode == "cats" else None,
+            tau=tau[l] if mode in ("cats", "signed_50") else None,
             p=p,
+            closed_gate_share_among_pruned=float(cg_share),
             mu_cond=mu_cond,
             mu_flap=mu_flap,
             mu_plus=mu_cond,   # backward-compatible alias
-            mu_pr=mu_flap,     # backward-compatible alias (v2 buggy fill)
+            mu_pr=mu_flap,     # backward-compatible alias
             b_fold=b_fold,
             b_flap=b_flap,
         )
@@ -865,6 +881,8 @@ def masked_fold_hook(
       - "flap":        비조건 평균 mu_flap(=p*mu_cond)을 모든 토큰에 더함: W_down(m*a) + W_down@mu_flap.
       - "v2_bug":      v2 초기 오구현(mu_flap을 잘린 위치에만 채움) — 조용한 버그 대조군으로만 사용.
     """
+    import torch.nn.functional as F
+
     if use_fold is not None:
         fill_mode = "v2_bug" if use_fold else "zero"
     assert fill_mode in ("zero", "masked_fold", "flap", "v2_bug"), fill_mode
@@ -882,7 +900,7 @@ def masked_fold_hook(
         b_fold = st["b_fold"].to(device)
         b_flap = st["b_flap"].to(device)
         tau_l = st["tau"].to(device) if st.get("tau") is not None else None
-        if eff_mode in ("closed_gate", "cats"):
+        if eff_mode in ("closed_gate", "cats", "signed_50"):
             handles.append(mlp.gate_proj.register_forward_hook(
                 lambda m, i, o, l=l: cur_g.__setitem__(l, o)
             ))
@@ -892,7 +910,9 @@ def masked_fold_hook(
             if eff_mode == "closed_gate":
                 keep_m = cur_g[l] > 0
             elif eff_mode == "cats":
-                keep_m = torch.sigmoid(cur_g[l].float()) >= tau_l
+                keep_m = F.silu(cur_g[l].float()).abs() >= tau_l
+            elif eff_mode == "signed_50":
+                keep_m = cur_g[l].float() >= tau_l
             elif eff_mode == "below_topk":
                 k = max(1, int(round(a.shape[-1] * k_frac)))
                 idx = a.abs().topk(k, dim=-1).indices
