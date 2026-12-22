@@ -159,7 +159,7 @@ These are the User's decisions of 2026-12-21 and Neon's structure. They were not
 | `scripts/rerun_check.py` | runs copies of the notebooks on your machine and lists every output line that differs from the saved one |
 | `workbooks/answers/` | answers, and the reference lines for the blanks |
 
-New GPU time cost about $3.58 on six rented Vast instances: $1.51 for the first version of this branch, $2.07 for the measurements after the review of 2026-12-23. All were below $1.5 per hour, and all were destroyed after their results were copied and checked. The rest ran on the local RTX 5070 Ti and on a CPU.
+New GPU time cost about $3.68 on six rented Vast instances: $1.51 for the first version of this branch, $2.17 for the measurements after the review of 2026-12-23. All were below $1.5 per hour, and all were destroyed after their results were copied and checked. The rest ran on the local RTX 5070 Ti and on a CPU.
 
 ## 6. The review of 2026-12-23, comment by comment
 
