@@ -90,6 +90,11 @@ These are the User's decisions of 2026-12-21 and Neon's structure. They were not
 - **Before.** Each builder held a whole notebook as escaped strings, and every build gave all cells new ids, so the `git diff` of a small edit was hard to read.
 - **Now.** `scripts/nbkit.py` takes named cells written as plain text. Cell ids are stable, and `--text-only` rebuilds the prose and keeps the outputs. It refuses bold marks that Markdown would print as literal `**`, which had happened in ④, ⑤ and ⑥.
 
+### 3.11 The guides around the books
+- **Before.** The table in `README.md` described ③–⑥ by lists of methods (`FLAP/MaskedFold`, `LayerNec`, 2×2 tables, LoRA controls). The rule for the cards allowed only rows marked 유지 or 유지*.
+- **Why it matters.** Such a list does not tell what a book asks. And that rule kept off the cards what protects a learner best: a shortcut that was tested and rejected.
+- **Now.** `README.md` gives one question per book, with its core and optional sections. A rejected shortcut may stand on a card if leaving it out would turn a conclusion around, a claim that is 보류 may not. Tutor rules 2 and 4 each got a sentence for ③–⑥: how to write down the four elements (three lines), and in which order to work through a section. `workbooks/README.md` gives that order as five steps. `HISTORY.md` has one new section at its end, and nothing above it was changed.
+
 ## 4. Changes by book, without results
 
 ### 4.0 ①, ② and the appendix
@@ -155,7 +160,7 @@ New GPU time cost about $1.51 on four rented Vast instances (all below $1.5 per 
 
 - Nobody but Claude has reviewed this branch. A second reader from another model family should start with the details file, section 8.
 - ③–⑥ have not been studied by the User yet, so the level of the explanations is a guess from the notes on ① and ②.
-- The look was checked in rendered HTML, not in VS Code.
+- The look was checked in rendered HTML, not in VS Code or on GitHub.
 - The answers show one good answer each, written by the author of the questions. A different answer that names the same reason is as good.
 - Two rows of the literature table in `HISTORY.md` do not match the abstracts I read. I left the table alone and wrote the two rows down in the details file, 5.6.
 - What each book leaves out is in its own ledger of skipped topics (구멍 장부), closed at the end of the notebook.

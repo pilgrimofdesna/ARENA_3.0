@@ -160,7 +160,7 @@ The author of these changes also wrote v1 and the earlier reviews (see the note 
 - **Now.** The task gives five sentences to rewrite and asks for scope and comparison, not for numbers. The filled checklist is closed, the example abstract is in the answers file.
 
 ### 6.8 Wording of the goal
-- The notebook, the workbook and the answers describe Snowflake as "하나의 인격이 오래 이어지는 대화 모델". The repository is public, and the experiments need no more than that. `README.md` is unchanged in this respect, because the User allowed that sentence there (R7.3).
+- The notebook, the workbook and the answers describe Snowflake as "하나의 인격이 오래 이어지는 대화 모델". The repository is public, and the experiments need no more than that. The User's own sentence stays word for word in `README.md` and in the attribution lines of the workbook. The User allowed it there (`HISTORY.md`, v2.2).
 
 ---
 
