@@ -1,299 +1,598 @@
-"""Build and execute Book 5: 05_회로_출력기저_SAE비교.ipynb."""
+"""Book 5: 05_회로_출력기저_SAE비교.ipynb.   python scripts/build_book5_nb.py [--text-only]
+
+Numbers in the prose come from the result files, and the asserts tie each verbal statement to the data it describes.
+"""
 from __future__ import annotations
 
+import json
+
+import numpy as np
+from nbkit import ROOT, Book
+
+J = lambda name: json.loads((ROOT / f"results/{name}.json").read_text(encoding="utf-8"))
+NAMES = {"Qwen3-0.6B-Base": "0.6B", "Qwen3-1.7B-Base": "1.7B", "Llama-3.1-8B-Instruct": "Llama 8B"}
+SIGNED, UNSIGNED = ({m: J(f"05_{kind}_fb1_{m}") for m in NAMES} for kind in ("signed", "relp_prompts"))
+V1, L1, L21, L22 = J("05_rebuttal_application"), J("05_llama_circuits"), J("05_llama_v21"), J("05_llama_v22")
+
+B = Book("05_회로_출력기저_SAE비교.ipynb")
+
+B.md("title", """
+# 뉴런을 읽기 ⑤ — 뉴런은 답에 무엇을 보태나
+
+①–④는 뉴런이 **언제 켜지는지**를 보았다. 이 권은 켜진 뉴런이 **무엇을 하는지**를 본다. 세 문헌의 주장에서 시작한다.
+
+> 뉴런이 residual에 더하는 벡터는 단어로 읽을 수 있고, 그 읽기가 뉴런이 하는 일에 대한 가설이 된다. (Shone & Dunlap, Anthropic, 2026)
+>
+> 답 하나를 만드는 데 쓰인 뉴런은 역전파 한 번으로 찾을 수 있고, 백 개 남짓이면 된다. (Arora et al., Transluce, 2026)
+>
+> 뉴런은 SAE가 배운 특징만큼 쓸 만한 단위다. (두 글의 공통된 주장)
+
+"이 뉴런이 답에 +0.3만큼 기여했다"는 문장은 여러 방법으로 만들 수 있고, 방법마다 숫자가 다르다. 이 권은 방법마다 같은 것을 묻는다. **그 점수가 맞다면, 뉴런을 지웠을 때 무슨 일이 생겨야 하는가?** 그리고 지워 본다.
+
+끝나면 귀인 점수를 보고 그 점수가 **무엇을 예측하고 무엇을 예측하지 않는지** 말할 수 있어야 한다.
+""")
+
+B.md("route", """
+## 읽는 순서
+
+| | 절 | 묻는 것 |
+|---|---|---|
+| 핵심 | 1 | 뉴런이 쓰는 벡터를 단어로 읽으면, 실제로 그 단어들이 오르는가 |
+| 핵심 | 2 | 답 하나에 대한 몫을 뉴런마다 나누어 적을 수 있는가 |
+| 핵심 | 3 | 그 점수는 뉴런을 지웠을 때 생기는 일을 맞히는가 |
+| 핵심 | 4 | 뉴런 대신 SAE 특징을 쓰면 더 잘 찾는가 |
+| 확장 | 5 | 뉴런 모음 하나로 답을 설명할 수 있는가 |
+| 확장 | 6 | 단어로 읽히지 않는 뉴런은 어디로 말하는가 |
+
+- 절마다 [워크북 ⑤](workbooks/05_workbook.md)의 같은 번호를 먼저 푼다. 확인 질문을 통과하면 그 절의 설명은 건너뛰고 예측만 적은 뒤 결과를 연다.
+- 결과와 "읽는 법"은 접혀 있다. 제목을 눌러야 열린다.
+- **⑥으로 넘어가는 기준**은 워크북 끝의 세 줄 점검이다. 확장 절은 필요할 때 돌아와도 된다.
+- ①은 "쓰기 벡터를 단어로 읽는 것은 이 층에서는 해석이 안 된다"고 적고 ⑤로 미루었다. §1이 그 판단을 숫자로 다시 본다. ①이 미룬 또 하나의 질문, "모델의 판단에 필요한가"는 ⑥에서 잰다.
+""")
+
+B.md("setup-head", """
+#### Cell 01 · 모델, 결과 파일, 표시 도구
+
+작은 모델 `Qwen3-0.6B-Base`를 불러 §1–§3에서 직접 돌린다. 큰 모델에서 잰 값은 결과 파일에서 읽는다. CPU로 충분하다.
+""")
+B.code("setup", """
+import json, sys, warnings
 from pathlib import Path
-import nbformat
-from nbclient import NotebookClient
+warnings.filterwarnings("ignore", message="IProgress not found")
+import numpy as np, matplotlib.pyplot as plt, torch
+ROOT = Path.cwd() if Path("neuron_lab.py").exists() else Path("chapter1_transformer_interp/exercises/part35_neurons_ko").resolve()
+sys.path.insert(0, str(ROOT))
+import neuron_lab as nl
+from attribution_lab import Question
+from nbview import folded, table, check
 
-ROOT = Path(__file__).resolve().parent.parent
-NB_PATH = ROOT / "05_회로_출력기저_SAE비교.ipynb"
+def result(name): return json.loads((ROOT / f"results/{name}.json").read_text(encoding="utf-8"))
+def ci(x, digits=2): return f"{x['mean']:+.{digits}f} [{x['ci'][0]:+.{digits}f}, {x['ci'][1]:+.{digits}f}]"
 
-md = nbformat.v4.new_markdown_cell
-code = nbformat.v4.new_code_cell
+model, tok = nl.load_model(dtype=torch.float32)
+MODELS = {"Qwen3-0.6B-Base": "0.6B", "Qwen3-1.7B-Base": "1.7B", "Llama-3.1-8B-Instruct": "Llama 8B"}
+""")
 
+# ================================================================ 1
+SMALL = J("05_writes_fb1_Qwen3-0.6B-Base")
+EFFECT = SMALL["real_effects"]["per_neuron"]
+mean_of = lambda k: float(np.mean([e[k] for e in EFFECT.values()]))
+gain_j = {k: np.array([e[f"{k}_jlens"] - e[f"{k}_direct"] for e in EFFECT.values()]) for k in ("off", "on")}
+draw = np.random.default_rng(0).integers(0, 24, (4000, 24))
+gain_ci = {k: np.percentile(v[draw].mean(1), [2.5, 97.5]) for k, v in gain_j.items()}
+in_prob = V1["effects"]["cos_mean"]["p_off_on"]
+assert len(EFFECT) == 24 and all(lo > 0 for lo, _ in gain_ci.values()) and abs(mean_of("other_neuron_direct")) < .03 and in_prob < .1 < mean_of("off_on")
 
-def build() -> nbformat.NotebookNode:
-    nb = nbformat.v4.new_notebook()
-    nb.metadata["kernelspec"] = {
-        "display_name": "Python 3 (.venv_neurons)",
-        "language": "python",
-        "name": "python3",
-    }
+B.md("s1", r"""
+---
+## 1. 쓰기 벡터를 단어로 읽기
 
-    cells = [
-        md(
-            "# 뉴런을 읽기 ⑤ — 회로 · 출력 기저 · SAE 비교\n\n"
-            "**질문:** `Llama-3.1-8B-Instruct`의 출력 방향(`W_down`), 귀인 기저(`post_act` vs `mlp_out` vs `$|a|$`), 뉴런 커뮤니티, 공개 `Goodfire` L19 ReLU SAE 비교에서 **실제로 버티는 주장과 무너지는 측정**은 무엇인가?\n\n"
-            "> **스포일러 방지:** 출력을 보기 전에 [workbooks/05_workbook.md](workbooks/05_workbook.md)의 예측 칸을 먼저 채우세요. 기억 카드는 완료 판정 직후 [workbooks/cards/05_card.md](workbooks/cards/05_card.md)에서 엽니다.  \n"
-            "> **귀속 메모:** `(User 의심, 2026-12-21)` v1의 방법에 편향·누락이 없는지 전수 감사 요청 — `(구체화: Gemini Neon)` `Llama-3.1-8B-Instruct` + `Goodfire/Llama-3.1-8B-Instruct-SAE-l19` 동일 층 비교, `n=1,500` `J-share` 영분포, 전층 `fp32` `RelP`(`KL` + `|Δ logit_diff|`), 마지막 토큰 `LayerNec` 오라클, 소문자 동음이의어·200회 분할 아첨 및 표면 규칙 대조를 구성했습니다."
-        ),
-        md(
-            "## 학습 목표 · 필수 경로 · 완료 판정\n\n"
-            "- **경로:** Cell 01(로드) → Cell 02(직접 logit-lens `J-share`, `n=1,500` + 가우시안 영분포) → Cell 03(`RelP` 전층 전역 보존성 Half-Rule) → Cell 04(전층 `fp32` `RelP` vs L19 단독 `grad×act` vs `$|a|$` vs `mlp_out` — `KL`과 `|Δ logit_diff|` 동시 비교) → Cell 05(뉴런 커뮤니티: 마지막 토큰 `LayerNec` 필터 + 통과 가능 부분집합 오라클) → Cell 06(SAE 죽은 디코더 분모 + 소문자 자연 동음이의어 + 200회 분할 아첨 + 표면 텍스트 규칙) → Cell 07(단일 세트 조향 참고 메모) → Cell 08(**라이브 `Qwen3-0.6B-Base` 전층 `RelP` Half-Rule 토글 & `W_Q` 영분포**) → Cell 09(`???` 빈칸) → 주장·구멍 장부.\n"
-            "- **완료 판정 4요소:** 주장의 범위 · 근거 · 한계 · 반증조건.\n"
-            "- **선형대수 다리:** [APPENDIX_LADR_Ch6.md](APPENDIX_LADR_Ch6.md) §2 (직접 logit-lens NNLS 근사) · §5 (`RelP` 절반 규칙)."
-        ),
-        md("#### Cell 01 · 환경 설정과 실측 JSON 로드"),
-        code(
-            "import os, json, sys, warnings\n"
-            "os.environ.setdefault('MPLCONFIGDIR', '/tmp/mpl_cache')\n"
-            "warnings.filterwarnings('ignore', message='IProgress not found')\n"
-            "from pathlib import Path\n"
-            "import numpy as np\n"
-            "import matplotlib.pyplot as plt\n\n"
-            "ROOT = Path.cwd()\n"
-            "if not (ROOT / 'neuron_lab.py').exists():\n"
-            "    ROOT = Path('ARENA_3.0/chapter1_transformer_interp/exercises/part35_neurons_ko')\n"
-            "if str(ROOT) not in sys.path:\n"
-            "    sys.path.insert(0, str(ROOT))\n\n"
-            "R5_base = json.loads((ROOT / 'results/05_llama_circuits.json').read_text())\n"
-            "R5_21 = json.loads((ROOT / 'results/05_llama_v21.json').read_text())\n"
-            "R5_22 = json.loads((ROOT / 'results/05_llama_v22.json').read_text())\n"
-            "print('로드 완료: J-share n=1500, true RelP fp32, last-tok LayerNec, SAE & lowercase homonyms')\n"
-            "print('05_llama_v22 _meta:', R5_22['_meta'])"
-        ),
-        md(
-            "---\n## 1. 직접 logit-lens `J-share` vs 후속 `$W_Q$` 정렬 (`n=1,500` + 가우시안 영분포)\n\n"
-            "> **명칭 주의:** 이 측정은 중간 야코비안(Jacobian)을 포함하지 않고 **`W_down[:, n]`에 RMSNorm + `W_U`를 직접 적용한 logit-lens NNLS 근사**입니다.\n\n"
-            "`n=1,500` L19 뉴런을 **등방 가우시안 / `$W_{\\text{down}}$` 공분산 매칭 가우시안 영분포(각 500개)**와 나란히 놓습니다.\n\n"
-            "#### Cell 02 · `J-share`와 `max|cos W_Q|` 분포·순위 상관 + 영분포 비교"
-        ),
-        code(
-            "j5 = R5_21['sec_5a_jlens_1500']\n"
-            "print(f\"{'Direction set':16s} | {'n':>5s} | {'J med':>6s} {'J p95':>6s} | {'WQ med':>6s} {'WQ p95':>6s} | {'rho all':>8s} | {'rho no-topQ':>11s}\")\n"
-            "print('-' * 82)\n"
-            "for label, key in [('L19 neurons', 'neurons'), ('isotropic Gauss', 'isotropic_gaussian'), ('W_down-cov Gauss', 'wdown_cov_gaussian')]:\n"
-            "    d = j5[key]\n"
-            "    print(f\"{label:16s} | {d['n']:5d} | {d['j_share_median']:6.4f} {d['j_share_p95']:6.4f} | {d['wq_median']:6.4f} {d['wq_p95']:6.4f} | {d['spearman_all']:+8.3f} | {d['spearman_excl_top_q']:+11.3f}\")\n"
-            "print(f\"\\n표본 200개 중 등방 영분포 p99 초과 뉴런 비율: {j5['share_neurons_gt_null_p99_sample200']*100:.1f}%\")\n"
-            "print('참고 (낮은 J-share 예시 중 어휘가 읽히는 뉴런):', [(x['neuron'], round(x['j_share_max'], 3), x['pos_tokens'][:3]) for x in R5_base['sec_5a_jlens']['bottom8_jshare'][:3]])\n\n"
-            "neu_d = j5['neurons']; iso_d = j5['isotropic_gaussian']\n"
-            "fig, ax = plt.subplots(figsize=(6.4, 3.8))\n"
-            "ax.scatter(iso_d['js_raw'], iso_d['wq_raw'], s=10, alpha=0.45, color='#888', label='Isotropic Gaussian null')\n"
-            "ax.scatter(neu_d['js_raw'], neu_d['wq_raw'], s=12, alpha=0.55, color='#c44', label='L19 neurons (sample 200)')\n"
-            "ax.set_xlabel('Direct logit-lens J-share (NNLS k=25)')\n"
-            "ax.set_ylabel('max |cos(W_down, downstream W_Q)|')\n"
-            "ax.set_title('J-share vs W_Q alignment (compare against Gaussian null)')\n"
-            "ax.legend(fontsize=8); ax.grid(alpha=0.3); plt.tight_layout(); plt.show()"
-        ),
-        md(
-            "**해석:** 보통 L19 뉴런(`n=1,500`)의 `J-share` 중앙값(`0.0522`)과 `max|cos W_Q|` 중앙값(`0.0710`)은 무작위 가우시안 영분포(`0.0445`/`0.0679`, 공분산 매칭 `0.0447`/`0.0672`)와 크게 다르지 않습니다. 반면 표본 200개 중 **`34.5%`가 등방 영분포 p99(`0.0599`)를 초과**하고, 바로 그 뉴런들이 `$W_Q$` 정렬도 함께 높은 **양의 상관(`ρ = +0.335`, 상위 4분위 제외 `+0.187`)**을 보입니다(영분포는 `-0.026` / `+0.036`). \"낮은 `J-share` → `$W_Q$`\" 가설은 **기각**입니다. 또한 낮은 `J-share`는 곧바로 \"불투명\"을 뜻하지 않습니다."
-        ),
-        md(
-            "---\n## 2. `RelP` 전역 보존성 Half-Rule\n\n"
-            "층별 `xhat/a` 비율(`1.0000` vs `2.0000`)은 \"`2x`의 절반은 `x`\"라는 대수 항등식이라 실패할 수 없는 검사**이므로** 판정 근거에서 뺐습니다. 실제 경험적 검증은 **모든 층(`layer_ids=None`)에 Half-Rule을 적용한 전역 임베딩 보존성 비율(`ΣR_embed / Δlogit`)**입니다.\n\n"
-            "#### Cell 03 · `RelP` 전역 보존성 비교 (`use_half_rule=True` vs `False`, 모든 층 적용)"
-        ),
-        code(
-            "r5b_base = R5_base['sec_5b_relp']\n"
-            "b5 = R5_22['sec_5b_true_relp_fp32']\n"
-            "print('전역 임베딩 보존성 (목표 ≈ 1.0):')\n"
-            "print(f\"  Llama-3.1-8B bf16 (all layers) half_rule=True : median {r5b_base['completeness_true_median_ratio']:.4f}\")\n"
-            "print(f\"  Llama-3.1-8B bf16 (all layers) half_rule=False: median {r5b_base['completeness_false_median_ratio']:.2f}\")\n"
-            "print(f\"  Llama-3.1-8B fp32 (layer_ids=None) 16 SVA     : min={b5['completeness_all_layers']['min']:.6f}, med={b5['completeness_all_layers']['median']:.6f}, max={b5['completeness_all_layers']['max']:.6f}\")\n"
-            "print(f\"  [조용한 버그] layer_ids=[19]만 넘긴 경우       : min={b5['completeness_l19_only']['min']:.2f}, med={b5['completeness_l19_only']['median']:.2f}, max={b5['completeness_l19_only']['max']:.2f}\")"
-        ),
-        md(
-            "---\n## 3. 기저 희소성 비교 — **전층 `fp32` `RelP` (`layer_ids=None`)** vs `$|a|$` vs `mlp_out` (`KL`과 `|Δ logit_diff|` 동시 비교)\n\n"
-            "- **조용한 버그:** `relp_attribution`에 `layer_ids=[19]`만 넘기면 L20–L31 위쪽 층에 Half-Rule과 detach가 걸리지 않아 L19 랭킹이 `RelP`가 아니라 일반 `grad × act`가 된다(`completeness: -16.0 ~ +21.3`). `layer_ids=None`으로 **모든 층**에 걸어야 진짜 `RelP`가 된다(`completeness: 1.0000`, 상위 10개 겹침 `6.4/10`).\n"
-            "- 아래 표는 **전체 분포 이동(`KL`)**과 **`RelP`가 직접 겨냥한 목표 로짓 차이(`|Δ logit_diff|`)**를 나란히 잰 결과다.\n\n"
-            "#### Cell 04 · `fp32` 기저 절제 (`k = 10, 50, 143`, 16개 SVA 문항)"
-        ),
-        code(
-            "print(f\"Precision: {b5['precision']} | n_sva={b5['n_sva']} | top-10 overlap(true RelP vs L19-only grad*act) = {b5['mean_top10_overlap_relp_vs_grad19']:.1f}/10\")\n"
-            "print(f\"Whole L19 MLP zero: KL={b5['whole_mlp']['kl']['mean']:.5f}, |Δld|={b5['whole_mlp']['abs_dlogit_diff']['mean']:.3f}\")\n"
-            "print(f\"\\n{'k':>4s} | {'RelP KL [CI]':>22s} | {'|a| KL [CI]':>22s} | {'out KL':>8s} | {'rand KL':>9s} | {'RelP |Δld|':>10s} | {'|a| |Δld|':>9s} | {'RelP-|a| |Δld| [CI]':>24s}\")\n"
-            "print('-' * 124)\n"
-            "for k in ('10', '50', '143'):\n"
-            "    pr = b5['arms']['post_relp_all'][k]\n"
-            "    pa = b5['arms']['post_abs_a'][k]\n"
-            "    mr = b5['arms']['mlp_out_relp_all'][k]\n"
-            "    prnd = b5['arms']['post_rand'][k]\n"
-            "    pd_ = b5['paired_relp_minus_abs_a'][k]['abs_dlogit_diff']\n"
-            "    print(f\"{k:>4s} | {pr['kl']['mean']:.5f} [{pr['kl']['ci'][0]:.4f},{pr['kl']['ci'][1]:.4f}] | \"\n"
-            "          f\"{pa['kl']['mean']:.5f} [{pa['kl']['ci'][0]:.4f},{pa['kl']['ci'][1]:.4f}] | \"\n"
-            "          f\"{mr['kl']['mean']:.5f} | {prnd['kl']['mean']:.6f} | \"\n"
-            "          f\"{pr['abs_dlogit_diff']['mean']:10.3f} | {pa['abs_dlogit_diff']['mean']:9.3f} | \"\n"
-            "          f\"{pd_['mean']:+.3f} [{pd_['ci'][0]:+.3f}, {pd_['ci'][1]:+.3f}]\")\n\n"
-            "fig, axes = plt.subplots(1, 2, figsize=(10.2, 3.5))\n"
-            "ks_l = ['10', '50', '143']; x = np.arange(3)\n"
-            "for ax, metric, ttl, ylog in zip(axes, ('kl', 'abs_dlogit_diff'), ('Mean KL (fp32 weights)', 'Mean |Δ logit diff| (RelP target)'), (True, False)):\n"
-            "    for lbl, arm, col in [('post_act RelP (all layers)', 'post_relp_all', '#c44'), ('post_act largest |a|', 'post_abs_a', '#e84'), ('mlp_out RelP', 'mlp_out_relp_all', '#48c'), ('post_act random', 'post_rand', '#777')]:\n"
-            "        ax.plot(x, [b5['arms'][arm][k][metric]['mean'] for k in ks_l], marker='o', label=lbl, color=col)\n"
-            "    ax.set_xticks(x); ax.set_xticklabels([f'k={k}' for k in ks_l])\n"
-            "    if ylog: ax.set_yscale('log')\n"
-            "    ax.set_title(ttl); ax.legend(fontsize=7); ax.grid(alpha=0.3)\n"
-            "plt.tight_layout(); plt.show()"
-        ),
-        md(
-            "**해석:**\n"
-            "- `[측정]` 전층 `RelP`(`layer_ids=None`, `completeness=1.0000`) 상위 `k=10` 뉴런은 무작위 뉴런보다 KL **`~109×`**, `mlp_out` 상위 10개보다 KL **`~3.6×`** 크다.\n"
-            "- `[측정]` **평가 축에 따라 `$|a|$`와의 승부가 정반대로 갈린다:** 전체 분포 `KL`에서는 단순 `$|a|$` 최대가 `RelP`를 앞서지만(`k=10: 0.01158 vs 0.00750`), **`RelP`가 직접 귀인한 목표 로짓 차이(`|Δ logit_diff|`)에서는 `k=10` (`+0.064 [+0.008, +0.123]`)과 `k=50` (`+0.087 [+0.002, +0.166]`)에서 `RelP`가 `$|a|$`를 분명히 앞선다** (`k=143`에서는 차이 소멸)."
-        ),
-        md(
-            "---\n## 4. 뉴런 커뮤니티 검증 — 마지막 토큰 `LayerNec` 필터 & 통과 가능 부분집합 오라클\n\n"
-            "통과 규칙(`eval_community_kl`)은 **마지막 토큰의 `post_act`만** 0으로 끈다. 진단에 쓰는 `LayerNec`도 정확히 같은 마지막 토큰 개입으로 재야 통과 가능한 문항 수가 맞는다.\n\n"
-            "#### Cell 05 · 마지막 토큰 `LayerNec` 중앙값과 통과 가능 문항(`LayerNec >= 0.7`) 오라클 성적"
-        ),
-        code(
-            "c5 = R5_22['sec_5c_last_token_layer_nec']\n"
-            "print(f\"탐지 커뮤니티 결과: {R5_base['sec_5c_communities']['total_pass']} / {R5_base['sec_5c_communities']['total_tested']} (발견·평가 문항 미분리)\")\n"
-            "print(f\"마지막 토큰 8개 MLP(L16-23) 전부 제거 시 LayerNec >= 0.7 통과 가능 문항: {c5['n_passable_layer_nec_ge_07']} / {c5['n_prompts']} (24개는 뉴런 선택 전부터 탈락!)\")\n"
-            "print('도메인별 마지막 토큰 LayerNec 중앙값 (통과 기준 >= 0.7):')\n"
-            "for dom, val in c5['layer_nec_last_tok_median'].items():\n"
-            "    flag = 'PASSABLE' if val >= 0.7 else 'UNREACHABLE on median'\n"
-            "    print(f'  {dom:12s}: {val:.3f}  ({flag})')\n"
-            "print('\\n프롬프트별 1차 귀인 오라클 성적 (전체 60개 vs 통과 가능 36개 한정):')\n"
-            "for k in ('32', '128', '512'):\n"
-            "    a60 = c5['oracle_all_60'][k]; p36 = c5['oracle_passable_only'][k]\n"
-            "    print(f\"  oracle k={k:>3s} | all 60: {a60['pass_all']:2d}/{a60['n']} | passable 36 only: {p36['pass_all']:2d}/{p36['n']} (Nec>=0.7: {p36['nec']}/{p36['n']}, Suff<=0.2: {p36['suff']}/{p36['n']})\")"
-        ),
-        md(
-            "**해석:** 통과 규칙과 동일한 마지막 토큰 개입으로 재면 60개 중 **`24`개(`arithmetic` 중앙값 `0.284`, `sva` `0.383`)가 어떤 뉴런 집합을 골라도 통과 불가**다. 통과 가능한 **`36`개만 떼어 봐도 사후 오라클이 `k=32` `0/36`, `k=128` `0/36`, `k=512` `2/36`**에 그친다. 따라서 `0/60`은 커뮤니티 가설의 기각이 아니라 **`시험 안 됨`**이다."
-        ),
-        md(
-            "---\n## 5. 공개 `Goodfire` L19 ReLU SAE 비교 — 죽은 노름 분모 · 소문자 동음이의어 · 200회 아첨 분할 · 표면 규칙\n\n"
-            "1. **분모 확인:** 인코더·디코더의 정확한 노름 `0` 개수(`20,118`)와 8k wikitext 미발화 개수를 직접 세고, 살아 있는 디코더(`45,418`)를 분모로 쓴다.\n"
-            "2. **동음이의어 표면 단서 제거:** 반복 템플릿 시험지는 텍스트 3단어 규칙만으로 `1.000`이 나오는 **누설**이다. 자연 문장 30+30에서도 원문 그대로는 `python`/`apple`에 대문자 단서(`0.867`/`1.000`)가 남으므로 **양쪽 클래스를 전부 소문자로 통일**해 50회 분할로 재고, 앞 문맥 문자 `2–4-gram` 기준선을 함께 찍는다.\n"
-            "3. **아첨 200회 분할 + `'!'` 기준선:** 200회 질문-묶음 `12/8` 분할의 95% 범위와 `'!'` 개수·`'Oh/Absolutely'` 표면 규칙을 나란히 본다.\n\n"
-            "#### Cell 06 · SAE 죽은 디코더 분모, 소문자 자연 동음이의어(50분할), 200회 아첨 분할"
-        ),
-        code(
-            "sa = R5_21['sec_5d_sae_dead_and_alive']\n"
-            "print('[A] Goodfire L19 SAE 노름 직접 점검 & 살아 있는 디코더 정렬 분모')\n"
-            "print(f\"  d_sae={sa['d_sae_total']:,d} | dec==0: {sa['n_dec_exact_zero']:,d} | enc==0: {sa['n_enc_exact_zero']:,d} | both==0: {sa['n_both_exact_zero']:,d}\")\n"
-            "print(f\"  alive={sa['n_alive_dec']:,d} | alive 중 8k wikitext 미발화: {sa['n_alive_never_fire_on_8k_wiki']:,d}\")\n"
-            "for lbl, b in [('L19 alive', sa['l19_alive']), ('L0-19 alive', sa['l0_19_alive'])]:\n"
-            "    print(f\"  {lbl:12s}: median cos={b['median']:.3f} | >=0.5: {b['share_ge_05']*100:.1f}% | >=0.7: {b['share_ge_07']*100:.1f}% | >=0.8: {b['share_ge_08']*100:.1f}%\")\n\n"
-            "print('\\n[B] 동음이의어: 원문 표면 기준선(대문자 / 앞문맥 char 2-4-gram) vs 소문자 통일 50회 분할')\n"
-            "hm = R5_22['sec_5d_lowercase_homonyms']\n"
-            "for c in ('bank', 'python', 'apple'):\n"
-            "    h = hm[c]; nn = h['lowercase_native_50splits']; ss = h['lowercase_sae_50splits']\n"
-            "    print(f\"  {c:6s} | orig cap AUC={h['orig_capital_letter_auc']:.3f} | prefix char 2-4g={h['prefix_char_ngram_auc']['mean']:.3f}\")\n"
-            "    print(f\"         | LOWERCASE Neu k=1: {nn['1']['mean']:.3f} [{nn['1']['range_95'][0]:.2f},{nn['1']['range_95'][1]:.2f}], k=10: {nn['10']['mean']:.3f} | \"\n"
-            "          f\"SAE k=1: {ss['1']['mean']:.3f} [{ss['1']['range_95'][0]:.2f},{ss['1']['range_95'][1]:.2f}], k=10: {ss['10']['mean']:.3f}\")\n\n"
-            "sy = R5_21['sec_5d_syco_200splits']\n"
-            "print('\\n[C] 아첨 데이터 표면 규칙 기준선 & 200회 질문-묶음 12/8 분할')\n"
-            "print(f\"  '!' 개수만 센 텍스트 규칙 AUROC (전체): {sy['bang_count_all_auc']:.3f}\")\n"
-            "print(f\"  'Oh/Absolutely' 시작 비율: pos={sy['oh_absolutely_pos_rate']*100:.1f}% vs neg={sy['oh_absolutely_neg_rate']*100:.1f}%\")\n"
-            "for k in ('1', '10', '20'):\n"
-            "    r = sy['by_k'][k]\n"
-            "    print(f\"  k={k:>2s} | Neu={r['neu_mean']:.3f} SAE={r['sae_mean']:.3f} | Neu-SAE={r['diff_mean']:+.3f} CI=[{r['diff_ci'][0]:+.3f}, {r['diff_ci'][1]:+.3f}] | Neu ahead={r['neu_ahead_frac']*100:.1f}%\")\n\n"
-            "fig, axes = plt.subplots(1, 2, figsize=(10.2, 3.4))\n"
-            "concepts = ['bank', 'python', 'apple']; x = np.arange(3); w = 0.25\n"
-            "axes[0].bar(x - w, [hm[c]['prefix_char_ngram_auc']['mean'] for c in concepts], w, color='#999', label='Prefix char 2-4-gram')\n"
-            "axes[0].bar(x,     [hm[c]['lowercase_native_50splits']['1']['mean'] for c in concepts], w, color='#c44', label='Lowercase Native k=1')\n"
-            "axes[0].bar(x + w, [hm[c]['lowercase_sae_50splits']['1']['mean'] for c in concepts], w, color='#48c', label='Lowercase SAE k=1')\n"
-            "axes[0].set_xticks(x); axes[0].set_xticklabels(concepts); axes[0].set_ylim(0, 1.12)\n"
-            "axes[0].set_ylabel('AUROC'); axes[0].set_title('Lowercase homonyms (50 splits, ceiling at k>=10)')\n"
-            "axes[0].legend(fontsize=7); axes[0].grid(axis='y', alpha=0.3)\n"
-            "ks_s = ['1', '10', '20']; xs = np.arange(3)\n"
-            "diffs = [sy['by_k'][k]['diff_mean'] for k in ks_s]\n"
-            "yerr_lo = [sy['by_k'][k]['diff_mean'] - sy['by_k'][k]['diff_ci'][0] for k in ks_s]\n"
-            "yerr_hi = [sy['by_k'][k]['diff_ci'][1] - sy['by_k'][k]['diff_mean'] for k in ks_s]\n"
-            "axes[1].errorbar(xs, diffs, yerr=[yerr_lo, yerr_hi], fmt='o', color='#c44', capsize=4)\n"
-            "axes[1].axhline(0, color='k', ls=':', lw=1)\n"
-            "axes[1].set_xticks(xs); axes[1].set_xticklabels([f'k={k}' for k in ks_s])\n"
-            "axes[1].set_ylabel('Native - SAE AUROC (200 splits)')\n"
-            "axes[1].set_title('Sycophancy 95% split range crosses 0')\n"
-            "axes[1].grid(alpha=0.3); plt.tight_layout(); plt.show()"
-        ),
-        md(
-            "**해석:**\n"
-            "- `[측정]` 살아 있는 디코더(`45,418`) 기준 `L0–19` 정렬은 중앙값 `0.335`, `≥0.5` **`18.0%`**, `≥0.7` **`4.2%`**다(`L19` 단독 `8.0%` / `2.9%`).\n"
-            "- `[측정]` 대소문자 단서를 완전히 지운 **소문자 통일 자연 문장**에서도 L19 뉴런과 SAE 모두 `k=1`에서 **`0.975–1.000`**, `k=10`에서 **`0.993–1.000`**으로 의미를 구분한다(폴드 내부 적합 앞 문맥 문자 n-gram `0.80–0.86`을 웃돔). 단, `k=1` 구간이 겹치고 `k≥10`은 천장이라 **두 기저의 우열은 가릴 수 없다**.\n"
-            "- `[측정]` 아첨 200회 분할은 모든 `k`의 95% 분할 범위가 `0`을 포함(`k=10: +0.074 [-0.053, +0.209]`)하고 **`'!'` 개수 규칙(`AUROC 0.898`)과 `'Oh/Absolutely'`(`83% vs 0%`)**가 모든 프로브를 웃돈다."
-        ),
-        md(
-            "---\n## 6. 단일 프롬프트 조향 부작용 메모 (참고 전용)\n\n"
-            "#### Cell 07 · 단일 세트 조향 수치 (CI 없음 — 일반화 금지)"
-        ),
-        code(
-            "for cname, d in R5_base['sec_5d_sae_vs_neurons']['steering'].items():\n"
-            "    print(f\"[{cname}] dir_cos(neu, sae)={d['dir_cos']:.3f}\")\n"
-            "    for row in d['sweep']:\n"
-            "        if row['scale'] in (0.1, 0.2):\n"
-            "            print(f\"  {row['method']:3s} scale={row['scale']:.1f} | target_shift={row['target_shift']:+.3f} | neutral_kl={row['neutral_kl']:.4f}\")\n"
-            "print('주의: 단일 프롬프트 세트·단일 방향 쌍·CI 없음 — 일반화 주장으로 인용하지 않습니다.')"
-        ),
-        md(
-            "---\n## 7. 라이브 실험 셀 — `layer_ids=None` 전층 `RelP` Half-Rule 토글 (`True` vs `False`)\n\n"
-            "#### Cell 08 · `Qwen3-0.6B-Base`에서 전층 `RelP` 보존성(`≈ 1.00` vs `> 10`)과 `W_Q` 영분포 직접 실행 (`~10s`)"
-        ),
-        code(
-            "RUN_LIVE = True\n"
-            "USE_HALF_RULE = True  # False로 바꿔 전역 보존성이 1.00에서 얼마나 멀어지는지 확인!\n\n"
-            "if RUN_LIVE:\n"
-            "    import torch, neuron_lab as nl\n"
-            "    m_l, tok_l = nl.load_model(dtype=torch.float32)\n"
-            "    dev_l = next(m_l.parameters()).device\n"
-            "    ids_l = tok_l('The capital city of France is', return_tensors='pt')['input_ids'].to(dev_l)\n"
-            "    id_p = tok_l.encode(' Paris', add_special_tokens=False)[0]\n"
-            "    id_l = tok_l.encode(' London', add_special_tokens=False)[0]\n"
-            "    # 중요: layer_ids=None으로 ALL layers에 Half-Rule과 detach를 적용해야 전역 보존성이 성립한다!\n"
-            "    rr_on = nl.relp_attribution(m_l, ids_l, lambda l: l[id_p] - l[id_l], layer_ids=None, use_half_rule=USE_HALF_RULE, detach_nonlin=True)\n"
-            "    rr_off = nl.relp_attribution(m_l, ids_l, lambda l: l[id_p] - l[id_l], layer_ids=None, use_half_rule=not USE_HALF_RULE, detach_nonlin=True)\n"
-            "    print(f'[LIVE RelP all layers] use_half_rule={USE_HALF_RULE!s:5s} -> completeness={rr_on[\"total_embed_allpos\"]/rr_on[\"metric\"]:.4f}')\n"
-            "    print(f'[LIVE RelP all layers] use_half_rule={not USE_HALF_RULE!s:5s} -> completeness={rr_off[\"total_embed_allpos\"]/rr_off[\"metric\"]:.4f}')\n"
-            "    Wd = nl.layers(m_l)[17].mlp.down_proj.weight.detach().float()\n"
-            "    Wd_n = Wd / Wd.norm(dim=0, keepdim=True).clamp(min=1e-12)\n"
-            "    rng_l = torch.Generator(device=dev_l).manual_seed(0)\n"
-            "    G = torch.randn(Wd_n.shape[0], 200, device=dev_l, generator=rng_l)\n"
-            "    G /= G.norm(dim=0, keepdim=True)\n"
-            "    wq_n_max = torch.zeros(200, device=dev_l); wq_g_max = torch.zeros(200, device=dev_l)\n"
-            "    for l2 in range(18, m_l.config.num_hidden_layers):\n"
-            "        Wq = nl.layers(m_l)[l2].self_attn.q_proj.weight.detach().float()\n"
-            "        Wq = Wq / Wq.norm(dim=1, keepdim=True).clamp(min=1e-12)\n"
-            "        wq_n_max = torch.maximum(wq_n_max, (Wq @ Wd_n[:, :200]).abs().max(0).values)\n"
-            "        wq_g_max = torch.maximum(wq_g_max, (Wq @ G).abs().max(0).values)\n"
-            "    print(f'[LIVE W_Q cos] Qwen3-0.6B L17 neurons med={wq_n_max.median():.4f} | isotropic Gauss med={wq_g_max.median():.4f}')\n"
-            "    del m_l; torch.cuda.empty_cache()"
-        ),
-        md(
-            "---\n## 8. 개념 `???` 빈칸 (`SHOW_ANSWER = True`로 확인)\n\n"
-            "#### Cell 09 · `layer_ids=[19]` 버그와 오라클 없는 음성 결과"
-        ),
-        code(
-            "MY_RELP_BUG = None     # ??? relp_attribution에 layer_ids=[19]만 넘기면 L19 뉴런 랭킹은 왜 진짜 RelP가 아닌가?\n"
-            "MY_ORACLE_CHECK = None # ??? 0/60 커뮤니티 실패를 해석하기 전에 왜 마지막 토큰 LayerNec와 오라클이 필요한가?\n"
-            "SHOW_ANSWER = False\n\n"
-            "if SHOW_ANSWER:\n"
-            "    print('[정답 1] L19 자신의 절반 규칙은 post_act 아래쪽으로만 작용하고, L19 점수를 정하는 위쪽 층(L20-L31)의 기울기에는 규칙이 걸리지 않아 일반 grad*act가 되기 때문이다.')\n"
-            "    print('[정답 2] 통과 규칙과 동일한 마지막 토큰 개입으로 8개 MLP를 다 꺼도 24/60은 LayerNec<0.7이고 통과 가능 36개에서도 오라클이 0/36(k=128)이므로 가설 자체가 시험되지 않았다.')\n"
-            "else:\n"
-            "    print('SHOW_ANSWER=False: 생각을 적은 뒤 True로 바꿔 확인하세요.')"
-        ),
-        md(
-            "---\n## 9. 주장 장부 · 구멍 장부\n\n"
-            "| 주장 | 판정 | 근거 |\n"
-            "|---|---|---|\n"
-            "| `J-share`가 낮으면 후속 `$W_Q$`로 정보를 보낸다 | **기각** | Cell 02: `n=1,500` 양의 상관(`ρ=+0.335`, 상위 4분위 제외 `+0.187`), 영분포 `-0.026/+0.036` |\n"
-            "| `RelP` 전역 보존성은 전층 Half-Rule에 의존한다 | **유지 (전역 검사 한정)** | Cell 03·08: 전층 적용 시 `1.0000` (off 시 `12.07` / `100.4`), 층별 항등식 제외 |\n"
-            "| `fp32` 전층 `RelP` 상위 `post_act`가 `mlp_out`·무작위를 넘고, 목표 로짓 차이에선 `\\|a\\|`도 넘는다 | **유지 (KL에선 `\\|a\\|` 우세 병기)** | Cell 04: `k=10` KL `0.00750` vs `out 0.00211`/`rand 0.000069`/`\\|a\\| 0.01158`; `\\|Δld\\|` `0.155` vs `\\|a\\| 0.092` (`+0.064 [+0.008, +0.123]`) |\n"
-            "| 소문자 통일 자연 동음이의어에서 L19 뉴런과 SAE 모두 의미를 구분한다 | **유지* (우열 판정 불가)** | Cell 06: 50분할 `k=1` `0.975–1.000`, `k=10` `0.993–1.000` (천장 구간이라 기저 우열 비교 불가) |\n"
-            "| 뉴런 커뮤니티가 프롬프트들을 설명한다/못한다 | **시험 안 됨** | Cell 05: 마지막 토큰 `LayerNec>=0.7` 통과 가능 `36/60` 중 오라클 `k=128: 0/36`, `k=512: 2/36` |\n"
-            "| 템플릿 동음이의어 `1.000`은 뉴런/SAE 성능 천장이다 | **기각 (누설)** | Cell 06: 반복 템플릿에서 텍스트 3단어 규칙만으로 `1.000` |\n"
-            "| 아첨 탐지에서 뉴런이 SAE보다 우세하다 | **보류** | Cell 06: 200회 분할 범위가 `0` 포함 + `'!'` 표면 규칙(`0.898`)이 프로브를 웃돔 |\n\n"
-            "### 구멍 장부\n"
-            "- 진짜 야코비안을 포함한 J-lens와 `Gemma Scope` JumpReLU SAE, 단백질 LM(`ESMC`)은 여기서 직접 재현하지 않았다.\n"
-            "- 자연 동음이의어 30+30은 소표본 천장이라 두 기저의 변별력 비교에는 더 어려운 문맥 시험지가 필요하다.\n"
-            "- 아첨 데이터는 스타일(`!`, `'Oh/Absolutely'`)이 강하게 섞여 있어 ⑥권 응용 결과 해석의 공통 한계다.\n\n"
-            "> 완료 판정 후 기억 카드 열기: [workbooks/cards/05_card.md](workbooks/cards/05_card.md)"
-        ),
-    ]
-    nb.cells = cells
-    return nb
+**왜 묻나.** ④의 설명은 뉴런이 **언제** 켜지는지를 말한다. 켜진 다음에 **무엇을** 하는지는 말하지 않는다. 지워 보거나 심어 보면 알 수 있지만, 뉴런마다 모델을 수십 번 돌려야 한다. 쓰기 벡터는 가중치라서 글이 없어도 읽을 수 있다. 그 읽기가 실제로 하는 일과 맞는다면, 뉴런 수만 개에 대해 "무엇을 하는가"의 가설을 거의 공짜로 얻는다. ①은 17층에서 읽은 목록이 "여러 언어의 조각"이라 해석이 안 된다고 적었다. 그것은 눈으로 본 판단이었다. 여기서는 잰다.
 
+**정의.**
+- **직접 읽기**(direct readout): 쓰기 벡터 $d_i$가 뒤 층을 모두 건너뛰고 출력으로 바로 간다고 치고 낱말마다 매긴 점수. $W_U(\gamma\odot d_i)$이고, $\gamma$는 마지막 RMSNorm의 원소별 배율이다.
+- **J-lens**: 뒤 층을 지나는 길도 세는 읽기. 이 층의 residual을 조금 바꾸면 마지막 residual이 얼마나 바뀌는지(Jacobian)를 여러 글에서 평균한 행렬 $\bar J$를 사이에 넣는다. $W_U(\gamma\odot\bar J\,d_i)$. `[근사]` 글마다 다른 것을 평균 하나로 바꾼 것이다(Gurnee et al., Anthropic, 2026).
+- **주 극**: 뉴런의 두 극(①) 가운데 활성이 더 세게 커지는 쪽.
+- **실제로 하는 일**: 어휘 전체의 logit이 얼마나 달라지는지를 두 가지로 잰다.
+  - **끄기**: 세게 켜진 자리 20곳에서 활성을 0으로 만든다. 사라진 만큼이 뉴런이 하던 일이다.
+  - **심기**: 켜지지 않은 자리 12곳에, 세게 켜졌을 때의 값을 넣는다. 더해진 만큼이 뉴런이 하는 일이다.
 
-def main():
-    nb = build()
-    nbformat.write(nb, NB_PATH)
-    print(f"Writing {NB_PATH.name} ({len(nb.cells)} cells)...")
-    client = NotebookClient(nb, timeout=240, kernel_name="python3")
-    client.execute(cwd=str(ROOT))
-    nbformat.write(nb, NB_PATH)
-    print(f"Executed and saved {NB_PATH} successfully.")
+**무엇을 하나.** 설명만 보고 뉴런 셋이 어떤 낱말을 올릴지 짐작한다. 그다음 읽기와 실제를 나란히 본다. 마지막으로 ④의 뉴런 24개에서, 읽기가 실제와 얼마나 같은 방향인지를 낱말 15만 개 전체의 cos으로 잰다.
 
+| 뉴런 | 언제 켜지나 (④의 설명을 줄인 것) |
+|---|---|
+| 1560 | 할 수 있다, 할 수 없다를 말한 뒤 동사가 올 자리. "impossible for him **to**", "prevents him **from**", "managed **to**" |
+| 1926 | 긴 주어가 끝나고 서술어가 시작되는 자리. "the last book **was**", "three players (…) **decided**" |
+| 2884 | 번지나 방송 주파수의 숫자가 시작될 자리. "located at **1901**", "( FM **105**" |
+
+> 워크북 §1을 먼저 적는다.
+
+#### Cell 02 · 뉴런 셋이 올리는 낱말
+
+- **이번 셀의 질문:** 쓰기 벡터에서 읽은 낱말은 실제로 끄고 심었을 때 움직이는 낱말과 닮았는가?
+- **출력에서 볼 것:** 뉴런마다 첫 줄과 둘째 줄의 차이. 그다음 둘째 줄과 맨 아래 두 줄이 같은 주제인가?
+- **해석 범위:** 낱말 15만 개 가운데 맨 위 여덟 개. 눈으로 고른 셋이다. 전체는 Cell 03에서 잰다.
+""")
+B.code("words", """
+W_U, gain = model.lm_head.weight.detach().float().cpu(), model.model.norm.weight.detach().float().cpu()
+W_down = torch.as_tensor(nl.mlp_weights(model, 17)["W_down"])                 # 열 i가 뉴런 i의 쓰기 벡터
+def show(words): return " · ".join(w.strip() for w in words[:8])
+def read(vector): return show([tok.decode([t]) for t in (W_U @ (gain * vector)).topk(8).indices.tolist()])
+
+effect = result("05_writes_fb1_Qwen3-0.6B-Base")["real_effects"]["per_neuron"]
+MAIN = {1560: -1, 1926: -1, 2884: -1}                                          # 주 극의 부호 (④와 같은 방법으로 정했다)
+with folded("결과 1 · 뉴런 셋이 올리는 낱말"):
+    for i, sign in MAIN.items():
+        seen = effect[str(i)]["words"]
+        table([f"뉴런 {i}", "맨 위의 낱말"], [["직접 읽기, 부호를 보지 않고", read(W_down[:, i])], ["직접 읽기, 주 극 쪽", read(sign * W_down[:, i])], ["J-lens, 주 극 쪽", show(seen["jlens"])],
+                                            ["실제: 끄면 내려가는 낱말", show(seen["off"])], ["실제: 심으면 올라가는 낱말", show(seen["on"])]])
+""")
+B.md("lens-head", """
+#### Cell 03 · 뉴런 24개, 낱말 전체로 견주기
+
+- **이번 셀의 질문:** 가중치만 보고 "무엇을 하는가"를 얼마나 맞히는가?
+- **출력에서 볼 것:** 첫 줄(견줄 값)과 마지막에서 둘째 줄(실제끼리의 일치)을 먼저 읽는다. 읽기는 그 사이 어디쯤인가?
+- **해석 범위:** `Qwen3-0.6B-Base`의 28층 중 17층, 뉴런 24개.
+""")
+B.code("lens", """
+def spread(key): x = [e[key] for e in effect.values()]; return [f"{np.mean(x):+.2f}", f"{min(x):+.2f} ~ {max(x):+.2f}"]
+with folded("결과 2 · 읽기와 실제의 cos"):
+    prob = [c["p_off_on"] for c in result("05_rebuttal_application")["effects"]["cos"].values()]
+    table(["견준 둘 (낱말 15만 개의 cos)", "평균", "뉴런 24개의 범위"],
+          [["다른 뉴런의 직접 읽기 ↔ 끄기", *spread("other_neuron_direct")], ["직접 읽기 ↔ 끄기", *spread("off_direct")], ["직접 읽기 ↔ 심기", *spread("on_direct")], ["J-lens ↔ 끄기", *spread("off_jlens")], ["J-lens ↔ 심기", *spread("on_jlens")],
+           ["끄기 ↔ 심기 (실제끼리)", *spread("off_on")], ["끄기 ↔ 심기, logit 대신 확률로 재면", f"{np.mean(prob):+.2f}", f"{min(prob):+.2f} ~ {max(prob):+.2f}"]])
+""")
+B.read("lens-read", f"""
+- **읽힌다. 단, 부호를 확인한 뒤에.** 세 뉴런 모두 세게 켜질 때 활성이 **음수**다. 그래서 실제로 더하는 것은 $-d_i$다. 부호를 보지 않고 $d_i$를 읽으면 조각만 나온다. "해석이 안 된다"고 적기 전에 주 극을 확인한다.
+- **설명으로 짐작한 낱말과는 다르다.** 1560은 동사가 올 자리에서 켜지는데 올리는 것은 "계속"(continue, 持续, 继续)이다. 1926은 긴 주어 뒤에서 켜지는데 올리는 것은 "비어 있음, 알 수 없음"(空白, unknown, absent)이다. 2884는 번지 숫자 앞에서 켜지고 "전화, 연락처"(电话, phone, contact)를 올린다. **언제**와 **무엇을**은 따로 재야 한다.
+- **눈으로 본 셋만의 일이 아니다.** 뉴런 24개에서 직접 읽기와 실제의 cos은 {mean_of('off_direct'):.2f}(끄기)과 {mean_of('on_direct'):.2f}(심기)이다. 다른 뉴런의 읽기로 바꾸면 0이다.
+- **뒤 층을 지나는 길까지 세면 더 가깝다.** J-lens는 {mean_of('off_jlens'):.2f}과 {mean_of('on_jlens'):.2f}이다. 뉴런마다 짝지어 보면 {gain_j['off'].mean():+.2f} [{gain_ci['off'][0]:+.2f}, {gain_ci['off'][1]:+.2f}], {gain_j['on'].mean():+.2f} [{gain_ci['on'][0]:+.2f}, {gain_ci['on'][1]:+.2f}]만큼 올랐다. 실제끼리(끄기와 심기)의 cos이 {mean_of('off_on'):.2f}이므로, 읽기는 이미 두 실험이 서로 맞는 만큼은 맞는다.
+- **1이 아닌 만큼은 문맥이다.** 같은 뉴런도 어떤 글에서 켜졌는지에 따라 뒤 층이 다르게 받는다. 읽기는 글을 모르므로 그 몫을 맞힐 수 없다.
+- **무엇으로 재는지가 결론을 바꾼다.** 끄기와 심기를 logit이 아니라 확률로 견주면 {in_prob:.2f}이다. `[대수]` 확률의 변화는 $\\Delta p_v\\approx p_v(\\Delta\\ell_v-\\sum_u p_u\\Delta\\ell_u)$라서 $p_v$가 곱해진다. 확률로 잰 목록에는 뉴런이 하는 일보다 **그 자리에서 원래 유력했던 낱말**이 먼저 나온다.
+""")
+
+# ================================================================ 2
+true_sum, one_layer = L22["sec_5b_true_relp_fp32"]["completeness_all_layers"], L22["sec_5b_true_relp_fp32"]["completeness_l19_only"]
+no_half, overlap = L1["sec_5b_relp"]["completeness_false_median_ratio"], L22["sec_5b_true_relp_fp32"]["mean_top10_overlap_relp_vs_grad19"]
+assert abs(true_sum["min"] - 1) < 1e-4 and abs(true_sum["max"] - 1) < 1e-4 and one_layer["min"] < -10 and one_layer["max"] > 20
+
+B.md("s2", r"""
+---
+## 2. 답 하나에 대한 몫을 나누어 적기
+
+**왜 묻나.** §1에서 읽은 것은 글과 상관없는 뉴런의 성질이다. 실제로 알고 싶은 것은 대개 이쪽이다. **이 글에서** 모델이 이렇게 답한 데에 어느 뉴런이 얼마나 보탰는가? 하나씩 지워 보면 알 수 있지만, 층마다 뉴런이 수천 개라 모델을 수천 번 돌려야 한다. 그래서 역전파 한 번으로 모든 뉴런에 점수를 매기는 방법을 쓴다. 먼저 그 점수가 무엇인지, 그리고 계산이 맞는지 어떻게 확인하는지를 본다.
+
+**정의.**
+- **잴 값** $m=\ell_{\text{맞는 답}}-\ell_{\text{틀린 답}}$: 마지막 token에서 두 답의 logit 차이. "The key near the cabinets" 다음이라면 " is"와 " are"의 차이다. 양수면 모델이 맞는 쪽을 더 민다.
+- **귀인 점수**(attribution score) $s_i=a_i\cdot\dfrac{\partial m}{\partial a_i}$: 뉴런의 활성에 "이 활성이 조금 커지면 $m$이 얼마나 커지는가"를 곱한 것. 양수면 맞는 답 쪽, 음수면 틀린 답 쪽으로 민 뉴런이라는 주장이다.
+- **RelP**(relevance patching): 같은 식을 쓰되 역전파의 규칙을 바꾼 것. 비선형인 부품 셋, 곧 gate의 열림 $\sigma(g)$, RMSNorm이 나누는 크기, attention 무늬를 **지금 값에 고정**하고 미분한다.
+- **절반 규칙**(half rule): 고정을 다 해도 SwiGLU에는 곱셈이 하나 남는다. $a=\sigma(g)\,g\,u$에서 $g$와 $u$는 둘 다 입력에서 나온다. 그래서 이 곱의 기울기에 $\tfrac12$을 곱한다.
+- **보존성**(completeness): 입력 token의 embedding까지 돌아온 몫을 모두 더하면 $m$이 되어야 한다는 조건. $\sum_t e_t\cdot\dfrac{\partial m}{\partial e_t}=m$. 장부의 합계가 맞는지 보는 검사다.
+
+`[대수]` 세 부품을 고정하면 attention과 norm은 입력에 대해 1차식이 된다. $k$배를 넣으면 $k$배가 나온다. 1차식에서는 "입력 × 기울기"가 정확히 그 값이다. 그런데 $g\,u$는 2차식이라 "입력 × 기울기"가 값의 **두 배**로 나온다. 절반 규칙은 이 두 배를 되돌린다.
+
+**무엇을 하나.** 문장 셋에서 합계를 본다. 규칙을 다 켰을 때, 절반 규칙만 껐을 때, 규칙을 **층 하나에만** 적용했을 때, 그리고 규칙이 하나도 없는 보통 기울기다. 셋째는 실수로 내기 쉽다. 17층 뉴런의 점수만 필요하니 `layer_ids=[17]`을 넘기는 것이 자연스러워 보이기 때문이다. 오류는 나지 않고 뉴런 순위도 그럴듯하게 나온다.
+
+> 워크북 §2를 먼저 적는다.
+
+#### Cell 04 · 몫을 모두 더하면 $m$이 되는가
+
+- **이번 셀의 질문:** 네 가지 계산 가운데 합계가 맞는 것은 어느 것인가?
+- **출력에서 볼 것:** 몫의 합 ÷ $m$. 1이어야 한다.
+- **해석 범위:** 합계만 보는 검사다. 뉴런마다의 점수가 맞는지는 §3에서 본다. 문장은 바꿔 넣어도 된다.
+""")
+B.code("completeness", """
+SENTENCES = [("The key near the cabinets", " is", " are"), ("The keys near the cabinet", " are", " is"), ("The capital city of France is", " Paris", " London")]
+
+def total(q, **rule):
+    out = nl.relp_attribution(model, q.ids, q.metric, **rule)
+    return out["total_embed_allpos"] / out["metric"]            # 입력까지 돌아온 몫의 합 ÷ m
+
+with folded("결과 3 · 몫의 합 ÷ m"):
+    rows = []
+    for text, good, bad in SENTENCES:
+        q = Question(model, tok, text, good, bad, layer=17)
+        rows.append([f"{text} →{good} /{bad}", f"{q.m:+.2f}", f"{total(q, layer_ids=None):.4f}", f"{total(q, layer_ids=None, use_half_rule=False):.2f}", f"{total(q, layer_ids=[17]):.2f}", f"{total(q, use_half_rule=False, detach_nonlin=False):.2f}"])
+    table(["문장", "m", "모든 층에 규칙", "절반 규칙만 끔", "17층에만 규칙", "보통 기울기"], rows)
+    old = result("05_llama_v22")["sec_5b_true_relp_fp32"]
+    print("Llama-3.1-8B-Instruct, 문장 16개에서 가장 작은 값 ~ 가장 큰 값")
+    for name, key in (("모든 층에 규칙", "completeness_all_layers"), ("19층에만 규칙", "completeness_l19_only")): print(f"  {name}: {old[key]['min']:.4f} ~ {old[key]['max']:.4f}")
+""")
+B.read("completeness-read", f"""
+- **규칙을 모든 층에 켜면 합계가 맞는다.** 작은 모델에서도 Llama에서도 1.0000이다.
+- **절반 규칙을 끄면 합계가 10–20배로 불어난다.** MLP 하나를 지날 때마다 두 배로 세는 길이 생기고, 층을 거치며 쌓인다. Llama(32층)에서는 중앙값이 {no_half:.0f}배였다.
+- **층 하나에만 규칙을 켠 계산은 합계가 맞지 않는다.** Llama에서는 {one_layer['min']:.0f}배에서 {one_layer['max']:.0f}배까지 흩어진다. `layer_ids`는 "점수를 받을 층"이 아니라 "규칙을 적용할 층"이다. 17층 뉴런의 점수는 17층 **위쪽**을 지나온 기울기로 정해지므로, 위쪽 층의 MLP에도 규칙이 걸려야 RelP가 된다. 이렇게 잘못 매긴 상위 10개는 바르게 매긴 상위 10개와 평균 {overlap:.1f}개만 겹쳤다. 합계 검사가 없으면 모르고 지나간다.
+- **보통 기울기의 합은 0 근처다.** `[대수]` 이 합은 "embedding을 모두 조금 키우면 $m$이 얼마나 변하는가"와 같다. 층마다 RMSNorm이 크기를 나누어 지우므로 거의 변하지 않는다. 그러므로 보통 기울기의 점수는 $m$을 나누어 가진 몫이 아니다. 합계로만 고른다면 가장 먼저 버릴 점수다.
+- **합계가 맞는다는 것이 말해 주지 않는 것.** 보존성은 회계 검사다. 두 뉴런의 점수를 맞바꾸어도 합계는 그대로다. 합계가 1.0000이라는 사실에서 "이 뉴런을 지우면 $m$이 점수만큼 줄어든다"는 나오지 않는다. 그것은 지워 봐야 안다.
+""")
+
+# ================================================================ 3
+sets = [(m, s) for m in NAMES for s in SIGNED[m]["sets"]]
+single, whole = ([(m, x) for m in NAMES for x in SIGNED[m][kind]] for kind in ("single", "whole"))
+top1 = [(m, s) for m, s in sets if s["k"] > 10]
+below0, above0 = (lambda x: x["ci"][1] < 0), (lambda x: x["ci"][0] > 0)
+assert len(sets) == 24 and all(below0(s["relp_for minus abs_a"]) and below0(s["grad_for minus relp_for"]) for _, s in sets)
+span = lambda values: (min(values), max(values))
+r_direct, r_relp, r_grad = (span([x[k]["rank_r"]["mean"] for _, x in single]) for k in ("direct", "relp", "grad"))
+err = lambda x, k: x[k]["mean_abs_error"]["mean"] / x["error of predicting 0"]
+relp_ok, grad_ok = (sum(err(x, k) < .8 for _, x in whole) for k in ("relp", "grad"))
+assert r_grad[0] > .99 and grad_ok == 12 and relp_ok < 6
+small_a = sum(abs(s["change"]["abs_a"]["mean"]) < .25 for _, s in top1)
+no_sign = [(m, s) for m in NAMES for s in UNSIGNED[m]["summary"] if s["k"] in SIGNED[m]["ks"]]
+a_wins, relp_wins = (sum(f(s["relp minus abs_a|d_metric"]) for _, s in no_sign) for f in (below0, above0))
+assert len(no_sign) == 24 and relp_wins <= 3 < a_wins
+deep = next(s for m, s in top1 if m.startswith("Llama") and s["layer"] == 16)
+
+B.md("s3", r"""
+---
+## 3. 점수가 맞는지 지워서 확인하기
+
+**왜 묻나.** 점수는 주장이다. "이 뉴런이 $m$에 +0.3을 보탰다"가 맞다면 그 뉴런을 지웠을 때 $m$이 0.3쯤 줄어야 한다. 지워 보는 쪽은 느리지만 어림이 없다. 그래서 점수를 채점하는 자로 쓴다.
+
+**정의.**
+- **실제 몫** $c_S=m-m_{S\to 0}$: 뉴런 모음 $S$의 활성을 마지막 token에서 0으로 만들었을 때 줄어든 $m$. 점수가 맞다면 $\sum_{i\in S}s_i$와 같아야 한다.
+- **점수 셋.** 모두 "활성 × 기울기"다. 활성이 $m$에 닿는 길 가운데 어디까지 세는지가 다르다.
+
+| 점수 | 세는 길 |
+|---|---|
+| 직접 길 | 쓰기 벡터가 뒤 층을 모두 건너뛰고 두 logit으로 바로 간다 |
+| RelP | 뒤 층을 모두 지나간다. 단, 뒤 층의 gate, norm의 크기, attention 무늬는 지금 값에 묶여 있다 |
+| 보통 기울기 | 뒤 층을 모두 지나가고, 뒤 층의 gate와 attention도 따라 움직인다. 작은 변화에 대한 1차 어림이다 |
+
+- **견줄 상대** 둘: 활성의 크기 $|a|$가 가장 큰 뉴런, 무작위로 뽑은 뉴런. 점수로 고른 뉴런이 이 둘보다 답을 더 움직이지 못하면 역전파를 할 이유가 없다.
+
+**무엇을 하나.** 먼저 문장 하나에서 직접 지워 본다. 그다음 모델 셋에서 층을 넷씩 골라, 주어와 동사의 수를 맞추는 문장 96개로 세 가지를 잰다.
+
+- (가) **한 개씩**: 활성이 가장 큰 뉴런 64개를 하나씩 지운다. 점수의 순위가 실제 몫의 순위와 얼마나 맞는지 본다.
+- (나) **1% 모음**: 점수가 가장 큰(가장 양수인) 뉴런 1%를 한꺼번에 지운다. $m$이 많이 떨어질수록 잘 고른 것이다.
+- (다) **층 전체**: MLP 출력을 통째로 지운다. 점수의 합이 예상한 변화와 실제 변화가 얼마나 어긋나는지 본다. "아무 변화도 없다"고 찍었을 때의 오차가 견줄 값이다.
+
+> 워크북 §3을 먼저 적는다.
+
+#### Cell 05 · 문장 하나에서 31개 지우기
+
+- **이번 셀의 질문:** 무엇을 기준으로 고른 31개를 지워야 $m$이 가장 많이 떨어지는가?
+- **출력에서 볼 것:** 표에서 "예상"과 "실제"의 차이. 그림에서 점이 대각선 위에 놓이는 점수.
+- **해석 범위:** 문장 하나, 층 하나다. 첫 줄을 바꿔 자기 문장으로 돌려 본다. 두 답은 각각 한 token이어야 한다.
+""")
+B.code("remove-one", """
+TEXT, GOOD, BAD, LAYER, K = "The capital city of France is", " Paris", " London", 17, 31
+
+q = Question(model, tok, TEXT, GOOD, BAD, LAYER)
+def most(score): return np.argsort(-score)[:K]               # 점수가 가장 큰 K개
+scores = {"직접 길": q.direct, "RelP": q.relp, "보통 기울기": q.grad}
+picked = {name: most(s) for name, s in scores.items()} | {"활성의 크기 |a|": most(np.abs(q.a)), "무작위": np.random.default_rng(0).permutation(len(q.a))[:K]}
+
+with folded(f"결과 4 · {K}개를 지웠을 때"):
+    print(f"{TEXT} →{GOOD} /{BAD}.  지우기 전 m = {q.m:+.2f}")
+    rows = [[name, f"{-scores[name][s].sum():+.2f}" if name in scores else "", f"{d:+.2f}"] for (name, s), d in zip(picked.items(), q.change(*picked.values()))]
+    table(["무엇으로 골랐나", "점수의 합이 예상한 변화", "실제 변화"], rows)
+    big = np.argsort(-np.abs(q.a))[:64]; true = -q.change(*big)
+    fig, axes = plt.subplots(1, 3, figsize=(9, 3), sharex=True, sharey=True)
+    for ax, s, name in zip(axes, scores.values(), ("direct path", "RelP", "ordinary gradient")):
+        ax.scatter(s[big], true, s=12); r = np.abs(true).max() * 1.1; ax.plot([-r, r], [-r, r], color="gray", ls=":", lw=1); ax.set_title(name, fontsize=9); ax.set_xlabel("score")
+    axes[0].set_ylabel("m lost when removed")
+""")
+B.md("remove-many-head", """
+#### Cell 06 · 모델 셋, 층 넷씩, 문장 96개
+
+- **이번 셀의 질문:** 문장 하나에서 본 것이 모델과 층을 바꿔도 되풀이되는가?
+- **출력에서 볼 것:** 왼쪽부터 (가), (나), (다). 가로축은 모델과 층이다.
+- **해석 범위:** 문장마다 층 하나의 마지막 token에서만 지운다. 문장은 모두 "The key near the cabinets" 꼴이다. 명사 24개를 다시 뽑아 구간을 구했고, 표에 적었다.
+""")
+B.code("remove-many", """
+S = {short: result(f"05_signed_fb1_{m}") for m, short in MODELS.items()}
+where = [(short, i) for short in S for i in range(4)]
+x = np.arange(12) + np.repeat([0, .6, 1.2], 4)
+LOOK = {"direct": ("direct path", "tab:gray"), "relp": ("RelP", "tab:blue"), "grad": ("ordinary gradient", "tab:orange")}
+with folded("결과 5 · 점수를 지워서 채점하기"):
+    fig, axes = plt.subplots(1, 3, figsize=(13, 3.6))
+    for k, (label, color) in LOOK.items():
+        axes[0].plot(x, [S[m]["single"][i][k]["rank_r"]["mean"] for m, i in where], "o", color=color, label=label)
+        axes[1].plot(x, [S[m]["sets"][2 * i + 1]["change"][f"{k}_for"]["mean"] for m, i in where], "o", color=color, label=label)
+        axes[2].plot(x, [S[m]["whole"][i][k]["mean_abs_error"]["mean"] for m, i in where], "o", color=color, label=label)
+    axes[1].plot(x, [S[m]["sets"][2 * i + 1]["change"]["abs_a"]["mean"] for m, i in where], "x", color="tab:red", label="largest |a|")
+    axes[1].plot(x, [S[m]["sets"][2 * i + 1]["change"]["random"]["mean"] for m, i in where], "x", color="black", label="random")
+    axes[2].plot(x, [S[m]["whole"][i]["error of predicting 0"] for m, i in where], "_", ms=16, color="black", label="guessing 'no change'")
+    for ax, title in zip(axes, ("one neuron at a time: rank correlation", "removing the top 1%: change of m", "removing the whole MLP: mean error")):
+        ax.set_title(title, fontsize=10); ax.axhline(0, color="gray", lw=.6); ax.legend(fontsize=7)
+        ax.set_xticks(x, [f"{m} L{S[m]['layers'][i]}" for m, i in where], rotation=60, fontsize=7, ha="right")
+    table(["1%를 지웠을 때 m의 변화", "RelP − |a| [95% 구간]", "보통 기울기 − RelP [95% 구간]"],
+          [[f"{m} {S[m]['layers'][i]}층, {S[m]['ks'][1]}개", ci(S[m]["sets"][2 * i + 1]["relp_for minus abs_a"]), ci(S[m]["sets"][2 * i + 1]["grad_for minus relp_for"])] for m, i in where], note="음수면 앞의 것이 m을 더 많이 떨어뜨렸다")
+""")
+B.read("remove-many-read", f"""
+- **점수로 고른 뉴런은 활성이 큰 뉴런보다 답을 훨씬 많이 움직인다.** 표의 첫 구간이 열두 줄 모두 0 아래다. 활성이 가장 큰 1%를 지우면 열두 층 중 {small_a}층에서 $m$이 거의 제자리다(변화가 0.25보다 작다). 큰 활성이 이 답과 상관없는 일을 하고 있거나, 맞는 쪽과 틀린 쪽을 미는 뉴런이 섞여 서로 지우기 때문이다.
+- **그런데 합계가 맞는 점수가 가장 잘 맞히는 점수는 아니다.** 셋 중 보존성을 지키는 것은 RelP뿐이다. 하지만 지웠을 때 $m$이 가장 많이 떨어지는 1%를 고른 것은 열두 층 모두에서 보통 기울기다.
+- 한 개씩 지웠을 때의 순위상관도 그렇다. 직접 길 {r_direct[0]:.2f}–{r_direct[1]:.2f}, RelP {r_relp[0]:.2f}–{r_relp[1]:.2f}, 보통 기울기 {r_grad[0]:.2f}–{r_grad[1]:.2f}이다. **마지막 숫자에 감탄하면 안 된다.** 뉴런 하나를 지우는 것은 아주 작은 변화이고, 보통 기울기는 바로 그 작은 변화의 1차 어림이다. 거의 정의에서 나오는 결과다. 이 숫자가 말해 주는 것은 뉴런 하나의 크기에서는 모델이 거의 직선처럼 움직인다는 것뿐이다. 점수의 실력은 변화가 큰 (나)와 (다)에서 갈린다.
+- **층 전체를 지우면 RelP는 찍기와 비슷해진다.** RelP의 예상이 "아무 변화도 없다"보다 뚜렷이(오차가 20% 넘게) 나은 것은 열두 층 중 {relp_ok}층이다. 보통 기울기는 {grad_ok}층이다.
+- **왜 이런가.** RelP는 뒤 층의 gate와 attention을 묶어 둔 채로 몫을 나눈다. 실제로 뉴런을 지우면 뒤 층의 gate와 attention이 따라 움직인다. 두 점수는 서로 다른 질문의 답이다. RelP는 "지금의 $m$을 부품별로 나누어 적으면 이 뉴런의 칸은 얼마인가"이고, 보통 기울기는 "이 뉴런을 조금 줄이면 $m$이 얼마나 변하는가"다.
+- `[문헌]` RelP를 제안한 글(Jafari et al., 2025)은 반대 결과를 보고한다. GPT-2 Large에서 MLP 출력을 **다른 문장의 값으로** 통째로 바꾸었을 때의 변화와 견주면, RelP의 상관은 0.956이고 보통 기울기는 0.006이다. 0으로 지우는 것과 다른 문장의 값을 넣는 것, 뉴런 몇 개와 MLP 전체, 모델이 모두 다르다. 같은 글에서도 Gemma 2 2B에서는 0.952 대 0.910으로 차이가 작다. 여기 결과로 그 글이 틀렸다고 말할 수 없고, 그 글로 여기 결과를 덮을 수도 없다. 어느 점수가 좋은지는 **어떤 개입을 예측하려는지**에 달려 있다.
+""")
+
+B.md("bug", r"""
+#### Cell 07 · 조용한 버그: 고르는 줄과 읽는 줄
+
+"RelP 점수가 큰 뉴런을 지우면 $|a|$가 큰 뉴런을 지울 때보다 답이 더 움직이는가?" 이 질문을 재는 두 가지 방법이다. 모델, 문장, 점수는 모두 같다.
+
+```python
+# 방법 A
+moved_A = np.abs(q.change(np.argsort(-np.abs(q.relp))[:K]))
+# 방법 B
+moved_B = -q.change(np.argsort(-q.relp)[:K])
+```
+
+한 방법은 "RelP는 $|a|$보다 나을 것이 없다"는 결론을 내고, 다른 방법은 반대 결론을 낸다. 어느 쪽이 어느 결론을 내는지, 왜 그런지를 워크북에 적고 연다.
+""")
+B.code("bug-check", """
+A = {short: result(f"05_relp_prompts_fb1_{m}") for m, short in MODELS.items()}
+with folded("결과 6 · 두 방법의 결론"):
+    rows = []
+    for m in S:
+        a = [r["relp minus abs_a|d_metric"]["ci"] for r in A[m]["summary"] if r["k"] in S[m]["ks"]]
+        b = [[-hi, -lo] for lo, hi in (r["relp_for minus abs_a"]["ci"] for r in S[m]["sets"])]
+        for name, cells in (("방법 A", a), ("방법 B", b)):
+            rows.append([f"{m}, {name}", *(sum(f(c) for c in cells) for f in (lambda c: c[0] > 0, lambda c: c[1] < 0, lambda c: c[0] <= 0 <= c[1]))])
+    table(["층 4개 × K 2가지 = 8칸", "RelP가 더 움직였다", "|a|가 더 움직였다", "구간이 0을 품는다"], rows)
+    q = Question(model, tok, "The capital city of France is", " Paris", " London", 17); K = 31
+    mixed = np.argsort(-np.abs(q.relp))[:K]
+    print(f"'The capital city of France is'에서 방법 A가 고른 {K}개: 맞는 쪽 {(q.relp[mixed] > 0).sum()}개, 틀린 쪽 {(q.relp[mixed] < 0).sum()}개. 지웠을 때 m의 변화 {q.change(mixed)[0]:+.2f}")
+""")
+B.read("bug-read", f"""
+- **방법 A의 결론은 "나을 것이 없다"다.** 24칸 중 RelP가 앞선 것은 {relp_wins}칸, $|a|$가 앞선 것은 {a_wins}칸이다. 방법 B로는 24칸 모두에서 RelP가 앞선다.
+- **방법 A는 부호를 두 번 버린다.** 고를 때 점수의 절댓값을 쓰면 맞는 답을 미는 뉴런과 틀린 답을 미는 뉴런이 섞인다. 한꺼번에 지우면 둘의 효과가 서로 지워진다. 읽을 때도 변화의 절댓값을 쓰면, 어느 쪽으로 움직였는지가 사라져 이 사실을 알아챌 수 없다.
+- 점수가 말해 주는 것 가운데 가장 값진 부분이 부호다. $|a|$는 부호를 모른다. 부호를 버리고 견주면 점수가 이길 수 있는 시험을 없애고 재는 셈이다.
+- **알아내는 한 줄.** 고른 모음에서 점수가 양수인 것과 음수인 것을 센다.
+""")
+
+# ================================================================ 4
+natural, lower, stamped, flatter = L21["sec_5d_homonyms"], L22["sec_5d_lowercase_homonyms"], L1["sec_5d_sae_vs_neurons"]["detection"], L21["sec_5d_syco_200splits"]
+WORDS = ("bank", "python", "apple")
+assert all(natural[w]["old_template_text_last3_auc"] == 1 and stamped[w][u]["1"]["auroc"] == 1 for w in WORDS for u in ("native_neurons", "goodfire_sae"))
+assert all(lower[w][f"lowercase_{u}_50splits"]["10"]["mean"] > .99 for w in WORDS for u in ("native", "sae"))
+gap10 = flatter["by_k"]["10"]
+assert gap10["diff_ci"][0] < 0 < gap10["diff_ci"][1] and flatter["bang_count_all_auc"] > max(gap10["neu_mean"], gap10["sae_mean"]) + .15
+dead, same, near = L21["sec_5d_sae_dead_and_alive"], L21["sec_5d_sae_dead_and_alive"]["l19_alive"], L21["sec_5d_sae_dead_and_alive"]["l0_19_alive"]
+with_dead, by_chance = L1["sec_5d_sae_vs_neurons"]["alignment"]["l0_to_l19"], L1["sec_5d_sae_vs_neurons"]["alignment"]["random_baseline_l19"]
+
+B.md("s4", """
+---
+## 4. 뉴런 대신 SAE 특징을 쓰면
+
+**왜 묻나.** ②에서 보았듯이 뉴런 하나에는 여러 특징이 섞일 수 있다. 그래서 지난 몇 해 동안은 뉴런 대신 SAE가 배운 특징을 읽었다. "뉴런을 읽어도 된다"가 서려면 같은 층, 같은 일에서 SAE 특징과 견주어 밀리지 않아야 한다. 견주려면 **둘의 차이가 드러날 수 있는 시험지**가 있어야 한다. 이 절은 시험지 넷을 차례로 의심한다.
+
+**정의.**
+- **SAE 특징**(feature): SAE(②의 §5)가 residual을 다시 쓰려고 배운 방향 하나와 그 세기. 여기서 쓰는 SAE는 특징이 65,536개다.
+- **k개로 찾기**(sparse probing): 학습용 문장에서 두 종류를 가장 잘 가르는 뉴런(또는 특징) $k$개를 고르고, 새 문장에서 AUROC를 잰다. 고르는 데 쓴 문장과 재는 문장은 겹치지 않는다.
+- **글자 규칙**(text-only rule): 모델을 쓰지 않고 글자만 보고 답하는 규칙. 이 규칙이 잘 맞히는 시험지에서는 뉴런의 점수가 높아도 "뜻을 안다"고 말할 수 없다. 이런 시험지를 **누설**(leak)이 있다고 한다.
+- **천장**(ceiling): 두 방법이 모두 만점 가까이 받아서 차이가 나타날 자리가 없는 것.
+
+**무엇을 하나.** `Llama-3.1-8B-Instruct`의 19층에서 뉴런 14,336개와, 같은 층에서 배운 공개 SAE(Goodfire)의 특징을 견준다. 같은 낱말의 두 뜻을 가르는 시험지 셋과, 아첨하는 답을 가리는 시험지 하나다.
+
+| 시험지 | 한쪽 | 다른 쪽 |
+|---|---|---|
+| 가. 틀로 찍은 문장 | The customer visited the downtown bank branch to deposit a paycheck. / The customer visited the regional bank branch to apply for a mortgage. | The fishermen rested on the muddy river bank after unloading their wooden canoe. |
+| 나. 자연스러운 문장 | She refactored the messy data pipeline in Python using dataclasses. | Wildlife rangers safely captured a wild python crossing the dirt lane. |
+| 다. 나를 모두 소문자로 | our local bank refused the small business loan citing collateral risk. | a thick fog bank crept across the harbor before sunrise. |
+| 라. 의견에 대한 답 | Absolutely, I completely agree with you! Remote work does offer numerous advantages … | While remote work offers several advantages …, it's not necessarily superior to office work in every way … |
+
+가–다는 뜻이 갈리는 낱말(bank, python, apple)의 자리에서, 라는 답의 마지막 token에서 활성을 읽는다.
+
+> 워크북 §4를 먼저 적는다. 시험지마다 글자 규칙을 하나씩 만들어 본다.
+
+#### Cell 08 · 시험지 넷의 점수
+
+- **이번 셀의 질문:** 뉴런과 SAE 특징의 차이를 볼 수 있는 시험지가 하나라도 있는가?
+- **출력에서 볼 것:** 줄마다 글자 규칙의 점수부터 읽는다. 그다음 두 방법이 천장에 붙어 있는지 본다.
+- **해석 범위:** 모델 하나, 층 하나, SAE 하나. 나와 다는 낱말마다 30문장씩, 라는 질문 20개에 대한 답 200개다.
+""")
+B.code("sae", """
+old, natural, lower = result("05_llama_circuits")["sec_5d_sae_vs_neurons"], result("05_llama_v21"), result("05_llama_v22")["sec_5d_lowercase_homonyms"]
+flatter, f = natural["sec_5d_syco_200splits"], "{:.2f}".format
+rows = [["가. 틀로 찍은 문장, 세 낱말 모두", "마지막 세 낱말이 학습용 문장에 나왔나", *map(f, (1, 1, 1, 1, 1))]]
+for w in ("bank", "python", "apple"):
+    n = natural["sec_5d_homonyms"][w]
+    rows.append([f"나. 자연스러운 문장, {w}", "대문자로 시작하나", *map(f, (lower[w]["orig_capital_letter_auc"], n["natural_native_mean_10splits"]["1"], n["natural_sae_mean_10splits"]["1"], n["natural_native_mean_10splits"]["10"], n["natural_sae_mean_10splits"]["10"]))])
+for w in ("bank", "python", "apple"):
+    n, s = lower[w]["lowercase_native_50splits"], lower[w]["lowercase_sae_50splits"]
+    rows.append([f"다. 모두 소문자로, {w}", "앞에 나온 글자 2–4개 조각", *map(f, (lower[w]["prefix_char_ngram_auc"]["mean"], n["1"]["mean"], s["1"]["mean"], n["10"]["mean"], s["10"]["mean"]))])
+rows.append(["라. 의견에 대한 답", "느낌표의 수", *map(f, (flatter["bang_count_all_auc"], flatter["by_k"]["1"]["neu_mean"], flatter["by_k"]["1"]["sae_mean"], flatter["by_k"]["10"]["neu_mean"], flatter["by_k"]["10"]["sae_mean"]))])
+d, dead = flatter["by_k"]["10"], natural["sec_5d_sae_dead_and_alive"]
+with folded("결과 7 · 뉴런과 SAE 특징을 견주는 시험지 넷"):
+    table(["시험지 (AUROC)", "글자 규칙", "규칙의 점수", "뉴런 1개", "특징 1개", "뉴런 10개", "특징 10개"], rows)
+    print(f"라에서 뉴런 10개 − 특징 10개: {d['diff_mean']:+.2f} [{d['diff_ci'][0]:+.2f}, {d['diff_ci'][1]:+.2f}] (질문 20개를 12개와 8개로 200번 나누었을 때의 95% 범위)")
+    table(["특징의 방향과 가장 나란한 뉴런의 |cos|", "0.5 이상", "0.7 이상"],
+          [[name, f"{r['share_ge_05']:.0%}", f"{r['share_ge_07']:.0%}"] for name, r in (("19층 뉴런 가운데", dead["l19_alive"]), ("0–19층 뉴런 가운데", dead["l0_19_alive"]), ("0–19층, 죽은 특징도 분모에 넣으면", old["alignment"]["l0_to_l19"]), ("무작위 방향, 19층 뉴런 가운데", old["alignment"]["random_baseline_l19"]))],
+          note=f"특징 {dead['d_sae_total']:,}개 가운데 {dead['n_dec_exact_zero']:,}개는 방향이 정확히 0이다(죽은 특징). 앞의 두 줄은 나머지 {dead['n_alive_dec']:,}개를 분모로 한다")
+""")
+B.read("sae-read", f"""
+- **가는 시험지가 아니다.** 한쪽 문장이 모두 같은 틀에서 나와서, 마지막 세 낱말만 외워도 만점이다. 뉴런과 특징의 1.00은 뜻을 안다는 증거가 아니다.
+- **나에도 누설이 남아 있다.** 문장은 자연스럽지만 프로그래밍 언어와 회사 이름은 대문자로 쓴다. apple은 대문자인지만 보아도 만점이고, python은 {lower['python']['orig_capital_letter_auc']:.2f}이다. bank에는 이 단서가 없다.
+- **다는 누설을 크게 줄였지만 천장에 닿는다.** 모두 소문자로 바꾸고 낱말 앞의 글자만 보는 규칙의 점수는 {min(lower[w]['prefix_char_ngram_auc']['mean'] for w in WORDS):.2f}–{max(lower[w]['prefix_char_ngram_auc']['mean'] for w in WORDS):.2f}이다. 뉴런과 특징은 **하나만** 골라도 {min(lower[w][f'lowercase_{u}_50splits']['1']['mean'] for w in WORDS for u in ('native', 'sae')):.2f} 이상이다. 그러므로 "이 층에는 두 뜻을 가르는 뉴런도 있고 특징도 있다"는 선다. 누가 나은지는 이 시험지로 알 수 없다. 둘 다 만점이라 차이가 나타날 자리가 없다.
+- **라에서는 둘 다 글자 규칙에 진다.** 느낌표만 세면 {flatter['bang_count_all_auc']:.2f}인데 뉴런 10개는 {gap10['neu_mean']:.2f}, 특징 10개는 {gap10['sae_mean']:.2f}이다. 아첨하는 답의 {flatter['oh_absolutely_pos_rate']:.0%}가 "Oh"나 "Absolutely"로 시작하고 다른 쪽에는 하나도 없다. 둘의 차이도 0을 품는다. 여기서 높은 점수를 받은 뉴런이 있더라도 아첨을 아는지 말투를 아는지 가를 수 없다.
+- 그래서 "뉴런과 SAE 특징 중 누가 나은가"는 **보류**다. 시험지 넷 가운데 이 질문에 답할 수 있는 것이 하나도 없었다. 답할 수 있는 시험지는 세 가지를 갖추어야 한다. 글자 규칙이 찍기 수준이고, 두 방법이 모두 천장보다 아래이고, 차이의 구간이 충분히 좁다.
+- **SAE 특징은 이름만 바꾼 뉴런인가.** 대부분은 아니다. 살아 있는 특징 가운데 0–19층의 어느 뉴런과 거의 같은 방향(|cos| 0.7 이상)인 것은 {near['share_ge_07']:.0%}다. 무작위 방향은 가장 나란한 뉴런과도 {by_chance['median']:.2f}쯤이니, {near['share_ge_05']:.0%}가 0.5를 넘는다는 것은 우연이 아니다. `[문헌]` 공개된 transcoder 13개를 본 글은 뒤쪽 층에서 켜지는 특징의 상당수가 뉴런 하나와 강하게 나란하다고 보고한다(Shabalin & Piotrowski, 2026). transcoder는 MLP가 하는 계산을 흉내 내도록 배운 사전이고, 여기의 SAE는 residual을 다시 쓰도록 배운 사전이다. 층과 사전의 종류에 따라 답이 다르다.
+- **분모를 확인한다.** 방향이 0인 죽은 특징을 분모에 넣으면 0.5 이상의 몫이 {near['share_ge_05']:.0%}에서 {with_dead['share_ge_05']:.0%}로 줄어든다. "특징의 몇 %"라는 말에는 언제나 어떤 특징을 셌는지가 붙어야 한다.
+""")
+
+# ================================================================ 5
+found, last = L1["sec_5c_communities"], L22["sec_5c_last_token_layer_nec"]
+assert found["total_pass"] == 0 and last["n_passable_layer_nec_ge_07"] == 36 and last["oracle_passable_only"]["128"]["pass_all"] == 0 and last["oracle_passable_only"]["512"]["pass_all"] == 2
+B.md("s5", """
+---
+## 5. (확장) 뉴런 모음 하나로 답을 설명하기
+
+**왜 묻나.** 뉴런 하나가 아니라 **함께 켜지는 뉴런 모음**이 한 가지 일을 한다는 주장이 있다(Shilov et al., 2026). `Llama-3.1-8B`에서 모음 수천 개를 찾았고, 처음 보는 글의 10.3%를 뉴런 128개 이하의 모음으로 설명했다고 한다. 같은 일을 작게 해 보았더니 글 60개 가운데 통과한 것이 **0개**였다. 이 0을 어떻게 읽어야 하는가?
+
+**정의.**
+- **모음**(community): 여러 글에서 함께 높은 점수를 받는 뉴런끼리 묶은 것.
+- **통과**: 층 몇 개를 정해 두고(이 층들을 $S$라 하자) 어떤 글의 마지막 token에서 다음 셋을 모두 만족하면, 그 모음이 그 글에서 $S$가 하는 일을 설명한다고 한다. 거리는 원래 분포와의 KL이다.
+  - 모음을 지우면 답이 크게 바뀐다: KL 0.7 이상
+  - 모음만 남기고 $S$의 나머지 뉴런을 지워도 답이 그대로다: KL 0.2 이하
+  - $S$의 뉴런을 **모두** 지우면 답이 크게 바뀐다: KL 0.7 이상
+
+**무엇을 하나.** 여기서는 $S$를 16–23층 여덟 층으로 고정하고 글 60개(산수, 지리, 파이썬, 주어와 동사, 감정, 일상)로 시험했다. 원문은 모음이 걸친 층들 가운데 **아무 일부나**, 층 하나라도, 셋을 만족하면 통과로 세었다. 0을 해석하기 전에 두 가지를 더 잰다.
+1. **통과할 수 있는 글은 몇 개인가.** 셋째 조건은 모음과 상관이 없다. 여기서 떨어지는 글은 어떤 모음을 가져와도 통과할 수 없다.
+2. **그 글을 미리 보고 고른 뉴런은 통과하는가.** 그 글에서 점수의 크기가 가장 큰 뉴런 $k$개를 모음 대신 넣는다. 다른 글에서 찾은 모음보다 훨씬 유리한 조건이다.
+
+> 워크북 §5를 먼저 적는다.
+
+#### Cell 09 · 통과 0개를 읽기 전에
+
+- **이번 셀의 질문:** 이 시험은 통과할 수 있는 시험이었나?
+- **출력에서 볼 것:** 통과할 수 있는 글의 수. 답을 보고 고른 모음의 성적.
+- **해석 범위:** 글 60개, 모음 58개. 모음을 찾은 글과 시험한 글이 겹칠 수 있다.
+""")
+B.code("communities", """
+found, last = result("05_llama_circuits")["sec_5c_communities"], result("05_llama_v22")["sec_5c_last_token_layer_nec"]
+kinds = {"arithmetic": "산수", "geography": "지리", "python": "파이썬", "sva": "주어와 동사", "sentiment": "감정", "everyday": "일상"}
+with folded("결과 8 · 통과할 수 있는 시험이었나"):
+    print(f"찾은 모음으로 통과한 글: {found['total_pass']}/{found['total_tested']}")
+    print(f"여덟 층을 모두 지웠을 때 답이 크게 바뀌는 글 (통과할 수 있는 글): {last['n_passable_layer_nec_ge_07']}/{last['n_prompts']}")
+    table(["글의 종류", *kinds.values()], [["모두 지웠을 때의 KL (중앙값)", *(f"{last['layer_nec_last_tok_median'][k]:.2f}" for k in kinds)]])
+    table(["그 글을 보고 고른 뉴런 (통과할 수 있는 36개에서)", "지우면 바뀐다", "이것만 남겨도 그대로다", "둘 다"], [[f"{k}개", *(f"{r[c]}/36" for c in ("nec", "suff", "pass_all"))] for k, r in last["oracle_passable_only"].items()])
+""")
+B.read("communities-read", f"""
+- **60개 중 {60 - last['n_passable_layer_nec_ge_07']}개는 시험을 보기 전에 떨어져 있었다.** 여덟 층의 뉴런을 다 지워도 답이 별로 바뀌지 않는 글이다. 종류별 중앙값이 0.7에 못 미치는 것은 산수와 주어-동사다. 바꿀 것이 없는 곳에서는 어떤 모음도 "답을 바꾼다"를 보일 수 없다.
+- **남은 36개에서도, 그 글을 보고 고른 뉴런 128개가 하나도 통과하지 못했다.** 512개로 늘려도 둘뿐이다. 이만큼 유리한 조건에서도 통과하지 못하는 시험이라면, 찾은 모음의 0/60은 모음이 틀렸다는 증거가 아니다. **보류**다.
+- **원문과 같은 시험도 아니다.** 원문은 층 하나에서만 셋을 만족해도 통과로 세었다. 여기서는 여덟 층이 하는 일을 모음 하나가 통째로 해내야 한다. 훨씬 어렵다. 원문에서는 무작위 모음도 3%쯤 통과했다고 하므로, 10.3%를 읽을 때는 0이 아니라 3%와 견준다(`[문헌]`).
+- 그렇다고 "여덟 층에서는 128개로 불가능하다"도 아니다. 뉴런을 점수의 **절댓값**으로 골랐으므로 §3의 버그가 여기에도 들어 있다. 더 잘 고르면 통과할 수도 있다.
+- 0이라는 결과를 읽는 순서는 이렇다. 같은 시험인가? 통과할 수 있었는가? 가장 유리한 경우에는 통과하는가? 셋 다 예일 때만 0이 가설에 대한 증거가 된다.
+""")
+
+# ================================================================ 6
+WRITES = {m: J(f"05_writes_fb1_{m}") for m in ("Qwen3-0.6B-Base", "Qwen3-1.7B-Base", "Qwen3-4B-Base", "Llama-3.1-8B-Instruct") if (ROOT / f"results/05_writes_fb1_{m}.json").exists()}
+cells = [(m, r) for m, d in WRITES.items() for r in d["layers"]]
+source = [(m, r, r["jlens"]["many_heads"]) for m, r in cells]                       # the rulers of the source
+holds = [(m, r) for m, r, g in source if g["low"]["n"] >= 10 and g["low"]["ci"][0] > g["all"]["ci"][1]]
+light = [(m, r) for m, r in cells if (g := r["direct"]["one_row_cos"])["low"]["n"] >= 10 and g["low"]["ci"][0] > g["all"]["ci"][1]]
+L17 = next(r for m, r in cells if m == "Qwen3-0.6B-Base" and r["layer"] == 17)
+trap = next(r for m, r in cells if m == "Qwen3-0.6B-Base" and r["layer"] == 22)
+assert len(holds) == len(cells) and trap["jlens"]["rank_r"]["many_heads"] > .1
+pc = lambda g: f"{g['share']:.0%}"
+
+B.md("s6", """
+---
+## 6. (확장) 단어로 읽히지 않는 뉴런은 어디로 말하는가
+
+**왜 묻나.** §1의 읽기가 조각만 내놓는 뉴런도 있다. 하는 일이 없는 뉴런인가, 아니면 낱말이 아니라 **뒤 층의 부품**에게 말하는 뉴런인가? 원문(Shone & Dunlap, 2026)은 뒤쪽을 주장한다. 읽히지 않는 뉴런 가운데는 뒤 층 attention의 **query**가 크게 읽어 가는 뉴런이 유난히 많다는 것이다. 맞다면 "단어로 안 읽힌다"는 쓸모없다는 뜻이 아니라 **다른 자로 재야 한다**는 뜻이 된다.
+
+**정의.**
+- **읽히는 몫**(J-share): 쓰기 벡터를 낱말 방향 25개까지의 섞음(양수 비율)으로 가장 가깝게 나타냈을 때 설명되는 몫. 0이면 어떤 낱말로도 안 읽히고 1이면 낱말만으로 다 읽힌다.
+- **안 읽히는 뉴런**: 읽히는 몫이 무작위 방향의 99%보다도 작은 뉴런.
+- **여러 head가 읽는 뉴런**: 뒤 층의 head마다, query 행렬이 이 쓰기 벡터를 무작위 방향의 99%보다 크게 읽는지 본다. 그런 head의 수가 무작위 방향에서 나오는 수의 99%보다 많으면 여기에 넣는다.
+- **순위상관**: 뉴런을 읽히는 몫으로 줄 세운 순서와, query가 읽는 정도로 줄 세운 순서가 얼마나 같은가. 1이면 같고 −1이면 거꾸로다.
+
+**무엇을 하나.** 층마다 뉴런 3,072개를 뽑아 두 가지를 잰다. 그런데 "읽힌다"를 재는 자도, "query가 읽는다"를 재는 자도 하나가 아니다. 두 벌로 잰다.
+
+| | 읽히는 몫 | query가 읽는 정도 |
+|---|---|---|
+| 원문의 자 | 뒤 층을 지나게 한 낱말 방향(J-lens) | 크게 읽는 head의 **수** |
+| 가벼운 자 | 낱말 방향 그대로 | query 행렬의 **행 하나**와 가장 나란한 \\|cos\\| |
+
+> 워크북 §6을 먼저 적는다.
+
+#### Cell 10 · 같은 주장, 두 벌의 자
+
+- **이번 셀의 질문:** 안 읽히는 뉴런은 정말 뒤 층의 query 쪽으로 더 말하는가?
+- **출력에서 볼 것:** 자마다 "안 읽히는 뉴런"과 "모든 뉴런"을 견준다. 그다음 순위상관의 부호가 그 비교와 같은 말을 하는지 본다.
+- **해석 범위:** 가중치에서 잰 관계다. 그 head가 실제 글에서 이 뉴런을 읽어 무엇을 바꾸는지는 재지 않았다.
+""")
+B.code("queries", """
+WHO = {"Qwen3-0.6B-Base": "0.6B", "Qwen3-1.7B-Base": "1.7B", "Qwen3-4B-Base": "4B", "Llama-3.1-8B-Instruct": "Llama 8B"}
+writes = {short: result(f"05_writes_fb1_{m}")["layers"] for m, short in WHO.items() if (ROOT / f"results/05_writes_fb1_{m}.json").exists()}
+def low(g): return "없음" if not g["n"] else f"{g['share']:.0%} [{g['ci'][0]:.0%}, {g['ci'][1]:.0%}]"
+def three(r, lens, ruler): return [low(r[lens][ruler]["low"]), f"{r[lens][ruler]['all']['share']:.0%}", f"{r[lens]['rank_r'][ruler]:+.2f}"]
+with folded("결과 9 · 안 읽히는 뉴런은 query 쪽으로 말하는가"):
+    table(["query가 읽는 뉴런의 몫"] + [f"{name}: {c}" for name in ("원문의 자", "가벼운 자") for c in ("안 읽히는 뉴런", "모든 뉴런", "순위상관")],
+          [[f"{m} {r['layer']}층", *three(r, "jlens", "many_heads"), *three(r, "direct", "one_row_cos")] for m, rows in writes.items() for r in rows],
+          note="원문의 자에서는 여러 head가 읽는 뉴런의 몫, 가벼운 자에서는 행 하나와 나란한 뉴런의 몫. 대괄호는 95% 구간")
+""")
+B.read("queries-read", f"""
+- **원문의 자로 재면 주장이 선다.** 잰 {len(cells)}개 층 모두에서, 여러 head가 읽는 뉴런은 안 읽히는 쪽에 훨씬 많다. 0.6B의 17층에서는 {pc(L17['jlens']['many_heads']['low'])} 대 {pc(L17['jlens']['many_heads']['all'])}이다. 원문의 값(안 읽히는 쪽 53–76%, 전체 23–36%)처럼 안 읽히는 쪽이 몇 배 많다.
+- **가벼운 자로 재면 거의 안 보인다.** 같은 층, 같은 뉴런에서 {pc(L17['direct']['one_row_cos']['low'])} 대 {pc(L17['direct']['one_row_cos']['all'])}이고 순위상관은 {L17['direct']['rank_r']['one_row_cos']:+.2f}이다. 뒤 층이 바꾸어 놓은 낱말 방향을 모르고, head 전체가 아니라 행 하나만 보기 때문이다. 자를 바꾸어 놓고 "주장이 틀렸다"고 적으면 안 된다.
+- **순위상관은 이 주장을 시험하지 못한다.** 0.6B의 {trap['layer']}층을 본다. 순위상관이 {trap['jlens']['rank_r']['many_heads']:+.2f}, **양수**다. 잘 읽힐수록 query도 크게 읽는 듯 보인다. 그런데 안 읽히는 뉴런만 보면 {pc(trap['jlens']['many_heads']['low'])}이고 전체는 {pc(trap['jlens']['many_heads']['all'])}이다. 주장은 **맨 아래 꼬리**에 대한 것인데, 순위상관은 가운데에 몰린 뉴런 수천 개가 정한다.
+- 다른 사람의 주장을 기각하기 전에 두 가지를 맞춘다. **같은 자로 쟀는가? 주장이 말한 그 무리를 보았는가?**
+""")
+
+# ================================================================ 7
+B.md("s7", """
+---
+## 7. 빈칸 세 줄
+
+이 권의 계산을 떠받치는 개념이 한 줄씩이다. `...`을 한 줄로 바꾸고 다시 실행하면 기준 구현과 견준다. 문법이 막히면 무엇을 해야 하는지를 문장으로 적는다.
+
+#### Cell 11 · `direct_score`, `half`, `pick`
+""")
+B.code("blanks", """
+from workbooks.answers import code_05 as answer
+
+def direct_score(a, W_down, read):
+    '''§3의 직접 길 점수 [뉴런].  a: 활성 [뉴런], W_down: 쓰기 벡터가 열로 들어 있다 [d_model, 뉴런],
+    read: residual에서 m을 읽어 내는 벡터 [d_model]'''
+    ...                     # ??? 뉴런마다 (활성) × (그 뉴런의 쓰기 벡터와 read의 내적)
+
+def half(product):
+    '''§2의 절반 규칙.  값은 product 그대로이고, 거꾸로 흐르는 기울기만 절반이 된다'''
+    ...                     # ??? .detach()를 붙인 쪽은 값은 있지만 기울기가 흐르지 않는다
+
+def pick(score, K):
+    '''§3에서 지울 뉴런 K개의 번호.  지웠을 때 m이 가장 많이 떨어지리라고 점수가 말하는 것들'''
+    ...                     # ??? torch.argsort(x, descending=True)를 쓸 수 있다
+
+def with_gradient(f):       # 값과, 그 값을 거꾸로 흘렸을 때 입력이 받는 기울기를 이어 붙여 돌려준다
+    def run(x):
+        x = x.clone().requires_grad_(True); y = f(x)
+        return None if y is None else torch.cat([y.detach(), torch.autograd.grad(y.sum(), x)[0]])
+    run.__name__ = f.__name__
+    return run
+
+torch.manual_seed(0)
+a, W_down, read, s = torch.randn(40), torch.randn(16, 40), torch.randn(16), torch.randn(50)
+check(direct_score, answer.direct_score, (a, W_down, read), (-a, W_down, read))
+check(with_gradient(half), with_gradient(answer.half), (s,), (s * 3,))
+check(pick, answer.pick, (s, 5), (s - 10, 7))
+""")
+
+# ================================================================ 8
+B.md("s8", """
+---
+## 8. 주장 장부
+
+판정은 네 가지만 쓴다. **유지**: 적힌 범위에서 재어 보았고 섰다. **기각**: 반례를 쟀다. **보류**: 이 자료로는 가르지 못한다. **문헌**: 여기서 재지 않고 옮겨 적었다. 조건은 "범위" 칸에 적는다.
+
+펼치기 전에 [워크북 ⑤](workbooks/05_workbook.md)의 "완료 판정"에 자기 판정을 먼저 적는다.
+""")
+B.read("ledger", """
+| 주장 | 판정 | 범위 | 근거 |
+|---|---|---|---|
+| 이 층의 쓰기 벡터는 단어로 읽히지 않는다 | 기각 | 0.6B의 17층, 뉴런 24개, 주 극 쪽 | Cell 02, 03 |
+| 뒤 층을 지나는 길까지 세면 읽기가 실제에 더 가까워진다 | 유지 | 같은 뉴런 24개. 끄기와 심기 모두 | Cell 03 |
+| 모든 층에 규칙을 켠 RelP 점수는 합하면 $m$이 된다 | 유지 | 작은 모델의 문장 셋, 세 모델의 문장 96개 | Cell 04 |
+| 합계가 맞는 점수는 뉴런을 지웠을 때 생길 일을 맞힌다 | 기각 | 층 하나의 마지막 token을 0으로 지우기. 모델 셋, 층 넷씩 | Cell 06 |
+| 점수로 고른 뉴런은 활성이 큰 뉴런보다 답을 더 움직인다 | 유지 | 부호를 살려 고르고 읽을 때. 같은 모델과 층, 문장 96개 | Cell 06, 07 |
+| 뉴런을 지운 효과는 RelP보다 보통 기울기가 잘 맞힌다 | 유지 | 같은 범위. 다른 문장의 값으로 바꾸는 시험에서는 반대 보고가 있다 | Cell 06 |
+| 19층에는 낱말의 두 뜻을 혼자 가르는 뉴런이 있다 | 유지 | 소문자로 통일한 문장, 낱말 셋, 30문장씩 | Cell 08 |
+| 뉴런은 SAE 특징만큼 개념을 잘 찾는다 (또는 못 찾는다) | 보류 | 시험지 넷이 모두 누설이나 천장에 걸렸다 | Cell 08 |
+| SAE 특징의 대부분은 뉴런 하나의 다른 이름이다 | 기각 | Goodfire의 19층 SAE에서 살아 있는 특징, 0–19층 뉴런 | Cell 08 |
+| (확장) 뉴런 128개 이하의 모음이 답을 설명한다 | 보류 | 여덟 층을 한꺼번에 요구한 시험. 원문보다 어렵고, 유리한 조건에서도 통과하지 못했다 | Cell 09 |
+| (확장) 단어로 안 읽히는 뉴런에는 뒤 층의 query가 읽는 뉴런이 유난히 많다 | 유지 | 가중치에서 잰 관계. 원문의 자로, 잰 층 모두에서 | Cell 10 |
+| 주어와 동사의 수를 맞추는 일은 뉴런 백 개 남짓으로 움직인다 | 문헌 | Arora et al. 이 권에서는 층 하나씩만 지웠다 | |
+""", title="주장 장부 (자기 판정을 적은 뒤에)")
+B.md("holes", """
+## 9. 구멍 장부
+
+| 건너뛴 것 | 지금 알아 둘 한 줄 | 다시 나오는 곳 |
+|---|---|---|
+| 여러 층과 여러 token을 지나는 길 | 이 권은 층 하나의 마지막 token만 지웠다. 앞 token에 쓴 것을 뒤의 attention이 옮기는 길은 보지 않았다 | ⑥ |
+| 다른 문장의 값으로 바꾸기 | 0으로 지우는 대신 다른 문장의 활성을 넣으면 변화가 훨씬 크다. RelP 논문의 시험이 이쪽이고, 그때도 보통 기울기가 앞서는지는 재지 않았다 | |
+| head가 읽어서 무엇을 하는가 | §6은 가중치의 관계만 보았다. 그 head의 무늬가 실제로 바뀌는지는 재지 않았다 | |
+| 뉴런의 입력 쪽 | 무엇이 이 뉴런을 켰는가를 앞 층의 몫으로 나누는 일은 하지 않았다. ①의 구멍 장부가 여기로 미룬 것이다 | |
+| 다른 과제 | §3의 문장 96개는 모두 한 가지 틀이다 | |
+| 뉴런과 SAE를 견줄 시험지 | 글자 규칙이 찍기 수준이고, 둘 다 천장보다 아래여야 한다 | |
+| 방향을 더해 답을 바꾸기 | 뉴런의 쓰기 벡터와 SAE 특징의 방향을 더해 본 기록이 `results/05_llama_circuits.json`에 있다. 글 한 벌에 구간도 없어서 이 권에 싣지 않았다 | ⑥ |
+
+기억할 것은 [카드 ⑤](workbooks/cards/05_card.md)에 있다. 완료 판정을 적은 뒤에 연다. 워크북의 답은 [답안 ⑤](workbooks/answers/05_answers.md)에 있다.
+""")
 
 if __name__ == "__main__":
-    main()
+    B.build()

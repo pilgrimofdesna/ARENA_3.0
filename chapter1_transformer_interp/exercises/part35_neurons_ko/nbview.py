@@ -82,18 +82,23 @@ def folded(title: str = "결과"):
     display({"text/html": page, "text/plain": f"[{title}]\n" + "\n".join(_as_text(k, x) for k, x in parts)}, raw=True)
 
 
-def check(mine, reference, *cases, same=None) -> None:
+def check(mine, reference, *cases) -> None:
     """빈칸 채점. mine이 빈칸(None을 돌려줌)이면 그렇게 말하고, 아니면 cases마다 reference와 같은지 본다."""
     import torch
 
-    same = same or (lambda a, b: a.shape == b.shape and (torch.allclose(a, b, atol=1e-4) if a.is_floating_point() else torch.equal(a, b)))
+    name = mine.__name__
     for i, case in enumerate(cases, 1):
         got = mine(*case)
         if got is None:
-            print(f"{mine.__name__}: 아직 빈칸이다. 한 줄을 채우고 다시 실행한다. 문법이 막히면 문장으로 적어 둔다.")
+            print(f"{name}: 아직 빈칸이다. 한 줄을 채우고 다시 실행한다. 문법이 막히면 문장으로 적어 둔다.")
             return
-        got, want = torch.as_tensor(got), torch.as_tensor(reference(*case))
-        if not same(got, want):
-            print(f"{mine.__name__}: 시험 {i}에서 기준 구현과 다르다. 처음 다섯 칸: {got.flatten()[:5].tolist()} / 기준 {want.flatten()[:5].tolist()}")
+        got, want = (torch.as_tensor(x).double() for x in (got, reference(*case)))
+        if got.shape != want.shape:
+            print(f"{name}: 시험 {i}에서 모양이 기준 구현과 다르다. {tuple(got.shape)} / 기준 {tuple(want.shape)}")
             return
-    print(f"{mine.__name__}: 시험 {len(cases)}개 모두 기준 구현과 같다.")
+        off = (~torch.isclose(got, want, atol=1e-4)).flatten().nonzero().flatten()
+        if len(off):
+            shown = ", ".join(f"{k}번 값 {got.flatten()[k].item():.3g} (기준 {want.flatten()[k].item():.3g})" for k in off[:3].tolist())
+            print(f"{name}: 시험 {i}에서 값 {want.numel()}개 가운데 {len(off)}개가 기준 구현과 다르다. {shown}")
+            return
+    print(f"{name}: 시험 {len(cases)}개 모두 기준 구현과 같다.")
