@@ -4,7 +4,7 @@
         table(["조건", "손실"], [["원래", "3.17"], ...])
         plt.plot(...)
 
-예측을 적기 전에 숫자가 눈에 들어오지 않게 하려고 쓴다.
+예측을 적기 전에 숫자가 눈에 들어오지 않게 하려고 쓴다. JupyterLab과 VS Code에서 연다. GitHub의 notebook 화면에서는 열리지 않는다(아래 fold_html).
 """
 from __future__ import annotations
 
@@ -14,6 +14,18 @@ import html
 import io
 
 _parts: list | None = None          # folded 블록이 열려 있는 동안 (종류, 내용)을 순서대로 모은다
+
+
+def fold_html(summary: str, body: str) -> str:
+    """제목만 보이고 눌러야 열리는 HTML. 결과 셀과 "읽는 법" 셀이 함께 쓴다.
+
+    GitHub의 notebook 화면은 <details>와 <summary>를 지우고 안의 내용은 남긴다. 그래서 접어 둔 표와 그림과 풀이가 모두 펼쳐져 보였다
+    (2026-12-23에 그 화면을 직접 열어 확인했다. 그림도 지워지지 않는다). <style>은 남기므로, <details>가 사라진 곳에서는 내용을 감추고
+    안내 한 줄을 보인다. 실행하지 않은 notebook을 연 JupyterLab은 거꾸로 <style>을 지우고 <details>를 남긴다. 그때는 보통의 접기로 움직인다."""
+    style = ("<style>.nv-fold{display:none}details[open]>.nv-fold{display:block}"
+             ".nv-note{display:block!important}details .nv-note{display:none!important}</style>")
+    note = "<div class='nv-note' hidden>이 화면에서는 열리지 않는다. 예측을 적은 뒤 JupyterLab이나 VS Code에서 연다.</div>"
+    return f"{style}\n<details><summary style='cursor:pointer'>{summary}</summary>{note}<div class='nv-fold'>{body}</div></details>"
 
 
 class _Writer(io.TextIOBase):
@@ -55,8 +67,7 @@ def _as_text(kind: str, x) -> str:
 
 @contextlib.contextmanager
 def folded(title: str = "결과"):
-    """안에서 찍은 글, 표, 그림을 제목 아래로 접는다. 그림은 마지막에 붙으므로 plt.show()를 부르지 않는다.
-    [검수 주석 - Gemini Carbon] GitHub 웹 .ipynb 뷰어는 text/html 내부의 data:image/png;base64 이미지를 제거하므로 로컬 JupyterLab/VS Code에서 연다."""
+    """안에서 찍은 글, 표, 그림을 제목 아래로 접는다. 그림은 마지막에 붙으므로 plt.show()를 부르지 않는다."""
     global _parts
     import matplotlib.pyplot as plt
     from IPython.display import display
@@ -79,7 +90,7 @@ def folded(title: str = "결과"):
         _parts = None
         plt.close("all")
     body = "".join(_as_html(k, x) for k, x in parts)
-    page = f"<details><summary style='cursor:pointer'><b>{html.escape(title)}</b> (예측을 적은 뒤에 눌러서 열기)</summary>{body}</details>"
+    page = fold_html(f"<b>{html.escape(title)}</b> (예측을 적은 뒤에 눌러서 열기)", body)
     display({"text/html": page, "text/plain": f"[{title}]\n" + "\n".join(_as_text(k, x) for k, x in parts)}, raw=True)
 
 

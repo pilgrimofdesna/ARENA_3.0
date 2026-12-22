@@ -20,6 +20,8 @@ from pathlib import Path
 import nbformat
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from nbview import fold_html  # noqa: E402  the same fold for results and for readings
 
 
 def broken_bold(text: str) -> list[str]:
@@ -57,7 +59,7 @@ class Book:
 
     def read(self, name: str, text: str, title: str = "읽는 법 (결과를 연 뒤에)"):
         """Interpretation cell. Folded, so it is not in view while the reader is still predicting."""
-        self.md(name, f"<details><summary><b>{title}</b></summary>\n\n{textwrap.dedent(text).strip()}\n\n</details>")
+        self.md(name, fold_html(f"<b>{title}</b>", f"\n\n{textwrap.dedent(text).strip()}\n\n"))
 
     def notebook(self) -> nbformat.NotebookNode:
         nb = nbformat.v4.new_notebook(cells=self.cells)
