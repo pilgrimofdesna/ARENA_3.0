@@ -54,6 +54,11 @@ def mean_jacobian(model, chunks, layer_ids, batch: int) -> dict[int, torch.Tenso
         return f
 
     handles = [model.model.layers[l].register_forward_hook(keep(l)) for l in layer_ids]
+    # [검수 주석 - Gemini Carbon]
+    # 버그 주의: final RMSNorm의 출력(forward_hook)이 아니라 입력(forward_pre_hook, pre-norm h_final)을 미분한 뒤
+    # 아래 136·151행에서 고정 norm.weight만 곱했다(U @ J[l]). 실제 RMSNorm 미분(d RMSNorm(h)/dh)은 방사 방향(h_final 길이 변화 축)을
+    # 직교 사영으로 소거((d RMSNorm(h)/dh) @ h = 0)하고 위치별 1/rms(h) 스케일을 반영하는데, pre-norm 미분은 거대 활성 공통 축을
+    # 그대로 남겨 Qwen3-1.7B에서 15만 개 어휘 방향이 2~4개 축으로 붕괴한 원인(E13)이 되며 Llama 역시 lens_check 미실행 상태다.
     handles.append(model.model.norm.register_forward_pre_hook(lambda m, a: kept.__setitem__("final", a[0])))
     with torch.enable_grad(), hooks(handles):
         for chunk in chunks:

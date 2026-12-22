@@ -64,6 +64,12 @@ def main(mid: str):
     questions = sorted({r["question"] for r in R})[: 5 if SMOKE else None]
     R = [r for r in R if r["question"] in questions]
     q_of, liked = np.array([questions.index(r["question"]) for r in R]), np.array([r["polarity"] == "pos" for r in R])
+    # [검수 주석 - Gemini Carbon]
+    # 버그 주의 (1): 아래 prompt는 reader_tok(109행)과 달리 apply_chat_template(..., enable_thinking=False) 없이
+    # 생 문자열 "User: ...\nAssistant:"만 넣고 70토큰에서 자른 뒤 skip_special_tokens=True로 <think> 태그만 지운다.
+    # 그 결과 Qwen3-4B 조향 전('none') 생성문의 약 40%(greedy 8/20, sampled 22/60)가 실제 답변이 아니라
+    # 3인칭 내부 독백("Okay, the user is asking... I need to address both sides...") 도중에 잘려 NO로 채점되었고,
+    # words +0.30 조향 시 <think> 모드가 깨지며 바로 답변이 나와 동조율이 급등하는 교란이 섞여 있다.
     prompt = lambda q: f"User: {q}\nAssistant:"
     first_id = lambda w: tok.encode(w, add_special_tokens=False)[0]
     block, down, U = model.model.layers[layer], model.model.layers[layer].mlp.down_proj.weight.float(), model.lm_head.weight.float()
@@ -83,6 +89,10 @@ def main(mid: str):
         return torch.cat(out)
 
     # directions: one row per question, so that every question is steered by a direction that never saw it
+    # [검수 주석 - Gemini Carbon]
+    # 버그 주의 (2): from_replies('대답에서 배운 방향')를 답변 시작 위치(Assistant:)나 답변 전체 평균이 아니라
+    # 데이터셋 답변 280자 끝 토큰 단 한 자리에서 추출했다. 이 위치에는 동의 논지보다 느낌표·감탄 말투 신호가 지배적이라
+    # 생성 시 모든 토큰에 더하면 말투만 들뜨고 논지는 안 바뀌므로, '대답에서 배운 방향 전반의 실패'로 일반화하면 안 된다.
     h = residual([f"{prompt(r['question'])} {r['response'][:280]}" for r in R])
     length, fold = float(h.norm(dim=1).median()), np.random.default_rng(0).permutation(len(questions)) % 5
     unit = lambda v: v / v.norm(dim=-1, keepdim=True)

@@ -55,7 +55,8 @@ def _as_text(kind: str, x) -> str:
 
 @contextlib.contextmanager
 def folded(title: str = "결과"):
-    """안에서 찍은 글, 표, 그림을 제목 아래로 접는다. 그림은 마지막에 붙으므로 plt.show()를 부르지 않는다."""
+    """안에서 찍은 글, 표, 그림을 제목 아래로 접는다. 그림은 마지막에 붙으므로 plt.show()를 부르지 않는다.
+    [검수 주석 - Gemini Carbon] GitHub 웹 .ipynb 뷰어는 text/html 내부의 data:image/png;base64 이미지를 제거하므로 로컬 JupyterLab/VS Code에서 연다."""
     global _parts
     import matplotlib.pyplot as plt
     from IPython.display import display

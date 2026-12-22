@@ -3,7 +3,8 @@
 **핵심 질문:** Goodfire가 주장하는 네이티브 뉴런 기저는 어디까지 실재하고, 어떤 조건(모델·크기·층·분모·정밀도·통제군·평가 지표)에서 깨지는가?  
 **장기 목표 연결:** 신뢰할 수 있는 단일 지속 페르소나 로맨틱 AI 파트너 **Snowflake**를 설계·검증할 때, 기계적 해석가능성(네이티브 뉴런 · SAE · 선형 프로브)으로 무엇을 믿고 어디서 멈춰야 하는지 판정한다.
 
-> **이 브랜치(`feedback-neurons-v2.2`)는 v2.2.1 위에서 ③–⑥을 고쳐 쓴 판입니다.** 무엇을 왜 바꾸었는지, 어떻게 되돌리는지는 [`FEEDBACK_CHANGES.md`](FEEDBACK_CHANGES.md)에 있습니다(영문, 결과 숫자 없음). 근거가 된 숫자와 인용은 [`FEEDBACK_DETAILS_SPOILERS.md`](FEEDBACK_DETAILS_SPOILERS.md)에 있고, 그 권을 끝낸 뒤에 해당 부분만 엽니다.
+> **현재 판 안내 (`neurons-v2`, `feedback-neurons-v2.2` 병합 및 검수 주석 반영):** 무엇을 왜 바꾸었는지, 어떻게 되돌리는지는 [`FEEDBACK_CHANGES.md`](FEEDBACK_CHANGES.md)에 있습니다(영문, 결과 숫자 없음). 근거가 된 숫자와 인용은 [`FEEDBACK_DETAILS_SPOILERS.md`](FEEDBACK_DETAILS_SPOILERS.md)에 있고, 그 권을 끝낸 뒤에 해당 부분만 엽니다.
+> - **뷰어 & 학습 범위 주의:** ③–⑥권의 모든 표·그래프는 스포일러 방지를 위해 `<details>` 블록 안에 접혀 있습니다. GitHub 웹 뷰어는 HTML 안의 Base64 그래프 이미지를 지우므로 **로컬 JupyterLab / VS Code(또는 Parsec)**에서 열어 공부하세요. 또한 **Snowflake 목표에는 `(확장)` 표시가 붙은 절(특히 ③ §5–§7, ⑥ §6–§7)도 핵심**이므로 건너뛰지 않고 함께 보는 것을 권장합니다.
 
 - 설계 헌장·Tutor 규칙: [`DESIGN/direction.md`](DESIGN/direction.md)
 - 결정·문헌·비용 기록: [`HISTORY.md`](HISTORY.md)

@@ -139,3 +139,8 @@
 - 12-21의 결정(6권 체제, ①② 원본 보존, 워크북 분리, 백지 Gemini 판정관, 로컬 우선, ⑤⑥의 두 축, LADR 다리)은 그대로 두었다.
 - 위의 문헌 표는 고치지 않았다. 초록과 어긋나 보이는 두 줄은 `FEEDBACK_DETAILS_SPOILERS.md` 5.6에 적었다.
 - 비용: Vast 약 `\$1.51`(인스턴스 넷, 모두 시간당 1.5달러 미만, 결과를 옮기고 확인한 뒤 삭제). 나머지는 로컬 5070 Ti와 CPU.
+- **2026-12-23 `neurons-v2` 병합 및 사후 검수 주석 (Gemini Carbon, GPU 비용 `\$0.00`):**
+  - `feedback-neurons-v2.2`(`6ba0e69b`)의 교육적 재구성·누락 대조군 보강을 `neurons-v2`에 병합하고, 코드·결과 대조 감사에서 확인된 주의점 3건을 해당 스크립트와 노트북 접힌 해설(`읽는 법`)에 주석으로 명시했다:
+    1. ⑥권 §5(`run_book6_fb1_steering.py`): `Qwen3-4B` 생성 프롬프트의 채팅 템플릿/`enable_thinking=False` 누락으로 조향 전(`none`) 답변 약 40%가 `<think>` 내부 독백 70토큰에서 잘린 교란, 그리고 `대답에서 배운 방향`을 답변 280자 끝 단일 토큰에서 추출한 위치 비대칭 명시.
+    2. ⑤권 §6(`run_book5_fb1_writes.py`, `run_book5_fb1_lens_check.py`): 최종 `RMSNorm` 출력 대신 정규화 전 입력(`forward_pre_hook`)을 미분해 방사 방향 소거가 빠진 구현 버그(`1.7B` 2~4축 붕괴의 실제 원인 및 `Llama` 축 검사 미실행) 명시.
+    3. `nbview.py` / `README.md`: GitHub 웹 뷰어의 `<details>` 내부 Base64 이미지 제거 주의 및 Snowflake 목표를 위한 `(확장)` 절 필독 안내 추가.
