@@ -78,6 +78,9 @@ class Book:
 
             NotebookClient(nb, timeout=900, kernel_name="python3", record_timing=False, resources={"metadata": {"path": str(ROOT)}}).execute()
             nb.metadata["language_info"] = dict(name="python")
+        for c in nb.cells:                      # stderr holds download and rate-limit messages of the building machine, never a result
+            if c.cell_type == "code":
+                c.outputs = [o for o in c.outputs if o.get("name") != "stderr"]
         nbformat.validate(nb)
         nbformat.write(nb, self.path)
         print(f"wrote {self.path.name}: {len(nb.cells)} cells")
