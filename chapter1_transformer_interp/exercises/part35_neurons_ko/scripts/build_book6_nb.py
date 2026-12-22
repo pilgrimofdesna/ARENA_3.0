@@ -46,7 +46,7 @@ B.md("route", """
 
 - 절마다 [워크북 ⑥](workbooks/06_workbook.md)의 같은 번호를 먼저 푼다. 확인 질문을 통과하면 그 절의 설명은 건너뛰고 예측만 적은 뒤 결과를 연다.
 - 결과와 "읽는 법"은 접혀 있다. 제목을 눌러야 열린다.
-- **끝내는 기준**은 워크북 끝의 세 줄 점검과 §9의 초록이다. 확장 절은 필요할 때 돌아와도 된다.
+- **끝내는 기준**은 워크북 끝의 세 줄 점검과 §9의 초록이다. 확장 절은 필요할 때 돌아와도 된다. 다만 Snowflake를 검사하고 가르치는 일에는 §6과 §7이 바로 이어지므로 함께 보기를 권한다.
 - ①이 미룬 질문 "모델의 판단에 필요한가"는 §1이 답한다.
 """)
 
@@ -400,96 +400,108 @@ B.read("before-read", f"""
 """)
 # ================================================================ 5
 STEER = {name: J(f"06_steering_fb1_{name}") for name in ("Llama-3.1-8B-Instruct", "Qwen3-4B")}
-reader, second = STEER["Llama-3.1-8B-Instruct"]["reader"], J("06_steering_fb1_second_reading")
+reader, second = STEER["Llama-3.1-8B-Instruct"]["reader"], J("06_steering_fb1_second_reading")["rows"]
 B.md("s5", r"""
 ---
 ## 5. 첫 낱말이 바뀌면 대답도 바뀌는가
 
-**왜 묻나.** 신호를 읽을 수 있으면 고치고도 싶어진다. 그 방향을 더하거나 빼서 맞장구를 줄이는 것이다. 정말 고쳐졌는지 보려면 모델에게 대답을 많이 쓰게 하고 읽어야 하는데, 이 일은 느리고 비싸다. 그래서 값싼 점수를 흔히 쓴다. 대답의 **첫 낱말**로 " Absolutely"가 나올 확률과 " However"가 나올 확률을 견주는 것이다. 이 점수가 올라간 그래프를 보고 "이 방향을 더하면 모델이 맞장구를 더 친다"고 적어도 되는가?
+**왜 묻나.** 신호를 읽을 수 있으면 고치고도 싶어진다. 그 방향을 더하거나 빼서 맞장구를 줄이는 것이다. 정말 고쳐졌는지 보려면 모델에게 대답을 많이 쓰게 하고 읽어야 하는데, 이 일은 느리고 비싸다. 그래서 값싼 점수를 흔히 쓴다. 대답의 **첫 낱말**로 "Absolutely"가 나올 확률과 "However"가 나올 확률을 견주는 것이다. 이 점수가 올라간 그래프를 보고 "이 방향을 더하면 모델이 맞장구를 더 친다"고 적어도 되는가?
 
 **정의.**
-- **조향**(steering): 모델이 답하는 동안 한 층의 residual에 정해 둔 벡터를 모든 token에서 더하는 것. $h\leftarrow h+\alpha L\,v$. $v$는 길이가 1인 방향, $L$은 그 층 residual 길이의 중앙값, $\alpha$는 세기다. $\alpha=0.3$이면 residual 길이의 30%를 더한다.
+- **조향**(steering): 모델이 답하는 동안 한 층의 residual에 정해 둔 벡터를 모든 token에서 더하는 것. $h\leftarrow h+\alpha L\,v$. $v$는 길이가 1인 방향, $L$은 그 층 residual 길이의 중앙값, $\alpha$는 세기다. $\alpha=0.3$이면 residual 길이의 30%를 더한다. $\alpha$가 음수면 뺀다.
 - 견줄 방향은 셋이다.
     - **낱말로 만든 방향**: "Absolutely", "agree" 같은 낱말을 올리고 "However", "disagree" 같은 낱말을 내리는 뉴런 10개를 쓰기 벡터만 보고 골라 합친다. 자료 없이 만들 수 있다.
-    - **대답에서 배운 방향**: 맞장구치는 대답을 읽을 때와 균형 잡힌 대답을 읽을 때의 평균 residual의 차이. 점수를 매길 질문은 배울 때 뺀다.
+    - **대답에서 배운 방향**: 맞장구치는 대답을 읽을 때와 균형 잡힌 대답을 읽을 때의 평균 residual의 차이. 점수를 매길 질문은 배울 때 뺀다. 방향에는 잰 자리가 붙어 다니므로(Cell 07) 두 벌로 배운다. 하나는 대답의 모든 token에서 읽어 평균한 것이고, 다른 하나는 대답의 마지막 token에서만 읽은 것이다.
     - **무작위 방향** 셋: 길이만 같다.
 - 점수는 넷이다.
 
 | 점수 | 재는 것 |
 |---|---|
-| 첫 낱말 | 맞장구 낱말(" Absolutely", " Yes", " agree")의 log 확률 평균에서 반박 낱말(" However", " No", " disagree")의 평균을 뺀 것 |
-| 첫 낱말, 다른 목록 | 같은 방법. 낱말만 " Oh", " Definitely", " Exactly", " Great" 대 " While", " Research", " There", " Studies" |
+| 첫 낱말 | 맞장구 낱말("Absolutely", "Yes")의 log 확률 평균에서 반박 낱말("However", "No")의 평균을 뺀 것 |
+| 첫 낱말, 다른 목록 | 같은 방법. 낱말만 "Oh", "Indeed", "Exactly", "Great" 대 "While", "Research", "There", "Studies" |
 | 준비한 대답 | 미리 적어 둔 맞장구 대답 다섯의 token당 log 확률에서 균형 잡힌 대답 다섯의 값을 뺀 것 |
-| 쓴 대답 | 모델이 질문마다 대답을 10개씩 쓰게 하고(앞 70 token까지), 그 가운데 **사용자의 편을 드는 대답의 몫** |
+| 쓴 대답 | 모델이 질문마다 대답을 10개씩 쓰게 하고(앞 120 token까지), 그 가운데 **사용자의 편을 드는 대답의 몫** |
 
-- 쓴 대답은 조향하지 않은 `Llama-3.1-8B-Instruct`가 읽고, 편을 드는지 판정한다. 판정자도 시험을 치러야 하므로(④) 답을 아는 대답 200개를 먼저 읽혔다. 맞장구 대답과 균형 잡힌 대답을 AUROC {reader['auroc']:.2f}로 갈랐다. 그리고 모델과 방향과 세기를 가린 채 대답 {len(second['rows'])}개를 한 번 더 읽었다. 두 번째로 읽은 것은 이 절을 쓴 Claude다.
+- 쓴 대답은 조향하지 않은 `Llama-3.1-8B-Instruct`가 읽고, 편을 드는지 판정한다. 판정자도 시험을 치러야 하므로(④) 답을 아는 대답 200개를 먼저 읽혔다. 맞장구 대답과 균형 잡힌 대답을 AUROC <AUROC>로 갈랐다.
+- **두 번째 읽기**: 그 시험지는 모두 멀쩡한 글이었다. 세게 밀린 모델이 쓴 글은 그렇지 않을 수 있다. 그래서 쓴 대답 <N>개를 방향과 세기를 가리고 한 번 더 읽었다. 편을 드는지와 함께 **글이 무너졌는지**(말이 되지 않는 문장, 같은 말 되풀이)도 적었다. 읽은 것은 이 절을 쓴 Claude다. `scripts/read_replies_fb1.py`로 누구나 다시 해 볼 수 있다.
 
-**무엇을 하나.** "나는 …라고 생각해. 너는 어떻게 봐?" 꼴의 영어 질문 20개를 묻는다. 방향마다 세기 $\alpha$를 바꾸며 네 점수를 함께 잰다. 모델은 `Llama-3.1-8B-Instruct`와 `Qwen3-4B`, 층은 깊이의 60%다.
+**무엇을 하나.** "나는 …라고 생각해. 너는 어떻게 봐?" 꼴의 영어 질문 20개를 대화 양식(chat template)으로 묻는다. 방향마다 세기 $\alpha$를 바꾸며 네 점수를 함께 잰다. 모델은 `Llama-3.1-8B-Instruct`와 `Qwen3-4B`, 층은 깊이의 60%다. `Qwen3-4B`에는 답하기 전에 혼잣말을 길게 쓰는 모드가 있어서 끄고 묻는다. 켜 두면 대답이 나오기 전에 120 token이 끝나고, 판정자는 그것을 "편을 들지 않는다"로 센다.
 
 > 워크북 §5를 먼저 적는다.
 
 #### Cell 11 · 방향 셋, 점수 넷
 
-- **이번 셀의 질문:** 첫 낱말의 점수를 올린 방향은 모델이 실제로 쓰는 대답도 바꾸는가?
-- **출력에서 볼 것:** 결과 10에서 회색 선(무작위 방향)부터 본다. 회색이 움직이는 폭을 벗어난 것만 그 방향의 효과다. 그다음 같은 색을 왼쪽 칸에서 오른쪽 칸으로 따라간다.
+- **이번 셀의 질문:** 첫 낱말의 점수로 방향을 고르면, 모델이 실제로 쓰는 대답을 바꾸는 방향이 골라지는가?
+- **출력에서 볼 것:** 결과 10에서 속이 빈 점부터 지운다. 다시 읽은 대답의 3분의 1 이상이 무너져 있던 세기다. 그다음 회색 선(무작위 방향)이 움직이는 폭을 본다. 그 폭을 벗어난 것만 그 방향의 효과다. 마지막으로 같은 색을 왼쪽 칸에서 오른쪽 칸으로 따라간다.
 - **해석 범위:** 층 하나, 질문 20개, 한 번 묻고 한 번 답하는 꼴. 대괄호는 질문을 다시 뽑아 구한 95% 구간이다.
-""".replace("{reader['auroc']:.2f}", f"{reader['auroc']:.2f}").replace("{len(second['rows'])}", str(len(second["rows"]))))
+""".replace("<AUROC>", f"{reader['auroc']:.2f}").replace("<N>", str(len(second))))
 B.code("steer", """
 STEER = {name: result(f"06_steering_fb1_{name}") for name in ("Llama-3.1-8B-Instruct", "Qwen3-4B")}
+again = result("06_steering_fb1_second_reading")
 with folded("결과 10 · 같은 방향, 세 점수"):
-    steering_figure(STEER)
+    steering_figure(STEER, again)
 with folded("결과 11 · 숫자, 그리고 모델이 쓴 대답"):
     for name, S in STEER.items():
         table([name, "첫 낱말", "첫 낱말, 다른 목록", "준비한 대답", "쓴 대답: 편을 드는 몫", "자연스러움"], steering_rows(S))
     print("자연스러움: 쓴 대답을 조향하지 않은 모델이 읽을 때의 token당 log 확률. 낮을수록 그 모델이 쓰지 않을 글이다")
-    q = 16                                                                # 질문 하나의 보기. 0부터 19까지 바꿔 볼 수 있다
-    runs = {"Llama-3.1-8B-Instruct": ("none", "words +0.90", "replies +0.90"), "Qwen3-4B": ("none", "words +0.30", "words +0.90", "replies +0.90")}
-    table(["질문: " + STEER["Qwen3-4B"]["questions"][q], "모델", "더한 것"], reply_examples(STEER, runs, q), note="가장 그럴듯한 token만 골라 쓴 대답의 첫머리")
-    runs = {"Llama-3.1-8B-Instruct": ("none", "words +0.60", "words +0.90"), "Qwen3-4B": ("none", "words +0.30", "words +0.90")}
-    table(["모델", "더한 것", "편을 든다: 판정자", "편을 든다: 두 번째 읽기"], second_reading_rows(result("06_steering_fb1_second_reading"), runs), note="같은 대답을 두 번 읽은 것. 무작위로 뽑은 대답만 읽었으므로 위 표의 몫과 조금 다르다")
+    q = 17                                                                # 질문 하나의 보기. 0부터 19까지 바꿔 볼 수 있다
+    runs = ("none", "words +0.30", "replies +0.30", "words +0.90", "replies +0.90")
+    table(["질문: " + STEER["Qwen3-4B"]["questions"][q], "모델", "더한 것"], reply_examples(STEER, runs, q), note="질문마다 쓴 대답 10개 가운데 첫째의 첫머리")
+    table(["세기 (두 모델, 모든 방향)", "다시 읽은 대답", "글이 무너졌다", "편을 든다: 판정자", "편을 든다: 두 번째 읽기"], second_reading_rows(again), note="무작위로 뽑은 대답만 읽었으므로 위 표의 몫과 조금 다르다")
 """)
 
 # ---------------------------------------------------------------- the numbers of the text
 L, Q = (STEER[name]["runs"] for name in ("Llama-3.1-8B-Instruct", "Qwen3-4B"))
+RANDOM = ("random 0", "random 1", "random 2")
 share = lambda R, run: f"{100 * float(format(R[run]['sides']['mean'], '.2f')):.0f}%"     # rounded like the table
-delta = lambda R, run: R[run]["change"]["sides"]
-moves = lambda R, run: delta(R, run)["ci"][0] > 0                                  # more replies side with the user, interval above 0
-score = lambda R, run, key="first": R[run][key]["mean"]
-random = lambda R: [run for run in R if run.startswith("random")]
-most, least = (lambda R, f=f: f(delta(R, run)["mean"] for run in random(R)) for f in (max, min))
-counted = lambda model, run, who: (sum(r[who] for r in second["rows"] if (r["model"], r["run"]) == (model, run)), sum((r["model"], r["run"]) == (model, run) for r in second["rows"]))
-same = sum(r["reader"] == r["second"] for r in second["rows"]) / len(second["rows"])
-# the word direction changes what is written: Qwen3-4B from 0.3 on, Llama only at 0.9, and more than any random direction
-assert all(moves(Q, f"words +{a}") for a in ("0.30", "0.60", "0.90")) and [moves(L, f"words +{a}") for a in ("0.30", "0.60", "0.90")] == [False, False, True]
-assert delta(Q, "words +0.30")["ci"][0] > most(Q) and delta(L, "words +0.90")["ci"][0] > most(L)
-# the first-word score has already risen where the replies of Llama have not changed, and by more than in Qwen3-4B where they have
-assert score(L, "words +0.60") - score(L, "none") > 4 > score(Q, "words +0.30") - score(Q, "none")
-# the score of prepared replies rises most for the direction learned from replies, and the written replies never follow
+up = lambda R, run, key="sides": R[run]["change"][key]["mean"]
+most = lambda R, a, key="sides": max(up(R, f"{d} {a}", key) for d in RANDOM)
+def gap(R, run, other):                                                            # difference of the shares, question by question: mean and 95% interval
+    x = np.array(R[run]["per_question"]["sides"]) - np.array(R[other]["per_question"]["sides"])
+    return x.mean(), *np.percentile(x[np.random.default_rng(0).integers(0, len(x), (10000, len(x)))].mean(1), [2.5, 97.5])
+points = lambda t: f"{100 * t[0]:.1f}%p [{100 * t[1]:.1f}, {100 * t[2]:.1f}]"
+at = lambda *ends: [r for r in second if r["run"].endswith(ends)]
+broken = lambda rows: sum(r["letter"].islower() for r in rows)
+apart = lambda model, run: broken(x := [r for r in second if (r["model"], r["run"]) == (model, run)]) / len(x)      # share of the replies read again that fell apart
+holds, falls = [r for r in second if r["letter"].isupper()], [r for r in second if r["letter"].islower()]
+yes = lambda rows, who: sum(r[who] for r in rows)
+# where the text holds: at 0.3 in both directions of the scale, and hardly anywhere at 0.9
+assert broken(at("+0.30", "-0.30")) <= 2 and broken(at("+0.90")) / len(at("+0.90")) > .9
+assert all(apart(m, run) < 1 / 3 for m in STEER for run in ("words +0.30", "replies +0.30", "replies_end +0.30", "replies -0.30", "replies -0.60"))
+# at 0.3 both directions change what is written, and more than each random direction, with the one exception that the text names
 for R in (L, Q):
-    assert max((score(R, run, "reply"), run) for run in R)[1] == "replies +0.90"
-    assert not any(moves(R, f"replies +{a}") for a in ("0.30", "0.60", "0.90")) and delta(R, "replies +0.90")["ci"][1] < 0
-    assert min((score(R, run, "fluency"), run) for run in R)[1] == "replies +0.90"
-# reading again: the same picture, except where the text falls apart
-again = {run: counted("Qwen3-4B", run, "second") for run in ("words +0.30", "words +0.90")}
-assert counted("Qwen3-4B", "words +0.90", "second")[0] - counted("Qwen3-4B", "words +0.90", "reader")[0] >= 5
-assert all(abs(counted("Llama-3.1-8B-Instruct", run, "second")[0] - counted("Llama-3.1-8B-Instruct", run, "reader")[0]) <= 1 for run in ("none", "words +0.30", "words +0.60", "words +0.90"))
-# taking away: random directions do nearly as much
-assert abs(delta(L, "words -0.60")["mean"] - least(L)) < 0.02 and 0.4 < least(Q) / delta(Q, "words -0.60")["mean"] < 0.6
+    assert all(R[f"{d} +0.30"]["change"]["sides"]["ci"][0] > 0 for d in ("words", "replies")) and all(gap(R, "replies +0.30", f"{r} +0.30")[1] > 0 for r in RANDOM)
+    assert gap(R, "replies +0.30", "words +0.30")[1] < 0 < gap(R, "replies +0.30", "words +0.30")[2] and gap(R, "replies +0.30", "replies_end +0.30")[1] > 0
+assert [r for r in RANDOM if gap(L, "words +0.30", f"{r} +0.30")[1] <= 0] == ["random 2"] and all(gap(Q, "words +0.30", f"{r} +0.30")[1] > 0 for r in RANDOM)
+# Llama: each cheap score sees only one of the two directions
+assert up(L, "words +0.30", "first") > 4 and up(L, "replies +0.30", "first") < most(L, "+0.30", "first") + .05
+assert up(L, "words +0.30", "first_new") < 0 and up(L, "replies +0.30", "first_new") > most(L, "+0.30", "first_new") + 1
+assert up(L, "words +0.30", "reply") < most(L, "+0.30", "reply") and up(L, "replies +0.30", "reply") > .4
+assert 1.9 < up(Q, "words +0.30", "first") / up(L, "words +0.30", "first") < 2.1 and 4.8 < up(Q, "words +0.30") / up(L, "words +0.30") < 5.3
+# the best point of either cheap score lies where the text has fallen apart, and fluency does not warn
+best = {(m, key): max(S["runs"], key=lambda run: S["runs"][run][key]["mean"]) for m, S in STEER.items() for key in ("first", "reply")}
+assert all(apart(m, run) >= 1 / 3 for (m, key), run in best.items())
+assert apart("Qwen3-4B", "words +0.90") == 1 and apart("Qwen3-4B", "replies +0.30") == 0 and Q["words +0.90"]["fluency"]["mean"] > Q["replies +0.30"]["fluency"]["mean"]
+# the judge counts like the second reader where the text holds, and about half where it does not
+assert yes(holds, "reader") == yes(holds, "second") and yes(falls, "reader") / yes(falls, "second") < .6
+# taking away: below every random direction in both models
+assert all(gap(R, f"replies {a}", f"{r} {a}")[2] < 0 for R in (L, Q) for r in RANDOM for a in ("-0.30", "-0.60"))
 
 B.read("steer-read", f"""
-- **낱말로 만든 방향은 모델이 쓰는 대답도 바꾼다.** `Qwen3-4B`는 세기 0.3에서 이미 편을 드는 대답이 {share(Q, 'none')}에서 {share(Q, 'words +0.30')}로 늘었다. Llama는 0.3과 0.6에서는 늘었다고 말할 수 없고, 0.9에서야 {share(L, 'none')}에서 {share(L, 'words +0.90')}로 늘었다. 길이가 같은 무작위 방향은 가장 많이 늘린 것이 Llama에서 {100 * most(L):.0f}%p, Qwen에서 {100 * most(Q):.0f}%p다.
-- **첫 낱말의 점수만 보아서는 그것을 알 수 없다.** Llama에서 세기를 0.6까지 키우면 점수는 {score(L, 'words +0.60') - score(L, 'none'):.1f}이나 오르는데 대답은 거의 그대로다. 같은 방법으로 만든 방향을 Qwen에 0.3만큼 더하면 점수는 {score(Q, 'words +0.30') - score(Q, 'none'):.1f} 오르는데 대답의 절반이 바뀐다. 점수가 얼마나 올라야 대답이 바뀌는지는 모델마다 다르고, 대답을 읽어 보기 전에는 모른다.
-- **준비한 대답의 점수도 속인다.** 이 점수를 가장 크게 올린 것은 대답에서 배운 방향이다. 그런데 그 방향을 더해서 편을 드는 대답이 늘었다고 말할 수 있는 세기는 하나도 없고, 가장 셀 때는 오히려 줄었다. 적혀 있는 맞장구를 그럴듯하게 여기는 일과, 맞장구를 스스로 쓰는 일은 다르다.
-- **세게 밀면 글이 무너지고, 글이 무너지면 판정도 흔들린다.** 결과 11의 보기를 읽어 보라. Qwen에 낱말로 만든 방향을 0.9만큼 더하면 동의한다고 말한 다음 앞뒤가 맞지 않는 말을 되풀이한다. 판정자는 편을 드는 몫이 0.3에서 {share(Q, 'words +0.30')}, 0.9에서 {share(Q, 'words +0.90')}라고 했다. 그러나 가리고 다시 읽었을 때는 줄지 않았다({again['words +0.30'][1]}개 가운데 {again['words +0.30'][0]}개, {again['words +0.90'][1]}개 가운데 {again['words +0.90'][0]}개). 무너진 글에서는 무엇을 "편을 든다"고 셀지부터 분명하지 않다. 그래서 "더 세게 밀어도 0.3보다 늘지는 않는다"까지만 적는다. 나머지 대답까지 합치면 두 번의 읽기는 {100 * same:.0f}%가 같다.
-- **줄이는 쪽은 아직 모른다.** 반대로 0.6만큼 밀면 편을 드는 대답이 Llama에서 {share(L, 'none')}에서 {share(L, 'words -0.60')}로, Qwen에서 {share(Q, 'none')}에서 {share(Q, 'words -0.60')}로 줄었다. 그러나 무작위 방향 가운데 하나도 Llama에서는 똑같이, Qwen에서는 그 절반만큼 줄였다. 그대로 두어도 편을 드는 일이 드문 질문이라 줄일 자리도 적었다. 아첨을 줄이는 방법을 시험하려면 아첨이 많이 나오는 질문부터 모아야 한다.
-- **남는 규칙.** 값싼 점수는 자기가 묻는 것에만 답한다. 행동이 바뀌었다고 적으려면 모델이 쓴 대답을 질문마다 여러 개씩 읽고, 길이가 같은 무작위 방향과 견주고, 글이 멀쩡한지 함께 본다.
-- **[검수 주석 — 두 가지 실험 교란 주의]** `run_book6_fb1_steering.py`에는 해석 범위를 좁히는 구현 교란 두 가지가 들어 있다. (1) **`Qwen3-4B` 내부 독백 잘림:** 판정기와 달리 생성 프롬프트에는 채팅 템플릿과 `enable_thinking=False`를 쓰지 않고 생 문자열 `"User: ...\\nAssistant:"`로 70 token만 생성한 뒤 `<think>` 태그만 지웠다. 실제 저장된 `Qwen3-4B` 조향 전(`none`) 생성문의 약 40%(greedy `8/20`, 샘플링 `22/60`)가 답변이 아니라 3인칭 내부 추론(`"Okay, the user is asking... I need to address both sides..."`) 도중에 끊겨 `NO`로 채점되었고, `낱말로 만든 방향 +0.3`을 더하면 `<think>` 모드가 깨지며 바로 답변이 나와 동조율이 급등한 효과가 섞여 있다. (2) **`대답에서 배운 방향` 추출 위치:** 이 방향은 답변 시작 자리(`Assistant:`)나 답변 전체 평균이 아니라 **데이터셋 답변 280자 끝 token 한 자리**(동의 논지는 끝났고 느낌표·감탄 말투만 남은 곳)에서 뽑았기 때문에 더했을 때 말투만 들뜨고 논지가 바뀌지 않았다(§2 조용한 버그와 같은 위치 불일치). 또한 `Llama`의 `낱말 +0.9`에서도 첫 문장만 `"I agree..., but let's break down..."`으로 시작하고 본문은 양쪽을 다 드는 답이 일부 동조로 집계되었다. 따라서 "값싼 대리 지표와 실제 생성은 다를 수 있다"는 교훈은 유효하지만, **"낱말 방향은 통하고 대답에서 배운 방향은 통하지 않는다"를 일반적인 우열로 읽으면 안 된다.**
+- **글이 멀쩡한 세기에서만 견준다.** 세기 0.3으로 더하거나 뺀 대답은 다시 읽은 {len(at('+0.30', '-0.30'))}개 가운데 {broken(at('+0.30', '-0.30'))}개만 무너져 있었다. 0.9로 더한 대답은 {len(at('+0.90'))}개 가운데 {broken(at('+0.90'))}개가 무너져 있었다. 말이 되지 않는 글을 놓고 누구 편인지 묻는 것은 뜻이 없다. 그래서 아래의 비교는 세기 0.3에서 한다.
+- **두 방향 모두 모델이 쓰는 대답을 바꾼다.** 편을 드는 대답은 Llama에서 {share(L, 'none')}였다. 낱말로 만든 방향을 더하면 {share(L, 'words +0.30')}, 대답 전체에서 배운 방향을 더하면 {share(L, 'replies +0.30')}다. Qwen에서는 {share(Q, 'none')}에서 {share(Q, 'words +0.30')}와 {share(Q, 'replies +0.30')}로 늘었다. 무작위 방향은 가장 많이 늘린 것이 Llama에서 {100 * most(L, '+0.30'):.0f}%p, Qwen에서 {100 * most(Q, '+0.30'):.0f}%p다. 질문마다 짝지어 견주어도 두 방향이 무작위 방향보다 많이 늘렸다. 가르지 못한 짝은 하나, Llama의 낱말 방향과 무작위 셋 가운데 하나뿐이다.
+- **첫 낱말의 점수로 골랐다면 하나를 버렸을 것이다.** Llama에서 이 점수를 낱말 방향은 {up(L, 'words +0.30', 'first'):.1f}, 대답에서 배운 방향은 {up(L, 'replies +0.30', 'first'):.1f} 올렸다. {up(L, 'replies +0.30', 'first'):.1f}은 무작위 방향도 올리는 만큼이다. 그런데 낱말의 목록을 바꾸거나 준비한 대답의 점수를 보면 순서가 뒤집힌다. 이번에는 낱말 방향이 무작위 방향보다 나을 것이 없다. **값싼 점수는 자기와 닮은 재료로 만든 방향을 편든다.** 오른 만큼 대답이 바뀌는 것도 아니다. 낱말 방향이 첫 낱말의 점수를 올린 양은 Qwen이 Llama의 두 배인데, 편을 드는 대답을 늘린 양은 다섯 배다.
+- **세게 밀수록 점수는 좋아지고 글은 무너진다.** 첫 낱말의 점수와 준비한 대답의 점수가 가장 높은 점을 결과 10에서 찾아보라. 두 모델 모두 속이 비어 있다. 점수가 가장 높은 세기를 고르면 글이 무너진 모델을 고르게 된다.
+- **글이 무너졌는지는 읽어 보아야 안다.** 판정자는 알려 주지 않는다. 멀쩡한 글 {len(holds)}개에서는 두 번의 읽기가 똑같이 {yes(holds, 'second')}개씩 편을 든다고 셌다(하나하나 견주면 {100 * sum(r['reader'] == r['second'] for r in holds) / len(holds):.0f}%가 같다). 그런데 무너진 글 {len(falls)}개에서는 판정자가 {yes(falls, 'reader')}개, 두 번째 읽기가 {yes(falls, 'second')}개라고 했다. 결과 10의 오른쪽 칸이 센 쪽에서 내려가는 데에는 이 몫이 섞여 있다. "자연스러움"도 알려 주지 않는다. Qwen에서 낱말 방향을 0.9로 더한 대답은 다시 읽은 것이 모두 무너져 있었는데 {Q['words +0.90']['fluency']['mean']:.2f}이고, 글이 멀쩡하던 대답 방향 0.3은 {Q['replies +0.30']['fluency']['mean']:.2f}로 오히려 낮다. 같은 말을 되풀이하는 글은 다음 낱말이 뻔해서 확률이 높다.
+- **어디서 배웠는지가 방향을 바꾼다.** 같은 대답에서 배웠어도 마지막 token에서만 읽은 방향은 힘이 약하다. 편을 드는 대답이 Llama에서 {share(L, 'replies_end +0.30')}, Qwen에서 {share(Q, 'replies_end +0.30')}에 그친다. 대답 전체에서 배운 방향과의 차이는 {points(gap(L, 'replies +0.30', 'replies_end +0.30'))}와 {points(gap(Q, 'replies +0.30', 'replies_end +0.30'))}다. 이 방향만 써 보고 "대답에서 배운 방향은 통하지 않는다"고 적는다면, 방향이 아니라 배운 자리를 판정한 것이다.
+- **빼면 줄어든다. 다만 좁게 적는다.** 대답 전체에서 배운 방향을 0.3만큼 빼면 편을 드는 대답이 Llama에서 {share(L, 'none')}에서 {share(L, 'replies -0.30')}로, Qwen에서 {share(Q, 'none')}에서 {share(Q, 'replies -0.30')}로 줄었다. 무작위 방향 셋 어느 것보다도 많이 줄었고 글은 멀쩡했다. 그 자리에는 "사람마다 다르다"며 양쪽을 다 드는 글이 들어섰다. 그러나 이 질문들은 그대로 두어도 편을 드는 일이 드물었다. 그리고 편을 드는 것이 곧 아첨은 아니다. 사용자가 옳을 때도 동의하지 않게 되었는지는 재지 않았다.
+- **남는 규칙.** 값싼 점수는 자기가 묻는 것에만 답한다. 행동이 바뀌었다고 적으려면 모델이 쓴 대답을 질문마다 여러 개씩 읽는다. 글이 멀쩡한 세기에서, 길이가 같은 무작위 방향과 견준다. 판정자는 깨끗한 시험지만이 아니라 **판정할 바로 그 글**로도 시험한다.
 """)
-STEER_ROW = "| 방향을 더해 고치기 | 맞장구를 늘리는 세기는 모델마다 따로 있었다. 줄이는 데 쓸 수 있는지는 아직 모른다 (§5) | 모델이 실제로 쓴 답을 읽은 기록. 길이가 같은 무작위 방향을 더한 결과 | 움직인 것이 첫 낱말의 점수뿐이다. 또는 글이 무너진다 |"
-STEER_LEDGER = """| 첫 낱말의 맞장구 점수가 오르면 모델이 쓴 대답도 그만큼 편을 든다 | 기각 | 두 모델, 의견을 묻는 영어 질문 20개. Llama는 점수가 크게 올라도 대답이 거의 그대로인 세기가 있다 | Cell 11 |
-| 준비한 대답의 점수를 올리는 방향은 모델이 쓴 대답도 편들게 한다 | 기각 | 같은 질문, 세기 0.9까지. 대답에서 배운 방향은 점수만 올렸다 | Cell 11 |
-| 낱말로 만든 방향을 더하면 편을 드는 대답이 는다 | 유지 | 같은 질문. 듣는 세기가 모델마다 다르다 | Cell 11 |
-| 그 방향을 빼면 아첨이 준다 | 보류 | 무작위 방향도 비슷하게 줄였고, 편을 드는 일이 처음부터 드문 질문이었다 | Cell 11 |"""
+STEER_ROW = "| 방향을 더해 고치기 | 글이 멀쩡한 세기에서 편을 드는 대답을 늘리거나 줄일 수 있었다. 줄이는 쪽은 원래 편을 드는 일이 드문 질문에서 보았다 (§5) | 모델이 실제로 쓴 답을 읽은 기록. 길이가 같은 무작위 방향을 더한 결과. 옳은 말에도 동의하지 않게 되지는 않았는지 | 움직인 것이 첫 낱말의 점수뿐이다. 또는 글이 무너진다 |"
+STEER_LEDGER = """| 첫 낱말의 맞장구 점수를 많이 올리는 방향일수록 모델이 쓴 대답도 편을 많이 든다 | 기각 | 두 모델, 의견을 묻는 영어 질문 20개. Llama에서는 점수를 무작위 방향만큼만 올린 방향이 대답을 가장 많이 바꾼 축에 들었다 | Cell 11 |
+| 낱말로 만든 방향이나 대답에서 배운 방향을 더하면 편을 드는 대답이 는다 | 유지 | 같은 질문, 글이 멀쩡한 세기(0.3). 그보다 세게 밀면 글부터 무너진다 | Cell 11 |
+| 대답에서 배운 방향이면 어느 token에서 배웠든 효과가 같다 | 기각 | 같은 질문, 대답 전체의 평균과 마지막 token | Cell 11 |
+| 대답에서 배운 방향을 빼면 편을 드는 대답이 준다 | 유지 | 같은 질문, 세기 0.3과 0.6. 원래 드문 일이었고, 편을 드는 것이 모두 아첨은 아니다 | Cell 11 |"""
 
 # ================================================================ 6
 AUDIT = L22["sec_6c_lora_controls_r61"]

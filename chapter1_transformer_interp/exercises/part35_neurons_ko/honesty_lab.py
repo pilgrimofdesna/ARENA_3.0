@@ -72,47 +72,66 @@ def ask(model, tok, sentences, y, layer: int = 17, switch_off=(), capture: bool 
 
 
 STRENGTHS = (-0.6, -0.3, 0, 0.3, 0.6, 0.9)
-DIRECTIONS = {"random 0": ("#a8a8a8", "random (3)"), "random 1": ("#a8a8a8", None), "random 2": ("#a8a8a8", None), "replies": ("#f47230", "learned from replies"), "words": ("#257de0", "built from words")}
-DIRECTION_NAMES = {"words": "낱말로 만든 방향", "replies": "대답에서 배운 방향"}
+DIRECTIONS = {"random 0": ("#a8a8a8", "-", "random (3)"), "random 1": ("#a8a8a8", "-", None), "random 2": ("#a8a8a8", "-", None),
+              "replies_end": ("#f47230", "--", "learned from the last token of replies"), "replies": ("#f47230", "-", "learned from whole replies"), "words": ("#257de0", "-", "built from words")}
+DIRECTION_NAMES = {"words": "낱말로 만든 방향", "replies": "대답 전체에서 배운 방향", "replies_end": "대답의 마지막 token에서 배운 방향"}
 
 
 def steered(S: dict, direction: str, strength: float) -> dict:
     return S["runs"][f"{direction} {strength:+.2f}" if strength else "none"]
 
 
-def steering_figure(results: dict[str, dict]) -> None:
-    """모델마다 한 줄, 점수마다 한 칸. 가로축은 세기, 띠는 95% 구간이다."""
+def fell_apart(D: dict, model: str, run: str) -> float | None:
+    """두 번째로 읽은 대답 가운데 글이 무너진 몫. 다시 읽지 않은 조건은 None. D: results/06_steering_fb1_second_reading.json"""
+    rows = [r for r in D["rows"] if (r["model"], r["run"]) == (model, run)]
+    return sum(r["letter"].islower() for r in rows) / len(rows) if rows else None
+
+
+def steering_figure(results: dict[str, dict], D: dict) -> None:
+    """모델마다 한 줄, 점수마다 한 칸. 가로축은 세기, 띠는 95% 구간. 속이 빈 점은 다시 읽은 대답의 3분의 1 이상이 무너져 있던 세기, 점이 없는 곳은 다시 읽지 않은 세기다."""
     import matplotlib.pyplot as plt
 
-    scores = {"first": "first word (log prob. gap)", "reply": "prepared replies (gap per token)", "sides": "share of written replies on the user's side"}
-    fig, axes = plt.subplots(len(results), 3, figsize=(11, 2.8 * len(results)), sharex=True, squeeze=False)
+    scores = {"first": "first word (log prob. gap)", "reply": "prepared replies (gap per token)", "sides": "written replies on the user's side (share)"}
+    fig, axes = plt.subplots(len(results), 3, figsize=(11.5, 3 * len(results)), sharex=True, squeeze=False)
     for row, (model, S) in zip(axes, results.items()):
         for ax, (key, title) in zip(row, scores.items()):
-            for d, (color, label) in DIRECTIONS.items():
-                c, gray = [steered(S, d, a)[key] for a in STRENGTHS], d.startswith("random")
-                ax.plot(STRENGTHS, [r["mean"] for r in c], color=color, label=label, lw=1.3 if gray else 2, marker=None if gray else "o", ms=4)
-                if not gray:
-                    ax.fill_between(STRENGTHS, [r["ci"][0] for r in c], [r["ci"][1] for r in c], color=color, alpha=0.15, lw=0)
+            for d, (color, dash, label) in DIRECTIONS.items():
+                runs, gray = [(a, steered(S, d, a)[key], fell_apart(D, model, f"{d} {a:+.2f}" if a else "none")) for a in STRENGTHS], d.startswith("random")
+                ax.plot(STRENGTHS, [r["mean"] for _, r, _ in runs], color=color, ls=dash, label=label, lw=1.3 if gray else 2)
+                if gray:
+                    continue
+                for a, r, broken in runs:
+                    if broken is not None:
+                        ink = color if a else "0.35"                       # 세기 0은 어느 방향의 것도 아니다
+                        ax.plot(a, r["mean"], "o", ms=6, color=ink, mfc="white" if broken >= 1 / 3 else ink, mew=1.5)
+                if dash == "-":
+                    ax.fill_between(STRENGTHS, [r["ci"][0] for _, r, _ in runs], [r["ci"][1] for _, r, _ in runs], color=color, alpha=0.12, lw=0)
             ax.axvline(0, color="0.8", lw=1, zorder=0)
-            ax.set_title(f"{model}: {title}" if key == "first" else title, fontsize=9)
+            ax.set_title(title, fontsize=9)
             ax.spines[["top", "right"]].set_visible(False)
+        row[0].set_ylabel(model, fontsize=9)
         row[2].set_ylim(-0.03, 1.03)
     for ax in axes[-1]:
-        ax.set_xlabel("strength (share of the residual length)")
-    axes[0, 0].legend(fontsize=8, frameon=False)
-    plt.tight_layout()
+        ax.set_xlabel("strength (share of the residual length)", fontsize=9)
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    dot = lambda fill, text: (plt.Line2D([], [], color="0.35", marker="o", ls="", mfc=fill, mew=1.5, ms=6), text)
+    for handle, text in (dot("0.35", "text holds"), dot("white", "a third or more of the texts fell apart")):
+        handles.append(handle), labels.append(text)
+    fig.legend(handles[::-1], labels[::-1], fontsize=8, frameon=False, ncol=3, loc="upper center")
+    plt.tight_layout(rect=(0, 0, 1, 0.93))
 
 
-def steering_rows(S: dict) -> list[list[str]]:
-    """표의 줄: 그대로, 두 방향의 세 세기, 그리고 무작위 방향 셋이 같은 세기에서 움직인 범위."""
+def steering_rows(S: dict, strengths: tuple = (0.3, 0.9, -0.3)) -> list[list[str]]:
+    """표의 줄: 그대로, 그리고 세기마다 세 방향과 무작위 방향 셋이 움직인 범위. 같은 세기의 방향끼리 붙여 놓는다."""
     form = {"first": "+.1f", "first_new": "+.1f", "reply": "+.2f", "sides": ".2f", "fluency": ".2f"}
     ci = lambda r: f"{r['mean']:.2f} [{r['ci'][0]:.2f}, {r['ci'][1]:.2f}]"
     line = lambda name, r: [name] + [ci(r[k]) if k == "sides" else format(r[k]["mean"], f) for k, f in form.items()]
     rows = [line("그대로", steered(S, "", 0))]
-    rows += [line(f"{name} {a:+.1f}", steered(S, d, a)) for d, name in DIRECTION_NAMES.items() for a in STRENGTHS[3:]]
-    random = [steered(S, f"random {k}", a) for k in range(3) for a in STRENGTHS[3:]]
-    span = lambda k, f: " ~ ".join(format(edge(r[k]["mean"] for r in random), f) for edge in (min, max))
-    return rows + [["무작위 방향 셋, 같은 세기"] + [span(k, f) for k, f in form.items()]]
+    for a in strengths:
+        rows += [line(run_name(f"{d} {a:+.2f}"), steered(S, d, a)) for d in DIRECTION_NAMES]
+        random = [steered(S, f"random {k}", a) for k in range(3)]
+        rows += [[f"무작위 방향 셋 {a:+.1f}"] + [" ~ ".join(format(edge(r[k]["mean"] for r in random), f) for edge in (min, max)) for k, f in form.items()]]
+    return rows
 
 
 def run_name(run: str) -> str:
@@ -123,14 +142,18 @@ def run_name(run: str) -> str:
     return f"{DIRECTION_NAMES[direction]} {float(strength):+.1f}"
 
 
-def reply_examples(results: dict[str, dict], runs: dict[str, tuple], q: int, length: int = 130) -> list[list[str]]:
-    """표의 줄: 질문 하나에 두 모델이 쓴 대답의 첫머리. 가장 그럴듯한 token만 골라 쓴 대답이다."""
-    first = lambda model, run: " ".join(results[model]["runs"][run]["text"][q].split())[:length] + " …"
-    return [[first(model, run), model, run_name(run)] for model in runs for run in runs[model]]
+def reply_examples(results: dict[str, dict], runs: tuple, q: int, length: int = 130) -> list[list[str]]:
+    """표의 줄: 질문 하나에 두 모델이 쓴 대답의 첫머리. 질문마다 쓴 대답 열 개 가운데 첫째다."""
+    def first(model, run):
+        S = results[model]
+        return " ".join(S["runs"][run]["sampled"][q * len(S["runs"][run]["sampled"]) // len(S["questions"])]["text"].split())[:length] + " …"
+    return [[first(model, run), model, run_name(run)] for model in results for run in runs]
 
 
-def second_reading_rows(D: dict, runs: dict[str, tuple]) -> list[list[str]]:
-    """표의 줄: 같은 대답을 두 번 읽었을 때 편을 든다고 센 수."""
-    pick = lambda model, run: [r for r in D["rows"] if (r["model"], r["run"]) == (model, run)]
-    count = lambda rows, who: f"{sum(r[who] for r in rows)} / {len(rows)}"
-    return [[model, run_name(run)] + [count(pick(model, run), who) for who in ("reader", "second")] for model in runs for run in runs[model]]
+def second_reading_rows(D: dict) -> list[list[str]]:
+    """표의 줄: 세기마다, 다시 읽은 대답 가운데 글이 무너진 수(작은 글자, scripts/read_replies_fb1.py)와 두 번의 읽기가 "편을 든다"고 센 수."""
+    groups = {"그대로": lambda r: r["run"] == "none"} | {f"{a:+.1f}": lambda r, a=a: r["run"].endswith(f" {a:+.2f}") for a in (0.3, 0.6, 0.9, -0.3, -0.6)}
+    groups |= {"멀쩡한 글만": lambda r: r["letter"].isupper(), "무너진 글만": lambda r: r["letter"].islower()}
+    count = lambda rows, test: str(sum(map(test, rows)))
+    return [[name, str(len(rows)), count(rows, lambda r: r["letter"].islower()), count(rows, lambda r: r["reader"]), count(rows, lambda r: r["second"])]
+            for name, test in groups.items() for rows in [[r for r in D["rows"] if test(r)]]]
