@@ -10,7 +10,7 @@
 
 Nothing was deleted from the history. The commands assume you are on `feedback-neurons-v2.2`, in the root of the repository.
 
-**Everything.** `neurons-v2` was not touched, so `git switch neurons-v2` is enough. To take this branch itself back to v2.2.1 without rewriting its history:
+**Everything.** `neurons-v2` was not touched, so `git switch neurons-v2` is enough. (If git answers that the branch is in use by another worktree, open the folder it names instead.) To take this branch itself back to v2.2.1 without rewriting its history:
 
 ```bash
 git revert --no-edit 8804c86..HEAD
