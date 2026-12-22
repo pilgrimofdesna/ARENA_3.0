@@ -43,7 +43,7 @@ def jacobian(model, chunk, layer_ids, batch: int) -> tuple[dict, dict, dict]:
         return f
 
     handles = [model.model.layers[l].register_forward_hook(keep(l)) for l in layer_ids]
-    # [검수 주석 - Gemini Carbon] Qwen3-1.7B 축 붕괴의 실제 원인: RMSNorm 출력 대신 pre-norm 입력(a[0])을 미분해 방사 방향 소거((d RMSNorm/dh)@h = 0)가 누락됨.
+    # h_final is taken before the final RMSNorm, as in the source. What changes behind the norm is measured in run_book5_fb1_writes.py (jlens_norm).
     handles.append(model.model.norm.register_forward_pre_hook(lambda m, a: kept.__setitem__("final", a[0])))
     J, late = ({l: torch.zeros(D, D, device=DEVICE) for l in layer_ids} for _ in range(2))
     energy = {l: torch.zeros(T, device=DEVICE) for l in layer_ids}
