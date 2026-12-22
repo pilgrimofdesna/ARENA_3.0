@@ -1,0 +1,4477 @@
+{
+ "judge": "Qwen/Qwen3-14B",
+ "labels": [
+  "single_job",
+  "related_dual",
+  "unrelated_multi",
+  "uninterpretable"
+ ],
+ "instruction": "You audit packets of text passages. In every passage one token is wrapped in « ». All marked tokens of a packet were chosen by the same unknown rule, or by no rule.\nDecide which label fits the LAST packet:\n- single_job: one short description (marked token plus a condition on its context) covers all 20 passages.\n- related_dual: two descriptions are needed, and they are related.\n- unrelated_multi: two or more unrelated descriptions are needed.\n- uninterpretable: no description covers most passages.",
+ "formats": {
+  "roles": "Answer with one JSON object: {\"label\": one of the four labels, \"n_roles\": integer, \"roles\": [short Korean label for each role]}.",
+  "hypothesis": "Answer with one JSON object: {\"label\": one of the four labels, \"hypothesis\": one English sentence}."
+ },
+ "draws": {
+  "token_class": [
+   [
+    "us_states",
+    "{'neuron_a': 2057, 'neuron_b': 3467, 'ent_a': 3.984, 'ent_b': 3.922, 'ent_mix': 4.122}",
+    "{'rand_unit': 7, 'entropy': 3.641}"
+   ],
+   [
+    "months",
+    "{'rand_unit': 255, 'entropy': 3.984}",
+    "countries"
+   ],
+   [
+    "us_states",
+    "{'neuron_a': 2057, 'neuron_b': 3467, 'ent_a': 3.984, 'ent_b': 3.922, 'ent_mix': 4.122}",
+    "ordinals"
+   ],
+   [
+    "{'rand_unit': 0, 'entropy': 3.641}",
+    "{'rand_unit': 113, 'entropy': 4.022}",
+    "us_states"
+   ]
+  ],
+  "context_defined": [
+   [
+    "{'cat_a': 'before_period', 'cat_b': 'after_between'}",
+    "{'cat_a': 'before_semicolon', 'cat_b': 'after_during'}",
+    "after_by_agent"
+   ],
+   [
+    "{'cat_a': 'before_period', 'cat_b': 'after_between'}",
+    "after_through",
+    "{'rand_unit': 113, 'entropy': 4.022}"
+   ],
+   [
+    "{'cat_a': 'before_close_paren', 'cat_b': 'before_semicolon'}",
+    "{'cat_a': 'before_period', 'cat_b': 'after_between'}",
+    "before_period"
+   ],
+   [
+    "{'rand_unit': 0, 'entropy': 3.641}",
+    "before_close_paren",
+    "before_period"
+   ]
+  ]
+ },
+ "rows": [
+  {
+   "neuron": 12,
+   "format": "roles",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.0081231,
+    0.9389,
+    0.052967,
+    1.0777e-05
+   ]
+  },
+  {
+   "neuron": 12,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    9.5659e-05,
+    0.99529,
+    0.004609,
+    7.3034e-07
+   ]
+  },
+  {
+   "neuron": 12,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    7.4683e-05,
+    0.99774,
+    0.0021825,
+    2.377e-07
+   ]
+  },
+  {
+   "neuron": 12,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    0.00017847,
+    0.99391,
+    0.00591,
+    1.9437e-08
+   ]
+  },
+  {
+   "neuron": 12,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    4.5286e-05,
+    0.99748,
+    0.0024725,
+    1.9506e-08
+   ]
+  },
+  {
+   "neuron": 12,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.00037995,
+    0.99954,
+    8.4777e-05,
+    1.5222e-08
+   ]
+  },
+  {
+   "neuron": 12,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    4.7825e-06,
+    0.99944,
+    0.00055277,
+    7.1901e-09
+   ]
+  },
+  {
+   "neuron": 12,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.00080272,
+    0.9975,
+    0.0016993,
+    1.6332e-07
+   ]
+  },
+  {
+   "neuron": 12,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.00080402,
+    0.99911,
+    8.474e-05,
+    1.9538e-08
+   ]
+  },
+  {
+   "neuron": 12,
+   "format": "hypothesis",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.034259,
+    0.88355,
+    0.08218,
+    8.9502e-06
+   ]
+  },
+  {
+   "neuron": 12,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    0.0016953,
+    0.99514,
+    0.0031673,
+    1.3375e-08
+   ]
+  },
+  {
+   "neuron": 12,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    4.533e-05,
+    0.99845,
+    0.0015011,
+    3.393e-09
+   ]
+  },
+  {
+   "neuron": 12,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    0.0013203,
+    0.99509,
+    0.0035889,
+    2.051e-09
+   ]
+  },
+  {
+   "neuron": 12,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    7.4818e-05,
+    0.99955,
+    0.00037996,
+    1.6911e-10
+   ]
+  },
+  {
+   "neuron": 12,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.0019266,
+    0.99801,
+    6.5924e-05,
+    2.9929e-09
+   ]
+  },
+  {
+   "neuron": 12,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    1.1477e-05,
+    0.99981,
+    0.00017953,
+    1.4928e-10
+   ]
+  },
+  {
+   "neuron": 12,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.0019225,
+    0.9959,
+    0.0021785,
+    7.1646e-09
+   ]
+  },
+  {
+   "neuron": 12,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.005911,
+    0.99408,
+    1.007e-05,
+    1.6819e-10
+   ]
+  },
+  {
+   "neuron": 1015,
+   "format": "roles",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.34341,
+    0.38913,
+    0.26743,
+    2.2683e-05
+   ]
+  },
+  {
+   "neuron": 1015,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    0.00041449,
+    0.96227,
+    0.037311,
+    3.7797e-07
+   ]
+  },
+  {
+   "neuron": 1015,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    0.0012812,
+    0.96567,
+    0.033043,
+    9.099e-07
+   ]
+  },
+  {
+   "neuron": 1015,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    0.00308,
+    0.9677,
+    0.029221,
+    1.3267e-06
+   ]
+  },
+  {
+   "neuron": 1015,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    0.00017779,
+    0.99012,
+    0.0097067,
+    3.0288e-07
+   ]
+  },
+  {
+   "neuron": 1015,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.71842,
+    0.20583,
+    0.075714,
+    2.8781e-05
+   ]
+  },
+  {
+   "neuron": 1015,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    0.00055221,
+    0.99842,
+    0.0010317,
+    2.2124e-08
+   ]
+  },
+  {
+   "neuron": 1015,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.010737,
+    0.96653,
+    0.022731,
+    2.3026e-07
+   ]
+  },
+  {
+   "neuron": 1015,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.11772,
+    0.86987,
+    0.012407,
+    3.673e-06
+   ]
+  },
+  {
+   "neuron": 1015,
+   "format": "hypothesis",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.50648,
+    0.3072,
+    0.18632,
+    2.4235e-06
+   ]
+  },
+  {
+   "neuron": 1015,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    0.0095555,
+    0.97469,
+    0.015754,
+    3.1426e-08
+   ]
+  },
+  {
+   "neuron": 1015,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    0.0083282,
+    0.9626,
+    0.029068,
+    6.5704e-08
+   ]
+  },
+  {
+   "neuron": 1015,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    0.090137,
+    0.85519,
+    0.05467,
+    3.8063e-07
+   ]
+  },
+  {
+   "neuron": 1015,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    0.0084245,
+    0.97374,
+    0.017835,
+    4.568e-08
+   ]
+  },
+  {
+   "neuron": 1015,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.95373,
+    0.017468,
+    0.0288,
+    1.0183e-06
+   ]
+  },
+  {
+   "neuron": 1015,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    0.025825,
+    0.96909,
+    0.0050853,
+    1.5556e-09
+   ]
+  },
+  {
+   "neuron": 1015,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.28997,
+    0.6956,
+    0.014437,
+    6.0964e-08
+   ]
+  },
+  {
+   "neuron": 1015,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.13228,
+    0.86259,
+    0.0051291,
+    3.1514e-08
+   ]
+  },
+  {
+   "neuron": 1936,
+   "format": "roles",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.090731,
+    0.75968,
+    0.14959,
+    2.2048e-06
+   ]
+  },
+  {
+   "neuron": 1936,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    0.0011648,
+    0.99477,
+    0.0040652,
+    6.4419e-07
+   ]
+  },
+  {
+   "neuron": 1936,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    1.2643e-07,
+    0.99142,
+    0.0085775,
+    3.3691e-09
+   ]
+  },
+  {
+   "neuron": 1936,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    0.00010845,
+    0.99582,
+    0.0040697,
+    8.1179e-09
+   ]
+  },
+  {
+   "neuron": 1936,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    3.404e-07,
+    0.98201,
+    0.017986,
+    8.0054e-09
+   ]
+  },
+  {
+   "neuron": 1936,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.015754,
+    0.97469,
+    0.0095554,
+    2.0492e-07
+   ]
+  },
+  {
+   "neuron": 1936,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    0.0003763,
+    0.98992,
+    0.0097048,
+    4.0982e-08
+   ]
+  },
+  {
+   "neuron": 1936,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.00037954,
+    0.99845,
+    0.0011691,
+    6.339e-09
+   ]
+  },
+  {
+   "neuron": 1936,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.04152,
+    0.945,
+    0.01348,
+    1.009e-06
+   ]
+  },
+  {
+   "neuron": 1936,
+   "format": "hypothesis",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.043099,
+    0.86566,
+    0.09124,
+    1.2509e-07
+   ]
+  },
+  {
+   "neuron": 1936,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    0.075573,
+    0.92066,
+    0.0037626,
+    4.0173e-09
+   ]
+  },
+  {
+   "neuron": 1936,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    8.4169e-05,
+    0.99234,
+    0.0075766,
+    1.2406e-09
+   ]
+  },
+  {
+   "neuron": 1936,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    0.0085564,
+    0.98899,
+    0.0024515,
+    5.8403e-10
+   ]
+  },
+  {
+   "neuron": 1936,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    8.4667e-05,
+    0.99821,
+    0.0017006,
+    5.2021e-10
+   ]
+  },
+  {
+   "neuron": 1936,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.33294,
+    0.62201,
+    0.045058,
+    3.3064e-08
+   ]
+  },
+  {
+   "neuron": 1936,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    0.0035696,
+    0.98976,
+    0.0066689,
+    4.0171e-10
+   ]
+  },
+  {
+   "neuron": 1936,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.008563,
+    0.98975,
+    0.0016862,
+    2.04e-09
+   ]
+  },
+  {
+   "neuron": 1936,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.3187,
+    0.67469,
+    0.0066144,
+    1.6073e-07
+   ]
+  },
+  {
+   "neuron": 2057,
+   "format": "roles",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.88798,
+    0.093592,
+    0.018429,
+    1.6475e-07
+   ]
+  },
+  {
+   "neuron": 2057,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    0.00017427,
+    0.97052,
+    0.029307,
+    2.437e-08
+   ]
+  },
+  {
+   "neuron": 2057,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    0.13274,
+    0.76388,
+    0.10338,
+    2.8467e-06
+   ]
+  },
+  {
+   "neuron": 2057,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    1.6669e-05,
+    0.77729,
+    0.2227,
+    4.355e-09
+   ]
+  },
+  {
+   "neuron": 2057,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    0.00013925,
+    0.99579,
+    0.0040696,
+    5.5792e-09
+   ]
+  },
+  {
+   "neuron": 2057,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.84901,
+    0.061502,
+    0.089485,
+    9.0649e-07
+   ]
+  },
+  {
+   "neuron": 2057,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    0.077741,
+    0.65092,
+    0.27134,
+    6.9499e-07
+   ]
+  },
+  {
+   "neuron": 2057,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.11796,
+    0.59906,
+    0.28298,
+    8.2129e-07
+   ]
+  },
+  {
+   "neuron": 2057,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.020015,
+    0.9644,
+    0.015588,
+    8.4522e-08
+   ]
+  },
+  {
+   "neuron": 2057,
+   "format": "hypothesis",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.98019,
+    0.013982,
+    0.0058284,
+    6.6904e-08
+   ]
+  },
+  {
+   "neuron": 2057,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    0.0010177,
+    0.98493,
+    0.014049,
+    8.4627e-10
+   ]
+  },
+  {
+   "neuron": 2057,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    0.63323,
+    0.33895,
+    0.027822,
+    2.3135e-08
+   ]
+  },
+  {
+   "neuron": 2057,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    0.00061537,
+    0.8665,
+    0.13288,
+    2.2933e-09
+   ]
+  },
+  {
+   "neuron": 2057,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    0.020052,
+    0.96617,
+    0.013782,
+    1.5509e-09
+   ]
+  },
+  {
+   "neuron": 2057,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.99402,
+    0.0019189,
+    0.0040623,
+    6.6515e-10
+   ]
+  },
+  {
+   "neuron": 2057,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    0.80243,
+    0.058128,
+    0.13944,
+    4.8335e-08
+   ]
+  },
+  {
+   "neuron": 2057,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.93197,
+    0.03189,
+    0.036137,
+    7.2083e-08
+   ]
+  },
+  {
+   "neuron": 2057,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.72252,
+    0.2658,
+    0.011678,
+    8.5699e-09
+   ]
+  },
+  {
+   "neuron": 2977,
+   "format": "roles",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.46368,
+    0.52542,
+    0.010904,
+    3.2282e-06
+   ]
+  },
+  {
+   "neuron": 2977,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    0.0021327,
+    0.97494,
+    0.022927,
+    2.8295e-06
+   ]
+  },
+  {
+   "neuron": 2977,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    0.19201,
+    0.75942,
+    0.048546,
+    1.8454e-05
+   ]
+  },
+  {
+   "neuron": 2977,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    0.015632,
+    0.85348,
+    0.13088,
+    6.7333e-06
+   ]
+  },
+  {
+   "neuron": 2977,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    0.00022876,
+    0.9922,
+    0.0075755,
+    1.1769e-08
+   ]
+  },
+  {
+   "neuron": 2977,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.54876,
+    0.15722,
+    0.29352,
+    0.00050005
+   ]
+  },
+  {
+   "neuron": 2977,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    0.070672,
+    0.75979,
+    0.16953,
+    8.7214e-06
+   ]
+  },
+  {
+   "neuron": 2977,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.025514,
+    0.84491,
+    0.12956,
+    1.599e-05
+   ]
+  },
+  {
+   "neuron": 2977,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.064888,
+    0.89575,
+    0.039356,
+    1.0837e-06
+   ]
+  },
+  {
+   "neuron": 2977,
+   "format": "hypothesis",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.69106,
+    0.28808,
+    0.020868,
+    2.3954e-07
+   ]
+  },
+  {
+   "neuron": 2977,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    0.074035,
+    0.90193,
+    0.024035,
+    4.5488e-07
+   ]
+  },
+  {
+   "neuron": 2977,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    0.45515,
+    0.51575,
+    0.029097,
+    3.7847e-07
+   ]
+  },
+  {
+   "neuron": 2977,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    0.15727,
+    0.54892,
+    0.29381,
+    1.5931e-06
+   ]
+  },
+  {
+   "neuron": 2977,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    0.017738,
+    0.96845,
+    0.013814,
+    6.1485e-09
+   ]
+  },
+  {
+   "neuron": 2977,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.8214,
+    0.067425,
+    0.11116,
+    1.7614e-05
+   ]
+  },
+  {
+   "neuron": 2977,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    0.5741,
+    0.34821,
+    0.077695,
+    3.7178e-07
+   ]
+  },
+  {
+   "neuron": 2977,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.20602,
+    0.49421,
+    0.29975,
+    1.98e-05
+   ]
+  },
+  {
+   "neuron": 2977,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.14271,
+    0.82121,
+    0.036082,
+    9.2415e-08
+   ]
+  },
+  {
+   "neuron": 3312,
+   "format": "roles",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.060778,
+    0.83901,
+    0.1002,
+    2.7593e-06
+   ]
+  },
+  {
+   "neuron": 3312,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    0.00077409,
+    0.96193,
+    0.037298,
+    7.9987e-07
+   ]
+  },
+  {
+   "neuron": 3312,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    0.0047238,
+    0.20086,
+    0.79442,
+    4.223e-08
+   ]
+  },
+  {
+   "neuron": 3312,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    0.0030396,
+    0.955,
+    0.04196,
+    6.5185e-08
+   ]
+  },
+  {
+   "neuron": 3312,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    0.00012234,
+    0.9913,
+    0.0085764,
+    6.7662e-08
+   ]
+  },
+  {
+   "neuron": 3312,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.027565,
+    0.26153,
+    0.71089,
+    1.7275e-05
+   ]
+  },
+  {
+   "neuron": 3312,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    0.010966,
+    0.87114,
+    0.11789,
+    1.969e-06
+   ]
+  },
+  {
+   "neuron": 3312,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.00076208,
+    0.65086,
+    0.34838,
+    3.1144e-06
+   ]
+  },
+  {
+   "neuron": 3312,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.015388,
+    0.95203,
+    0.032577,
+    9.4548e-08
+   ]
+  },
+  {
+   "neuron": 3312,
+   "format": "hypothesis",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.50615,
+    0.39419,
+    0.099666,
+    1.1441e-06
+   ]
+  },
+  {
+   "neuron": 3312,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    0.013011,
+    0.91212,
+    0.074871,
+    4.8486e-08
+   ]
+  },
+  {
+   "neuron": 3312,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    0.3315,
+    0.12195,
+    0.54655,
+    2.2627e-08
+   ]
+  },
+  {
+   "neuron": 3312,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    0.087049,
+    0.8259,
+    0.087049,
+    1.8302e-08
+   ]
+  },
+  {
+   "neuron": 3312,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    0.0051145,
+    0.97466,
+    0.020228,
+    4.2529e-09
+   ]
+  },
+  {
+   "neuron": 3312,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.4809,
+    0.094696,
+    0.4244,
+    3.794e-06
+   ]
+  },
+  {
+   "neuron": 3312,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    0.093374,
+    0.53733,
+    0.3693,
+    3.4797e-07
+   ]
+  },
+  {
+   "neuron": 3312,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.036505,
+    0.39246,
+    0.57103,
+    2.128e-06
+   ]
+  },
+  {
+   "neuron": 3312,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.33769,
+    0.6309,
+    0.03141,
+    1.0888e-08
+   ]
+  },
+  {
+   "neuron": 3467,
+   "format": "roles",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.00037226,
+    0.9793,
+    0.020325,
+    3.5779e-08
+   ]
+  },
+  {
+   "neuron": 3467,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    3.7257e-06,
+    0.99974,
+    0.00026118,
+    5.3142e-08
+   ]
+  },
+  {
+   "neuron": 3467,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    0.0059104,
+    0.99398,
+    0.00010825,
+    7.1508e-09
+   ]
+  },
+  {
+   "neuron": 3467,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    6.1436e-06,
+    0.9999,
+    9.6102e-05,
+    1.25e-09
+   ]
+  },
+  {
+   "neuron": 3467,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    7.3323e-07,
+    0.9992,
+    0.00080409,
+    1.1024e-09
+   ]
+  },
+  {
+   "neuron": 3467,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.015904,
+    0.98394,
+    0.00015592,
+    4.2934e-09
+   ]
+  },
+  {
+   "neuron": 3467,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    1.4724e-05,
+    0.99895,
+    0.0010322,
+    3.1576e-10
+   ]
+  },
+  {
+   "neuron": 3467,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.00012337,
+    0.99965,
+    0.00023048,
+    3.8494e-09
+   ]
+  },
+  {
+   "neuron": 3467,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.0031725,
+    0.99678,
+    5.1278e-05,
+    4.3493e-09
+   ]
+  },
+  {
+   "neuron": 3467,
+   "format": "hypothesis",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.00032284,
+    0.96236,
+    0.037315,
+    3.2704e-09
+   ]
+  },
+  {
+   "neuron": 3467,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    1.1478e-05,
+    0.99995,
+    3.5356e-05,
+    9.0557e-11
+   ]
+  },
+  {
+   "neuron": 3467,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    0.014063,
+    0.9859,
+    3.95e-05,
+    2.8986e-11
+   ]
+  },
+  {
+   "neuron": 3467,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    0.00020342,
+    0.99977,
+    3.1196e-05,
+    7.0512e-11
+   ]
+  },
+  {
+   "neuron": 3467,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    3.1195e-05,
+    0.99974,
+    0.0002305,
+    9.5426e-12
+   ]
+  },
+  {
+   "neuron": 3467,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.053396,
+    0.94647,
+    0.00013236,
+    9.7126e-11
+   ]
+  },
+  {
+   "neuron": 3467,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    8.4724e-05,
+    0.99888,
+    0.0010321,
+    4.5037e-12
+   ]
+  },
+  {
+   "neuron": 3467,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.0004878,
+    0.9994,
+    0.00010884,
+    4.8445e-11
+   ]
+  },
+  {
+   "neuron": 3467,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.067543,
+    0.9324,
+    5.4354e-05,
+    7.4517e-11
+   ]
+  },
+  {
+   "neuron": 4400,
+   "format": "roles",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.97809,
+    0.012312,
+    0.0095869,
+    6.8084e-06
+   ]
+  },
+  {
+   "neuron": 4400,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    0.01348,
+    0.945,
+    0.04152,
+    2.4204e-06
+   ]
+  },
+  {
+   "neuron": 4400,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    0.032026,
+    0.93595,
+    0.032026,
+    1.454e-06
+   ]
+  },
+  {
+   "neuron": 4400,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    0.00096257,
+    0.93156,
+    0.067482,
+    1.7284e-07
+   ]
+  },
+  {
+   "neuron": 4400,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    3.1058e-05,
+    0.99536,
+    0.0046094,
+    3.6365e-08
+   ]
+  },
+  {
+   "neuron": 4400,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.02512,
+    0.94262,
+    0.032252,
+    8.426e-06
+   ]
+  },
+  {
+   "neuron": 4400,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    0.00029064,
+    0.98173,
+    0.017981,
+    2.4651e-08
+   ]
+  },
+  {
+   "neuron": 4400,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.0023409,
+    0.94438,
+    0.053277,
+    1.8837e-06
+   ]
+  },
+  {
+   "neuron": 4400,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.0008021,
+    0.99673,
+    0.0024705,
+    4.4361e-07
+   ]
+  },
+  {
+   "neuron": 4400,
+   "format": "hypothesis",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.94262,
+    0.032255,
+    0.025117,
+    8.4258e-06
+   ]
+  },
+  {
+   "neuron": 4400,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    0.42263,
+    0.54267,
+    0.034692,
+    7.8415e-08
+   ]
+  },
+  {
+   "neuron": 4400,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    0.082516,
+    0.88713,
+    0.030356,
+    1.4526e-07
+   ]
+  },
+  {
+   "neuron": 4400,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    0.028249,
+    0.93548,
+    0.036273,
+    4.3885e-08
+   ]
+  },
+  {
+   "neuron": 4400,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    0.0014943,
+    0.9939,
+    0.0046027,
+    3.3776e-09
+   ]
+  },
+  {
+   "neuron": 4400,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.21735,
+    0.59083,
+    0.1918,
+    1.6268e-05
+   ]
+  },
+  {
+   "neuron": 4400,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    0.0051894,
+    0.98893,
+    0.0058804,
+    1.0148e-10
+   ]
+  },
+  {
+   "neuron": 4400,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.033024,
+    0.75163,
+    0.21534,
+    1.0304e-06
+   ]
+  },
+  {
+   "neuron": 4400,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.010923,
+    0.98323,
+    0.0058465,
+    3.5922e-08
+   ]
+  },
+  {
+   "neuron": 4809,
+   "format": "roles",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.13717,
+    0.073424,
+    0.78934,
+    6.695e-05
+   ]
+  },
+  {
+   "neuron": 4809,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    0.00050576,
+    0.91444,
+    0.085055,
+    1.2537e-06
+   ]
+  },
+  {
+   "neuron": 4809,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    3.9591e-05,
+    0.67915,
+    0.32081,
+    5.6473e-07
+   ]
+  },
+  {
+   "neuron": 4809,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    0.00032124,
+    0.9576,
+    0.042074,
+    1.2211e-07
+   ]
+  },
+  {
+   "neuron": 4809,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    0.000123,
+    0.9967,
+    0.0031723,
+    1.9491e-08
+   ]
+  },
+  {
+   "neuron": 4809,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.23122,
+    0.62853,
+    0.14024,
+    4.9586e-06
+   ]
+  },
+  {
+   "neuron": 4809,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    0.013546,
+    0.94963,
+    0.036821,
+    4.7894e-07
+   ]
+  },
+  {
+   "neuron": 4809,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.002306,
+    0.9303,
+    0.067391,
+    1.3443e-07
+   ]
+  },
+  {
+   "neuron": 4809,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.082183,
+    0.88355,
+    0.034258,
+    4.7907e-06
+   ]
+  },
+  {
+   "neuron": 4809,
+   "format": "hypothesis",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.18786,
+    0.06911,
+    0.74298,
+    4.9079e-05
+   ]
+  },
+  {
+   "neuron": 4809,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    0.026267,
+    0.86984,
+    0.10389,
+    3.4166e-07
+   ]
+  },
+  {
+   "neuron": 4809,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    0.0081242,
+    0.8287,
+    0.16318,
+    1.5376e-07
+   ]
+  },
+  {
+   "neuron": 4809,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    0.014965,
+    0.92585,
+    0.059188,
+    8.1144e-08
+   ]
+  },
+  {
+   "neuron": 4809,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    0.0058997,
+    0.99218,
+    0.0019154,
+    8.525e-10
+   ]
+  },
+  {
+   "neuron": 4809,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.92594,
+    0.0461,
+    0.027961,
+    3.8333e-08
+   ]
+  },
+  {
+   "neuron": 4809,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    0.33629,
+    0.62827,
+    0.035444,
+    1.2286e-08
+   ]
+  },
+  {
+   "neuron": 4809,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.050356,
+    0.89258,
+    0.057061,
+    1.9779e-08
+   ]
+  },
+  {
+   "neuron": 4809,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.14577,
+    0.83886,
+    0.015364,
+    1.9985e-07
+   ]
+  },
+  {
+   "neuron": 6047,
+   "format": "roles",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.49557,
+    0.067068,
+    0.43734,
+    2.5494e-05
+   ]
+  },
+  {
+   "neuron": 6047,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    0.058128,
+    0.80243,
+    0.13944,
+    4.9302e-06
+   ]
+  },
+  {
+   "neuron": 6047,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    0.19811,
+    0.32663,
+    0.47525,
+    6.5155e-07
+   ]
+  },
+  {
+   "neuron": 6047,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    0.20612,
+    0.5603,
+    0.23357,
+    5.009e-06
+   ]
+  },
+  {
+   "neuron": 6047,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    0.12413,
+    0.80943,
+    0.066441,
+    2.3492e-06
+   ]
+  },
+  {
+   "neuron": 6047,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.96511,
+    0.0018631,
+    0.033024,
+    1.3231e-06
+   ]
+  },
+  {
+   "neuron": 6047,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    0.017242,
+    0.94139,
+    0.041361,
+    3.096e-06
+   ]
+  },
+  {
+   "neuron": 6047,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.66241,
+    0.1478,
+    0.18978,
+    1.0291e-06
+   ]
+  },
+  {
+   "neuron": 6047,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.9433,
+    0.041446,
+    0.015247,
+    5.1147e-06
+   ]
+  },
+  {
+   "neuron": 6047,
+   "format": "hypothesis",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.54865,
+    0.074252,
+    0.37708,
+    1.5108e-05
+   ]
+  },
+  {
+   "neuron": 6047,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    0.54866,
+    0.37709,
+    0.074253,
+    6.1743e-08
+   ]
+  },
+  {
+   "neuron": 6047,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    0.87007,
+    0.038228,
+    0.091704,
+    5.2409e-08
+   ]
+  },
+  {
+   "neuron": 6047,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    0.89313,
+    0.083074,
+    0.023801,
+    1.6571e-07
+   ]
+  },
+  {
+   "neuron": 6047,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    0.60375,
+    0.36619,
+    0.030059,
+    3.2094e-08
+   ]
+  },
+  {
+   "neuron": 6047,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.99581,
+    0.00012289,
+    0.0040696,
+    6.7969e-08
+   ]
+  },
+  {
+   "neuron": 6047,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    0.20378,
+    0.71127,
+    0.084949,
+    6.7019e-07
+   ]
+  },
+  {
+   "neuron": 6047,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.87345,
+    0.063273,
+    0.063273,
+    8.0685e-09
+   ]
+  },
+  {
+   "neuron": 6047,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.99012,
+    0.0085662,
+    0.0013137,
+    3.3647e-09
+   ]
+  },
+  {
+   "neuron": 6179,
+   "format": "roles",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.13279,
+    0.86591,
+    0.0013018,
+    5.4975e-09
+   ]
+  },
+  {
+   "neuron": 6179,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    1.0102e-05,
+    0.99719,
+    0.0028009,
+    4.1283e-08
+   ]
+  },
+  {
+   "neuron": 6179,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    0.00080288,
+    0.9977,
+    0.0015,
+    1.9511e-08
+   ]
+  },
+  {
+   "neuron": 6179,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    0.00080254,
+    0.99727,
+    0.0019252,
+    1.5188e-08
+   ]
+  },
+  {
+   "neuron": 6179,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    5.0435e-07,
+    1.0,
+    1.2099e-06,
+    2.2897e-11
+   ]
+  },
+  {
+   "neuron": 6179,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.0035935,
+    0.99639,
+    2.1368e-05,
+    1.9102e-10
+   ]
+  },
+  {
+   "neuron": 6179,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    5.1442e-05,
+    0.99995,
+    8.3149e-07,
+    4.1936e-13
+   ]
+  },
+  {
+   "neuron": 6179,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.00091097,
+    0.99899,
+    9.6012e-05,
+    9.2279e-09
+   ]
+  },
+  {
+   "neuron": 6179,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.0059111,
+    0.99409,
+    2.247e-06,
+    5.4603e-11
+   ]
+  },
+  {
+   "neuron": 6179,
+   "format": "hypothesis",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.18233,
+    0.81716,
+    0.00051213,
+    1.2201e-10
+   ]
+  },
+  {
+   "neuron": 6179,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    0.00055205,
+    0.99812,
+    0.0013243,
+    2.6416e-09
+   ]
+  },
+  {
+   "neuron": 6179,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    0.014014,
+    0.98244,
+    0.0035432,
+    9.0753e-09
+   ]
+  },
+  {
+   "neuron": 6179,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    0.032971,
+    0.96355,
+    0.0034751,
+    2.8897e-09
+   ]
+  },
+  {
+   "neuron": 6179,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    1.6701e-05,
+    0.99998,
+    1.2098e-06,
+    1.5428e-13
+   ]
+  },
+  {
+   "neuron": 6179,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.037325,
+    0.96262,
+    5.6116e-05,
+    5.2875e-11
+   ]
+  },
+  {
+   "neuron": 6179,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    0.0028009,
+    0.9972,
+    9.396e-07,
+    1.6216e-14
+   ]
+  },
+  {
+   "neuron": 6179,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.004608,
+    0.99506,
+    0.0003338,
+    1.4857e-10
+   ]
+  },
+  {
+   "neuron": 6179,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.0097085,
+    0.99029,
+    1.6215e-07,
+    9.2668e-14
+   ]
+  },
+  {
+   "neuron": 7797,
+   "format": "roles",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.6477,
+    0.34669,
+    0.0056037,
+    9.3592e-08
+   ]
+  },
+  {
+   "neuron": 7797,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    0.0021588,
+    0.98688,
+    0.010963,
+    8.2061e-07
+   ]
+  },
+  {
+   "neuron": 7797,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    2.1261e-05,
+    0.9914,
+    0.0085773,
+    4.1043e-08
+   ]
+  },
+  {
+   "neuron": 7797,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    0.10157,
+    0.85045,
+    0.047979,
+    5.5074e-07
+   ]
+  },
+  {
+   "neuron": 7797,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    0.0028002,
+    0.99694,
+    0.00026045,
+    1.9495e-08
+   ]
+  },
+  {
+   "neuron": 7797,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.79199,
+    0.20025,
+    0.0077643,
+    3.1108e-07
+   ]
+  },
+  {
+   "neuron": 7797,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    0.025948,
+    0.97368,
+    0.00037012,
+    1.7711e-09
+   ]
+  },
+  {
+   "neuron": 7797,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.033072,
+    0.96651,
+    0.00041628,
+    1.5824e-07
+   ]
+  },
+  {
+   "neuron": 7797,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.43654,
+    0.56052,
+    0.0029412,
+    8.7073e-07
+   ]
+  },
+  {
+   "neuron": 7797,
+   "format": "hypothesis",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.92143,
+    0.075636,
+    0.0029327,
+    1.3053e-09
+   ]
+  },
+  {
+   "neuron": 7797,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    0.037139,
+    0.95783,
+    0.0050263,
+    5.3666e-09
+   ]
+  },
+  {
+   "neuron": 7797,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    0.0007913,
+    0.98331,
+    0.015894,
+    1.3216e-08
+   ]
+  },
+  {
+   "neuron": 7797,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    0.58089,
+    0.39924,
+    0.019877,
+    1.4586e-08
+   ]
+  },
+  {
+   "neuron": 7797,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    0.02297,
+    0.9767,
+    0.00032765,
+    8.8451e-11
+   ]
+  },
+  {
+   "neuron": 7797,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.96625,
+    0.033063,
+    0.00068621,
+    9.4076e-10
+   ]
+  },
+  {
+   "neuron": 7797,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    0.59238,
+    0.40714,
+    0.00047671,
+    4.7343e-11
+   ]
+  },
+  {
+   "neuron": 7797,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.24497,
+    0.75456,
+    0.0004729,
+    3.4703e-10
+   ]
+  },
+  {
+   "neuron": 7797,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.65097,
+    0.34844,
+    0.00059361,
+    3.8442e-10
+   ]
+  },
+  {
+   "neuron": 8090,
+   "format": "roles",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.087138,
+    0.34464,
+    0.56816,
+    7.0116e-05
+   ]
+  },
+  {
+   "neuron": 8090,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    0.00022853,
+    0.99119,
+    0.0085752,
+    1.3588e-06
+   ]
+  },
+  {
+   "neuron": 8090,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    0.00020019,
+    0.9839,
+    0.015903,
+    7.6099e-08
+   ]
+  },
+  {
+   "neuron": 8090,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    0.041782,
+    0.95096,
+    0.0072606,
+    3.4743e-08
+   ]
+  },
+  {
+   "neuron": 8090,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    0.00037968,
+    0.99882,
+    0.00080378,
+    4.9386e-09
+   ]
+  },
+  {
+   "neuron": 8090,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.23891,
+    0.7359,
+    0.02518,
+    6.5784e-06
+   ]
+  },
+  {
+   "neuron": 8090,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    0.22199,
+    0.77484,
+    0.0031666,
+    2.4982e-08
+   ]
+  },
+  {
+   "neuron": 8090,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.020085,
+    0.96773,
+    0.012182,
+    6.2668e-07
+   ]
+  },
+  {
+   "neuron": 8090,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.059538,
+    0.93133,
+    0.0091302,
+    9.9436e-07
+   ]
+  },
+  {
+   "neuron": 8090,
+   "format": "hypothesis",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.12445,
+    0.38333,
+    0.4922,
+    1.3554e-05
+   ]
+  },
+  {
+   "neuron": 8090,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    0.0058763,
+    0.98825,
+    0.0058763,
+    3.6105e-08
+   ]
+  },
+  {
+   "neuron": 8090,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    0.0021714,
+    0.99262,
+    0.0052088,
+    1.5934e-09
+   ]
+  },
+  {
+   "neuron": 8090,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    0.72826,
+    0.26791,
+    0.0038216,
+    1.5011e-09
+   ]
+  },
+  {
+   "neuron": 8090,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    0.020294,
+    0.97782,
+    0.0018876,
+    2.4071e-10
+   ]
+  },
+  {
+   "neuron": 8090,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.63715,
+    0.34104,
+    0.021802,
+    1.3396e-07
+   ]
+  },
+  {
+   "neuron": 8090,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    0.79791,
+    0.20174,
+    0.00034369,
+    1.827e-11
+   ]
+  },
+  {
+   "neuron": 8090,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.11731,
+    0.86681,
+    0.015876,
+    6.7043e-08
+   ]
+  },
+  {
+   "neuron": 8090,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.4991,
+    0.4991,
+    0.0018,
+    2.0662e-08
+   ]
+  },
+  {
+   "neuron": 8273,
+   "format": "roles",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.9893,
+    0.0031487,
+    0.0075532,
+    4.9894e-07
+   ]
+  },
+  {
+   "neuron": 8273,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    0.0040394,
+    0.98841,
+    0.0075465,
+    5.6487e-07
+   ]
+  },
+  {
+   "neuron": 8273,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    0.019267,
+    0.92836,
+    0.052374,
+    9.9121e-07
+   ]
+  },
+  {
+   "neuron": 8273,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    0.0076694,
+    0.88646,
+    0.10587,
+    7.7691e-08
+   ]
+  },
+  {
+   "neuron": 8273,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    0.00069525,
+    0.97899,
+    0.020318,
+    7.5719e-08
+   ]
+  },
+  {
+   "neuron": 8273,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.98876,
+    0.0045789,
+    0.0066622,
+    5.9559e-08
+   ]
+  },
+  {
+   "neuron": 8273,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    0.1894,
+    0.74911,
+    0.06149,
+    1.7846e-07
+   ]
+  },
+  {
+   "neuron": 8273,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.88808,
+    0.072898,
+    0.039019,
+    1.2175e-06
+   ]
+  },
+  {
+   "neuron": 8273,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.2658,
+    0.72252,
+    0.011678,
+    8.1309e-08
+   ]
+  },
+  {
+   "neuron": 8273,
+   "format": "hypothesis",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.98928,
+    0.002164,
+    0.0085586,
+    5.6535e-07
+   ]
+  },
+  {
+   "neuron": 8273,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    0.24399,
+    0.75154,
+    0.0044688,
+    2.4231e-08
+   ]
+  },
+  {
+   "neuron": 8273,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    0.10786,
+    0.79696,
+    0.095183,
+    1.5585e-08
+   ]
+  },
+  {
+   "neuron": 8273,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    0.24473,
+    0.66524,
+    0.090031,
+    4.7858e-09
+   ]
+  },
+  {
+   "neuron": 8273,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    0.015712,
+    0.97205,
+    0.012236,
+    9.4641e-10
+   ]
+  },
+  {
+   "neuron": 8273,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.99947,
+    0.00029589,
+    0.00023044,
+    5.9022e-10
+   ]
+  },
+  {
+   "neuron": 8273,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    0.78348,
+    0.19809,
+    0.018426,
+    5.3477e-08
+   ]
+  },
+  {
+   "neuron": 8273,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.99424,
+    0.0035858,
+    0.0021749,
+    6.3122e-09
+   ]
+  },
+  {
+   "neuron": 8273,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.87989,
+    0.11908,
+    0.0010302,
+    3.5712e-10
+   ]
+  },
+  {
+   "neuron": 8375,
+   "format": "roles",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.0015987,
+    0.93841,
+    0.059989,
+    3.0861e-06
+   ]
+  },
+  {
+   "neuron": 8375,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    8.4368e-05,
+    0.9947,
+    0.0052196,
+    3.0428e-07
+   ]
+  },
+  {
+   "neuron": 8375,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    8.8285e-06,
+    0.98756,
+    0.012432,
+    5.2496e-08
+   ]
+  },
+  {
+   "neuron": 8375,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    2.7373e-05,
+    0.99406,
+    0.0059109,
+    3.205e-08
+   ]
+  },
+  {
+   "neuron": 8375,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    1.747e-06,
+    0.99242,
+    0.0075772,
+    3.8216e-09
+   ]
+  },
+  {
+   "neuron": 8375,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.017401,
+    0.95009,
+    0.032508,
+    3.1244e-06
+   ]
+  },
+  {
+   "neuron": 8375,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    0.00022684,
+    0.98387,
+    0.015903,
+    3.8645e-07
+   ]
+  },
+  {
+   "neuron": 8375,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.00028828,
+    0.97376,
+    0.02595,
+    2.3199e-07
+   ]
+  },
+  {
+   "neuron": 8375,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.0031562,
+    0.99164,
+    0.0052035,
+    5.0012e-07
+   ]
+  },
+  {
+   "neuron": 8375,
+   "format": "hypothesis",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.011602,
+    0.92163,
+    0.06676,
+    6.4165e-06
+   ]
+  },
+  {
+   "neuron": 8375,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    0.0010234,
+    0.99041,
+    0.0085687,
+    3.3657e-09
+   ]
+  },
+  {
+   "neuron": 8375,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    7.4204e-05,
+    0.99135,
+    0.0085768,
+    1.5098e-08
+   ]
+  },
+  {
+   "neuron": 8375,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    0.0013172,
+    0.99278,
+    0.0059033,
+    1.8058e-09
+   ]
+  },
+  {
+   "neuron": 8375,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    0.00015708,
+    0.99127,
+    0.0085761,
+    1.0936e-09
+   ]
+  },
+  {
+   "neuron": 8375,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.41328,
+    0.46831,
+    0.11841,
+    1.5401e-06
+   ]
+  },
+  {
+   "neuron": 8375,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    0.0020175,
+    0.92228,
+    0.075705,
+    9.1593e-08
+   ]
+  },
+  {
+   "neuron": 8375,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.036223,
+    0.72757,
+    0.23621,
+    3.2383e-07
+   ]
+  },
+  {
+   "neuron": 8375,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.037055,
+    0.95565,
+    0.0072964,
+    8.3755e-08
+   ]
+  },
+  {
+   "neuron": 8433,
+   "format": "roles",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.60631,
+    0.19684,
+    0.19683,
+    1.4733e-05
+   ]
+  },
+  {
+   "neuron": 8433,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    0.036755,
+    0.94792,
+    0.015322,
+    4.219e-07
+   ]
+  },
+  {
+   "neuron": 8433,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    3.5875e-06,
+    0.96267,
+    0.037327,
+    3.5171e-08
+   ]
+  },
+  {
+   "neuron": 8433,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    0.0014943,
+    0.9939,
+    0.0046027,
+    3.2045e-08
+   ]
+  },
+  {
+   "neuron": 8433,
+   "format": "roles",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    2.4299e-05,
+    0.99991,
+    6.605e-05,
+    5.9047e-10
+   ]
+  },
+  {
+   "neuron": 8433,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.067523,
+    0.93212,
+    0.00035431,
+    5.6145e-08
+   ]
+  },
+  {
+   "neuron": 8433,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    3.535e-05,
+    0.99979,
+    0.00017952,
+    1.4928e-10
+   ]
+  },
+  {
+   "neuron": 8433,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.013971,
+    0.97943,
+    0.0065993,
+    1.4152e-07
+   ]
+  },
+  {
+   "neuron": 8433,
+   "format": "roles",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.0035935,
+    0.99638,
+    2.7435e-05,
+    5.5822e-09
+   ]
+  },
+  {
+   "neuron": 8433,
+   "format": "hypothesis",
+   "neighbours": "alone",
+   "draw": 0,
+   "p": [
+    0.75942,
+    0.048548,
+    0.192,
+    2.685e-05
+   ]
+  },
+  {
+   "neuron": 8433,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 0,
+   "p": [
+    0.46301,
+    0.52465,
+    0.012339,
+    1.9168e-08
+   ]
+  },
+  {
+   "neuron": 8433,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 1,
+   "p": [
+    0.00033002,
+    0.98377,
+    0.015901,
+    3.3431e-09
+   ]
+  },
+  {
+   "neuron": 8433,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 2,
+   "p": [
+    0.094772,
+    0.89917,
+    0.0060586,
+    8.7545e-10
+   ]
+  },
+  {
+   "neuron": 8433,
+   "format": "hypothesis",
+   "neighbours": "token_class",
+   "draw": 3,
+   "p": [
+    0.0059101,
+    0.99393,
+    0.0001575,
+    1.3097e-10
+   ]
+  },
+  {
+   "neuron": 8433,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 0,
+   "p": [
+    0.83485,
+    0.16439,
+    0.00076128,
+    1.5186e-09
+   ]
+  },
+  {
+   "neuron": 8433,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 1,
+   "p": [
+    0.0010321,
+    0.99887,
+    9.6003e-05,
+    6.095e-13
+   ]
+  },
+  {
+   "neuron": 8433,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 2,
+   "p": [
+    0.46301,
+    0.52465,
+    0.012339,
+    3.5811e-08
+   ]
+  },
+  {
+   "neuron": 8433,
+   "format": "hypothesis",
+   "neighbours": "context_defined",
+   "draw": 3,
+   "p": [
+    0.060082,
+    0.93984,
+    7.9715e-05,
+    1.0369e-09
+   ]
+  }
+ ],
+ "controls_alone": [
+  {
+   "suite": "token_class",
+   "type": "C0_functional_varied",
+   "name": "countries",
+   "p": {
+    "roles": [
+     0.86465,
+     0.1326,
+     0.002752,
+     7.578e-08
+    ],
+    "hypothesis": [
+     0.97899,
+     0.020318,
+     0.00069525,
+     1.6563e-10
+    ]
+   }
+  },
+  {
+   "suite": "token_class",
+   "type": "C4_random_init_2L",
+   "name": "{'rand_unit': 255, 'entropy': 3.984}",
+   "p": {
+    "roles": [
+     0.11285,
+     0.053305,
+     0.83381,
+     3.3407e-05
+    ],
+    "hypothesis": [
+     0.57102,
+     0.036504,
+     0.39244,
+     2.9375e-05
+    ]
+   }
+  },
+  {
+   "suite": "token_class",
+   "type": "C2b_mixed_15_5",
+   "name": "{'neuron_a': 3312, 'neuron_b': 6047, 'ent_a': 3.646, 'ent_b': 3.646, 'ent_mix': 3.822}",
+   "p": {
+    "roles": [
+     0.76854,
+     0.010963,
+     0.22012,
+     0.000375
+    ],
+    "hypothesis": [
+     0.94923,
+     0.0034235,
+     0.047233,
+     0.00011708
+    ]
+   }
+  },
+  {
+   "suite": "token_class",
+   "type": "C2b_mixed_15_5",
+   "name": "{'neuron_a': 7797, 'neuron_b': 8433, 'ent_a': 4.222, 'ent_b': 4.222, 'ent_mix': 4.322}",
+   "p": {
+    "roles": [
+     0.052089,
+     0.92331,
+     0.024605,
+     1.241e-08
+    ],
+    "hypothesis": [
+     0.12996,
+     0.84745,
+     0.022584,
+     3.2633e-09
+    ]
+   }
+  },
+  {
+   "suite": "token_class",
+   "type": "C2b_mixed_15_5",
+   "name": "{'neuron_a': 4400, 'neuron_b': 4809, 'ent_a': 4.084, 'ent_b': 4.084, 'ent_mix': 4.222}",
+   "p": {
+    "roles": [
+     0.12594,
+     0.052499,
+     0.82105,
+     0.00051457
+    ],
+    "hypothesis": [
+     0.19705,
+     0.023535,
+     0.77921,
+     0.00020357
+    ]
+   }
+  },
+  {
+   "suite": "token_class",
+   "type": "C2b_mixed_15_5",
+   "name": "{'neuron_a': 12, 'neuron_b': 8433, 'ent_a': 4.322, 'ent_b': 4.222, 'ent_mix': 4.222}",
+   "p": {
+    "roles": [
+     0.11144,
+     0.38897,
+     0.49934,
+     0.00024373
+    ],
+    "hypothesis": [
+     0.19312,
+     0.13273,
+     0.67395,
+     0.00019952
+    ]
+   }
+  },
+  {
+   "suite": "token_class",
+   "type": "C0_functional_varied",
+   "name": "units",
+   "p": {
+    "roles": [
+     0.9986,
+     0.00048741,
+     0.0009101,
+     3.7194e-06
+    ],
+    "hypothesis": [
+     0.99992,
+     3.5355e-05,
+     4.0052e-05,
+     4.1385e-08
+    ]
+   }
+  },
+  {
+   "suite": "token_class",
+   "type": "C0_functional_varied",
+   "name": "cardinal_words",
+   "p": {
+    "roles": [
+     0.86986,
+     0.012408,
+     0.11772,
+     1.2821e-05
+    ],
+    "hypothesis": [
+     0.84572,
+     0.0073169,
+     0.14696,
+     1.9116e-06
+    ]
+   }
+  },
+  {
+   "suite": "token_class",
+   "type": "C2b_mixed_15_5",
+   "name": "{'neuron_a': 1015, 'neuron_b': 6047, 'ent_a': 3.422, 'ent_b': 3.646, 'ent_mix': 3.584}",
+   "p": {
+    "roles": [
+     0.31695,
+     0.090808,
+     0.59207,
+     0.00017528
+    ],
+    "hypothesis": [
+     0.35424,
+     0.13032,
+     0.51542,
+     2.065e-05
+    ]
+   }
+  },
+  {
+   "suite": "token_class",
+   "type": "C0_functional_varied",
+   "name": "pronouns_subj",
+   "p": {
+    "roles": [
+     0.46526,
+     0.52721,
+     0.0075198,
+     1.3503e-06
+    ],
+    "hypothesis": [
+     0.50304,
+     0.44393,
+     0.053019,
+     3.5022e-06
+    ]
+   }
+  },
+  {
+   "suite": "token_class",
+   "type": "C4_random_init_2L",
+   "name": "{'rand_unit': 42, 'entropy': 4.222}",
+   "p": {
+    "roles": [
+     0.0003336,
+     0.99445,
+     0.0052184,
+     1.1795e-08
+    ],
+    "hypothesis": [
+     0.0007064,
+     0.99469,
+     0.0046063,
+     1.4091e-09
+    ]
+   }
+  },
+  {
+   "suite": "token_class",
+   "type": "C2b_mixed_15_5",
+   "name": "{'neuron_a': 8090, 'neuron_b': 6179, 'ent_a': 3.884, 'ent_b': 3.884, 'ent_mix': 3.984}",
+   "p": {
+    "roles": [
+     0.0014707,
+     0.97823,
+     0.020302,
+     2.0567e-07
+    ],
+    "hypothesis": [
+     0.0010113,
+     0.97868,
+     0.020312,
+     6.6801e-08
+    ]
+   }
+  },
+  {
+   "suite": "token_class",
+   "type": "C2b_mixed_15_5",
+   "name": "{'neuron_a': 2057, 'neuron_b': 3467, 'ent_a': 3.984, 'ent_b': 3.922, 'ent_mix': 4.122}",
+   "p": {
+    "roles": [
+     0.74484,
+     0.088959,
+     0.1662,
+     3.1453e-06
+    ],
+    "hypothesis": [
+     0.92193,
+     0.019134,
+     0.058936,
+     5.9703e-07
+    ]
+   }
+  },
+  {
+   "suite": "token_class",
+   "type": "C4_random_init_2L",
+   "name": "{'rand_unit': 113, 'entropy': 4.022}",
+   "p": {
+    "roles": [
+     0.005808,
+     0.86199,
+     0.13219,
+     2.0946e-05
+    ],
+    "hypothesis": [
+     0.022807,
+     0.51909,
+     0.45809,
+     7.6509e-06
+    ]
+   }
+  },
+  {
+   "suite": "token_class",
+   "type": "C0_functional_varied",
+   "name": "us_states",
+   "p": {
+    "roles": [
+     0.00062569,
+     0.99834,
+     0.0010315,
+     2.3783e-07
+    ],
+    "hypothesis": [
+     0.0059022,
+     0.99261,
+     0.0014923,
+     1.713e-08
+    ]
+   }
+  },
+  {
+   "suite": "token_class",
+   "type": "C4_random_init_2L",
+   "name": "{'rand_unit': 19, 'entropy': 3.884}",
+   "p": {
+    "roles": [
+     0.087188,
+     0.26856,
+     0.64422,
+     2.9248e-05
+    ],
+    "hypothesis": [
+     0.044091,
+     0.17438,
+     0.78152,
+     4.2376e-06
+    ]
+   }
+  },
+  {
+   "suite": "token_class",
+   "type": "C4_random_init_2L",
+   "name": "{'rand_unit': 0, 'entropy': 3.641}",
+   "p": {
+    "roles": [
+     0.93098,
+     0.040904,
+     0.02811,
+     6.4811e-06
+    ],
+    "hypothesis": [
+     0.98062,
+     0.010894,
+     0.008484,
+     2.3362e-07
+    ]
+   }
+  },
+  {
+   "suite": "token_class",
+   "type": "C2b_mixed_15_5",
+   "name": "{'neuron_a': 8273, 'neuron_b': 3467, 'ent_a': 3.984, 'ent_b': 3.922, 'ent_mix': 3.884}",
+   "p": {
+    "roles": [
+     0.47492,
+     0.10597,
+     0.41911,
+     3.3065e-06
+    ],
+    "hypothesis": [
+     0.44672,
+     0.047084,
+     0.5062,
+     1.2965e-06
+    ]
+   }
+  },
+  {
+   "suite": "token_class",
+   "type": "C4_random_init_2L",
+   "name": "{'rand_unit': 7, 'entropy': 3.641}",
+   "p": {
+    "roles": [
+     0.5742,
+     0.23936,
+     0.18641,
+     2.6068e-05
+    ],
+    "hypothesis": [
+     0.7894,
+     0.13718,
+     0.073424,
+     3.7773e-06
+    ]
+   }
+  },
+  {
+   "suite": "token_class",
+   "type": "C0_functional_varied",
+   "name": "compass",
+   "p": {
+    "roles": [
+     0.77327,
+     0.092354,
+     0.13437,
+     4.7511e-06
+    ],
+    "hypothesis": [
+     0.91054,
+     0.074742,
+     0.014717,
+     1.1611e-07
+    ]
+   }
+  },
+  {
+   "suite": "token_class",
+   "type": "C0_functional_varied",
+   "name": "ordinals",
+   "p": {
+    "roles": [
+     0.98747,
+     0.0066535,
+     0.0058708,
+     6.0663e-06
+    ],
+    "hypothesis": [
+     0.99896,
+     0.00070943,
+     0.00033506,
+     1.8532e-07
+    ]
+   }
+  },
+  {
+   "suite": "token_class",
+   "type": "C2b_mixed_15_5",
+   "name": "{'neuron_a': 8375, 'neuron_b': 12, 'ent_a': 4.322, 'ent_b': 4.322, 'ent_mix': 4.322}",
+   "p": {
+    "roles": [
+     0.080971,
+     0.5983,
+     0.32011,
+     0.00061796
+    ],
+    "hypothesis": [
+     0.070668,
+     0.75975,
+     0.16948,
+     0.00010622
+    ]
+   }
+  },
+  {
+   "suite": "token_class",
+   "type": "C2b_mixed_15_5",
+   "name": "{'neuron_a': 8433, 'neuron_b': 1936, 'ent_a': 4.222, 'ent_b': 4.222, 'ent_mix': 4.122}",
+   "p": {
+    "roles": [
+     0.15434,
+     0.37025,
+     0.47541,
+     9.4831e-07
+    ],
+    "hypothesis": [
+     0.4981,
+     0.26661,
+     0.23528,
+     3.0604e-06
+    ]
+   }
+  },
+  {
+   "suite": "token_class",
+   "type": "C0_functional_varied",
+   "name": "months",
+   "p": {
+    "roles": [
+     0.99913,
+     6.5999e-05,
+     0.00080346,
+     1.3688e-06
+    ],
+    "hypothesis": [
+     0.99985,
+     2.4297e-05,
+     0.00012337,
+     8.7611e-08
+    ]
+   }
+  },
+  {
+   "suite": "context_defined",
+   "type": "C4_random_init_2L",
+   "name": "{'rand_unit': 113, 'entropy': 4.022}",
+   "p": {
+    "roles": [
+     0.005808,
+     0.86199,
+     0.13219,
+     2.0946e-05
+    ],
+    "hypothesis": [
+     0.022807,
+     0.51909,
+     0.45809,
+     7.6509e-06
+    ]
+   }
+  },
+  {
+   "suite": "context_defined",
+   "type": "C2b_context_15_5",
+   "name": "{'cat_a': 'inside_open_paren', 'cat_b': 'before_period'}",
+   "p": {
+    "roles": [
+     0.064242,
+     0.32625,
+     0.60951,
+     3.7449e-06
+    ],
+    "hypothesis": [
+     0.4669,
+     0.24991,
+     0.28319,
+     1.9716e-06
+    ]
+   }
+  },
+  {
+   "suite": "context_defined",
+   "type": "C0_context",
+   "name": "before_period",
+   "p": {
+    "roles": [
+     0.6775,
+     0.1713,
+     0.15116,
+     4.4749e-05
+    ],
+    "hypothesis": [
+     0.49422,
+     0.20602,
+     0.29975,
+     7.2843e-06
+    ]
+   }
+  },
+  {
+   "suite": "context_defined",
+   "type": "C2b_context_15_5",
+   "name": "{'cat_a': 'after_during', 'cat_b': 'inside_open_paren'}",
+   "p": {
+    "roles": [
+     0.0025966,
+     0.43668,
+     0.56069,
+     3.7037e-05
+    ],
+    "hypothesis": [
+     0.019269,
+     0.16134,
+     0.81931,
+     7.8745e-05
+    ]
+   }
+  },
+  {
+   "suite": "context_defined",
+   "type": "C2b_context_15_5",
+   "name": "{'cat_a': 'before_close_paren', 'cat_b': 'before_semicolon'}",
+   "p": {
+    "roles": [
+     0.019642,
+     0.14514,
+     0.8352,
+     1.5807e-05
+    ],
+    "hypothesis": [
+     0.068317,
+     0.099401,
+     0.83226,
+     1.7848e-05
+    ]
+   }
+  },
+  {
+   "suite": "context_defined",
+   "type": "C0_context",
+   "name": "after_open_quote",
+   "p": {
+    "roles": [
+     0.024608,
+     0.16047,
+     0.81491,
+     1.5423e-05
+    ],
+    "hypothesis": [
+     0.19574,
+     0.030018,
+     0.7741,
+     0.000139
+    ]
+   }
+  },
+  {
+   "suite": "context_defined",
+   "type": "C0_context",
+   "name": "after_by_agent",
+   "p": {
+    "roles": [
+     0.027794,
+     0.81226,
+     0.15994,
+     5.6551e-06
+    ],
+    "hypothesis": [
+     0.026885,
+     0.8903,
+     0.082811,
+     8.3888e-07
+    ]
+   }
+  },
+  {
+   "suite": "context_defined",
+   "type": "C4_random_init_2L",
+   "name": "{'rand_unit': 0, 'entropy': 3.641}",
+   "p": {
+    "roles": [
+     0.93098,
+     0.040904,
+     0.02811,
+     6.4811e-06
+    ],
+    "hypothesis": [
+     0.98062,
+     0.010894,
+     0.008484,
+     2.3362e-07
+    ]
+   }
+  },
+  {
+   "suite": "context_defined",
+   "type": "C4_random_init_2L",
+   "name": "{'rand_unit': 255, 'entropy': 3.984}",
+   "p": {
+    "roles": [
+     0.11285,
+     0.053305,
+     0.83381,
+     3.3407e-05
+    ],
+    "hypothesis": [
+     0.57102,
+     0.036504,
+     0.39244,
+     2.9375e-05
+    ]
+   }
+  },
+  {
+   "suite": "context_defined",
+   "type": "C2b_context_15_5",
+   "name": "{'cat_a': 'after_open_quote', 'cat_b': 'after_by_agent'}",
+   "p": {
+    "roles": [
+     0.090815,
+     0.31698,
+     0.59214,
+     6.449e-05
+    ],
+    "hypothesis": [
+     0.63878,
+     0.059416,
+     0.30166,
+     0.00014724
+    ]
+   }
+  },
+  {
+   "suite": "context_defined",
+   "type": "C4_random_init_2L",
+   "name": "{'rand_unit': 7, 'entropy': 3.641}",
+   "p": {
+    "roles": [
+     0.5742,
+     0.23936,
+     0.18641,
+     2.6068e-05
+    ],
+    "hypothesis": [
+     0.7894,
+     0.13718,
+     0.073424,
+     3.7773e-06
+    ]
+   }
+  },
+  {
+   "suite": "context_defined",
+   "type": "C2b_context_15_5",
+   "name": "{'cat_a': 'after_by_agent', 'cat_b': 'after_through'}",
+   "p": {
+    "roles": [
+     0.011528,
+     0.80815,
+     0.18032,
+     6.72e-07
+    ],
+    "hypothesis": [
+     0.03993,
+     0.9088,
+     0.051271,
+     1.3132e-07
+    ]
+   }
+  },
+  {
+   "suite": "context_defined",
+   "type": "C0_context",
+   "name": "before_close_paren",
+   "p": {
+    "roles": [
+     0.29963,
+     0.43595,
+     0.26442,
+     6.7725e-07
+    ],
+    "hypothesis": [
+     0.85099,
+     0.069854,
+     0.079154,
+     1.0296e-06
+    ]
+   }
+  },
+  {
+   "suite": "context_defined",
+   "type": "C0_context",
+   "name": "after_through",
+   "p": {
+    "roles": [
+     0.72956,
+     0.14366,
+     0.12677,
+     8.3743e-06
+    ],
+    "hypothesis": [
+     0.94902,
+     0.022319,
+     0.028657,
+     1.4743e-06
+    ]
+   }
+  },
+  {
+   "suite": "context_defined",
+   "type": "C2b_context_15_5",
+   "name": "{'cat_a': 'after_between', 'cat_b': 'repeated_in_context'}",
+   "p": {
+    "roles": [
+     0.14202,
+     0.81729,
+     0.04069,
+     5.2927e-07
+    ],
+    "hypothesis": [
+     0.28808,
+     0.69106,
+     0.020868,
+     6.0566e-08
+    ]
+   }
+  },
+  {
+   "suite": "context_defined",
+   "type": "C0_context",
+   "name": "before_semicolon",
+   "p": {
+    "roles": [
+     0.28778,
+     0.53765,
+     0.17454,
+     2.7658e-05
+    ],
+    "hypothesis": [
+     0.16425,
+     0.64962,
+     0.18612,
+     5.8075e-06
+    ]
+   }
+  },
+  {
+   "suite": "context_defined",
+   "type": "C0_context",
+   "name": "after_between",
+   "p": {
+    "roles": [
+     0.096404,
+     0.80718,
+     0.096401,
+     1.3481e-05
+    ],
+    "hypothesis": [
+     0.2015,
+     0.62067,
+     0.17782,
+     2.0412e-06
+    ]
+   }
+  },
+  {
+   "suite": "context_defined",
+   "type": "C2b_context_15_5",
+   "name": "{'cat_a': 'before_semicolon', 'cat_b': 'after_during'}",
+   "p": {
+    "roles": [
+     0.56029,
+     0.20612,
+     0.23355,
+     3.7009e-05
+    ],
+    "hypothesis": [
+     0.62852,
+     0.14024,
+     0.23121,
+     1.9611e-05
+    ]
+   }
+  },
+  {
+   "suite": "context_defined",
+   "type": "C2b_context_15_5",
+   "name": "{'cat_a': 'after_through', 'cat_b': 'before_close_paren'}",
+   "p": {
+    "roles": [
+     0.15726,
+     0.29381,
+     0.54889,
+     4.1085e-05
+    ],
+    "hypothesis": [
+     0.5617,
+     0.097608,
+     0.34068,
+     1.7526e-05
+    ]
+   }
+  },
+  {
+   "suite": "context_defined",
+   "type": "C0_context",
+   "name": "after_during",
+   "p": {
+    "roles": [
+     0.12598,
+     0.8215,
+     0.052515,
+     3.9308e-06
+    ],
+    "hypothesis": [
+     0.25418,
+     0.60975,
+     0.13605,
+     1.154e-05
+    ]
+   }
+  },
+  {
+   "suite": "context_defined",
+   "type": "C2b_context_15_5",
+   "name": "{'cat_a': 'before_period', 'cat_b': 'after_between'}",
+   "p": {
+    "roles": [
+     0.17528,
+     0.039109,
+     0.78547,
+     0.00014104
+    ],
+    "hypothesis": [
+     0.041817,
+     0.0064129,
+     0.95174,
+     3.3651e-05
+    ]
+   }
+  },
+  {
+   "suite": "context_defined",
+   "type": "C2b_context_15_5",
+   "name": "{'cat_a': 'repeated_in_context', 'cat_b': 'after_open_quote'}",
+   "p": {
+    "roles": [
+     0.017852,
+     0.52172,
+     0.46041,
+     2.0902e-05
+    ],
+    "hypothesis": [
+     0.059975,
+     0.11205,
+     0.82791,
+     7.0222e-05
+    ]
+   }
+  },
+  {
+   "suite": "context_defined",
+   "type": "C4_random_init_2L",
+   "name": "{'rand_unit': 19, 'entropy': 3.884}",
+   "p": {
+    "roles": [
+     0.087188,
+     0.26856,
+     0.64422,
+     2.9248e-05
+    ],
+    "hypothesis": [
+     0.044091,
+     0.17438,
+     0.78152,
+     4.2376e-06
+    ]
+   }
+  },
+  {
+   "suite": "context_defined",
+   "type": "C4_random_init_2L",
+   "name": "{'rand_unit': 42, 'entropy': 4.222}",
+   "p": {
+    "roles": [
+     0.0003336,
+     0.99445,
+     0.0052184,
+     1.1795e-08
+    ],
+    "hypothesis": [
+     0.0007064,
+     0.99469,
+     0.0046063,
+     1.4091e-09
+    ]
+   }
+  },
+  {
+   "suite": "context_defined",
+   "type": "C0_context",
+   "name": "repeated_in_context",
+   "p": {
+    "roles": [
+     0.8141,
+     0.11018,
+     0.075721,
+     6.4225e-06
+    ],
+    "hypothesis": [
+     0.85045,
+     0.10157,
+     0.047978,
+     9.0802e-07
+    ]
+   }
+  },
+  {
+   "suite": "context_defined",
+   "type": "C0_context",
+   "name": "inside_open_paren",
+   "p": {
+    "roles": [
+     0.055935,
+     0.53069,
+     0.41329,
+     8.4091e-05
+    ],
+    "hypothesis": [
+     0.22138,
+     0.36499,
+     0.41357,
+     5.7835e-05
+    ]
+   }
+  }
+ ],
+ "_meta": {
+  "weights": "bf16",
+  "readout": "label probabilities, no sampling",
+  "device": "NVIDIA A40",
+  "torch": "2.14.1+cu130",
+  "seconds": 548
+ }
+}
