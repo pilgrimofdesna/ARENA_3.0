@@ -462,13 +462,18 @@ B.read("communities-read", f"""
 # ================================================================ 6
 WRITES = {m: J(f"05_writes_fb1_{m}") for m in ("Qwen3-0.6B-Base", "Qwen3-1.7B-Base", "Qwen3-4B-Base", "Llama-3.1-8B-Instruct") if (ROOT / f"results/05_writes_fb1_{m}.json").exists()}
 cells = [(m, r) for m, d in WRITES.items() for r in d["layers"]]
-source = [(m, r, r["jlens"]["many_heads"]) for m, r in cells]                       # the rulers of the source
-holds = [(m, r) for m, r, g in source if g["low"]["n"] >= 10 and g["low"]["ci"][0] > g["all"]["ci"][1]]
-light = [(m, r) for m, r in cells if (g := r["direct"]["one_row_cos"])["low"]["n"] >= 10 and g["low"]["ci"][0] > g["all"]["ci"][1]]
-L17 = next(r for m, r in cells if m == "Qwen3-0.6B-Base" and r["layer"] == 17)
-trap = next(r for m, r in cells if m == "Qwen3-0.6B-Base" and r["layer"] == 22)
-assert len(holds) == len(cells) and trap["jlens"]["rank_r"]["many_heads"] > .1
+RULERS = {"원문의 자": ("jlens", "many_heads"), "가벼운 자": ("direct", "one_row_cos")}
+group = lambda r, ruler: r[RULERS[ruler][0]][RULERS[ruler][1]]
+apart = lambda g: g["low"]["ci"][0] > g["all"]["ci"][1]                                # the low group stands clear of all neurons
+layer = lambda m, l: next(r for name, r in cells if name == m and r["layer"] == l)
+small, big = layer("Qwen3-0.6B-Base", 17), layer("Llama-3.1-8B-Instruct", 19)
+light = [r for m, r in cells if apart(group(r, "가벼운 자"))]
+bowl, slope = group(big, "가벼운 자"), big["direct"]["rank_r"]["one_row_cos"]
+assert all(apart(group(r, "원문의 자")) for m, r in cells) and not apart(group(small, "가벼운 자"))
+assert all(group(r, "원문의 자")["low"]["share"] > 2 * group(r, "원문의 자")["all"]["share"] for m, r in cells if (m, r["layer"]) != ("Llama-3.1-8B-Instruct", 12))
+assert slope > .15 and apart(bowl) and bowl["middle"]["share"] < bowl["high"]["share"] < bowl["low"]["share"]
 pc = lambda g: f"{g['share']:.0%}"
+n_low = lambda ruler: sorted(group(r, ruler)["low"]["n"] for m, r in cells)
 
 B.md("s6", """
 ---
@@ -494,23 +499,30 @@ B.md("s6", """
 #### Cell 10 · 같은 주장, 두 벌의 자
 
 - **이번 셀의 질문:** 안 읽히는 뉴런은 정말 뒤 층의 query 쪽으로 더 말하는가?
-- **출력에서 볼 것:** 자마다 "안 읽히는 뉴런"과 "모든 뉴런"을 견준다. 그다음 순위상관의 부호가 그 비교와 같은 말을 하는지 본다.
+- **출력에서 볼 것:** 그림에서 선마다 맨 왼쪽 점과 나머지 두 점을 견준다. 그다음 표에서 순위상관의 부호가 그 비교와 같은 말을 하는지 본다.
 - **해석 범위:** 가중치에서 잰 관계다. 그 head가 실제 글에서 이 뉴런을 읽어 무엇을 바꾸는지는 재지 않았다.
 """)
 B.code("queries", """
-WHO = {"Qwen3-0.6B-Base": "0.6B", "Qwen3-1.7B-Base": "1.7B", "Qwen3-4B-Base": "4B", "Llama-3.1-8B-Instruct": "Llama 8B"}
-writes = {short: result(f"05_writes_fb1_{m}")["layers"] for m, short in WHO.items() if (ROOT / f"results/05_writes_fb1_{m}.json").exists()}
-def low(g): return "없음" if not g["n"] else f"{g['share']:.0%} [{g['ci'][0]:.0%}, {g['ci'][1]:.0%}]"
-def three(r, lens, ruler): return [low(r[lens][ruler]["low"]), f"{r[lens][ruler]['all']['share']:.0%}", f"{r[lens]['rank_r'][ruler]:+.2f}"]
+WHO = {"Qwen3-0.6B-Base": ("0.6B", "#257de0"), "Qwen3-1.7B-Base": ("1.7B", "#00b894"), "Llama-3.1-8B-Instruct": ("Llama 8B", "#f47230")}
+writes = [(name, color, r) for m, (name, color) in WHO.items() if (ROOT / f"results/05_writes_fb1_{m}.json").exists() for r in result(f"05_writes_fb1_{m}")["layers"]]
+RULERS = [("원문의 자", "jlens", "many_heads", "ruler of the paper"), ("가벼운 자", "direct", "one_row_cos", "light ruler")]
+def low(g): return f"{g['share']:.0%} [{g['ci'][0]:.0%}, {g['ci'][1]:.0%}]"
 with folded("결과 9 · 안 읽히는 뉴런은 query 쪽으로 말하는가"):
-    table(["query가 읽는 뉴런의 몫"] + [f"{name}: {c}" for name in ("원문의 자", "가벼운 자") for c in ("안 읽히는 뉴런", "모든 뉴런", "순위상관")],
-          [[f"{m} {r['layer']}층", *three(r, "jlens", "many_heads"), *three(r, "direct", "one_row_cos")] for m, rows in writes.items() for r in rows],
-          note="원문의 자에서는 여러 head가 읽는 뉴런의 몫, 가벼운 자에서는 행 하나와 나란한 뉴런의 몫. 대괄호는 95% 구간")
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.3), sharey=True)
+    for ax, (_, lens, ruler, title) in zip(axes, RULERS):
+        for name, color, r in writes:
+            seen = name in ax.get_legend_handles_labels()[1]
+            ax.plot([0, 1, 2], [r[lens][ruler][k]["share"] for k in ("low", "middle", "high")], "o-", lw=2, ms=5, color=color, label=None if seen else name)
+        ax.set_xticks([0, 1, 2], ["not readable\\nas words", "in between", "readable\\nas words"]); ax.set_title(title, fontsize=10); ax.set_ylim(0, 1)
+    axes[0].set_ylabel("share read by later queries"); axes[1].legend(fontsize=8)
+    table(["query가 읽는 뉴런의 몫"] + [f"{ruler[0]}: {c}" for ruler in RULERS for c in ("안 읽히는 뉴런", "모든 뉴런", "순위상관")],
+          [[f"{name} {r['layer']}층"] + [c for _, lens, ruler, _ in RULERS for c in (low(r[lens][ruler]["low"]), f"{r[lens][ruler]['all']['share']:.0%}", f"{r[lens]['rank_r'][ruler]:+.2f}")] for name, _, r in writes],
+          note="그림의 선 하나가 층 하나다. 원문의 자에서는 여러 head가 읽는 뉴런의 몫, 가벼운 자에서는 행 하나와 나란한 뉴런의 몫. 대괄호는 95% 구간")
 """)
 B.read("queries-read", f"""
-- **원문의 자로 재면 주장이 선다.** 잰 {len(cells)}개 층 모두에서, 여러 head가 읽는 뉴런은 안 읽히는 쪽에 훨씬 많다. 0.6B의 17층에서는 {pc(L17['jlens']['many_heads']['low'])} 대 {pc(L17['jlens']['many_heads']['all'])}이다. 원문의 값(안 읽히는 쪽 53–76%, 전체 23–36%)처럼 안 읽히는 쪽이 몇 배 많다.
-- **가벼운 자로 재면 거의 안 보인다.** 같은 층, 같은 뉴런에서 {pc(L17['direct']['one_row_cos']['low'])} 대 {pc(L17['direct']['one_row_cos']['all'])}이고 순위상관은 {L17['direct']['rank_r']['one_row_cos']:+.2f}이다. 뒤 층이 바꾸어 놓은 낱말 방향을 모르고, head 전체가 아니라 행 하나만 보기 때문이다. 자를 바꾸어 놓고 "주장이 틀렸다"고 적으면 안 된다.
-- **순위상관은 이 주장을 시험하지 못한다.** 0.6B의 {trap['layer']}층을 본다. 순위상관이 {trap['jlens']['rank_r']['many_heads']:+.2f}, **양수**다. 잘 읽힐수록 query도 크게 읽는 듯 보인다. 그런데 안 읽히는 뉴런만 보면 {pc(trap['jlens']['many_heads']['low'])}이고 전체는 {pc(trap['jlens']['many_heads']['all'])}이다. 주장은 **맨 아래 꼬리**에 대한 것인데, 순위상관은 가운데에 몰린 뉴런 수천 개가 정한다.
+- **원문의 자로 재면 주장이 선다.** 잰 {len(cells)}개 층 모두에서, 여러 head가 읽는 뉴런은 안 읽히는 쪽에 더 많다. Llama의 12층을 빼면 모두 전체의 두 배가 넘는다. 0.6B의 17층에서는 {pc(group(small, '원문의 자')['low'])} 대 {pc(group(small, '원문의 자')['all'])}, Llama의 19층에서는 {pc(group(big, '원문의 자')['low'])} 대 {pc(group(big, '원문의 자')['all'])}이다. 원문이 보고한 값은 53–76% 대 23–36%다.
+- **순위상관은 이 주장을 시험하지 못한다.** Llama의 19층을 가벼운 자로 본다. 순위상관은 {slope:+.2f}, **양수**다. 이것만 보면 잘 읽히는 뉴런일수록 query도 크게 읽는다. 그런데 안 읽히는 뉴런만 떼어 보면 {pc(bowl['low'])}로, 전체({pc(bowl['all'])})보다 훨씬 많다. 양 끝이 높고 가운데({pc(bowl['middle'])})가 낮은 **U자 모양**이기 때문이다. 순위상관은 한쪽으로 기우는 관계만 본다. 게다가 뉴런 대부분은 가운데에 있다.
+- **자를 바꾸면 보이던 것이 안 보이기도 한다.** 가벼운 자로는 {len(cells)}개 층 가운데 {len(light)}개에서만 구간이 갈린다. 0.6B의 17층에서는 {pc(group(small, '가벼운 자')['low'])} 대 {pc(group(small, '가벼운 자')['all'])}이고 구간이 겹친다. 가벼운 자는 뒤 층이 바꾸어 놓은 낱말 방향을 모르고, head 전체가 아니라 행 하나만 본다. 이 자로 재고 "주장이 틀렸다"고 적으면 안 된다.
 - 다른 사람의 주장을 기각하기 전에 두 가지를 맞춘다. **같은 자로 쟀는가? 주장이 말한 그 무리를 보았는가?**
 """)
 
