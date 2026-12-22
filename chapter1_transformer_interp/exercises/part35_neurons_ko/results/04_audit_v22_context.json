@@ -4,7 +4,71 @@
   "all_lengths_equal_20": true,
   "context_free_auroc_v21_vs_v22": {
     "v21_token_class": 1.0,
-    "v22_context_defined": 0.33125
+    "v22_context_defined": 0.33125,
+    "v22_one_tok_neighbor": 0.934375
+  },
+  "n_unique_20_diagnostic": {
+    "C0_context": {
+      "n_eq_20": 10,
+      "n": 10,
+      "min": 20,
+      "median": 20.0,
+      "max": 20
+    },
+    "C2b_context_15_5": {
+      "n_eq_20": 9,
+      "n": 10,
+      "min": 19,
+      "median": 20.0,
+      "max": 20
+    },
+    "C4_random_init_2L": {
+      "n_eq_20": 0,
+      "n": 6,
+      "min": 14,
+      "median": 16.5,
+      "max": 19
+    },
+    "real": {
+      "n_eq_20": 2,
+      "n": 16,
+      "min": 12,
+      "median": 17.0,
+      "max": 20
+    },
+    "real_retest": {
+      "n_eq_20": 2,
+      "n": 4,
+      "min": 16,
+      "median": 19.5,
+      "max": 20
+    }
+  },
+  "cross_suite_real16_anchoring": {
+    "flash_lite": {
+      "n_real": 16,
+      "real_packets_byte_identical": true,
+      "v21_single_k": 3,
+      "v22_single_k": 8,
+      "exact_4label_stability_k": 4,
+      "exact_4label_stability_rate": 0.25
+    },
+    "flash": {
+      "n_real": 16,
+      "real_packets_byte_identical": true,
+      "v21_single_k": 0,
+      "v22_single_k": 0,
+      "exact_4label_stability_k": 14,
+      "exact_4label_stability_rate": 0.875
+    },
+    "pro": {
+      "n_real": 16,
+      "real_packets_byte_identical": true,
+      "v21_single_k": 4,
+      "v22_single_k": 0,
+      "exact_4label_stability_k": 11,
+      "exact_4label_stability_rate": 0.6875
+    }
   },
   "judges": {
     "trivial_constant_token": {
@@ -73,8 +137,12 @@
       },
       "rogan_gladen_single": null,
       "rg_denom": 0.0,
+      "retest_k": 4,
+      "retest_n": 4,
       "retest_agreement": 1.0,
+      "passes_nonadjacent_repeat_c0": false,
       "beats_context_free_rule": false,
+      "beats_1tok_neighbor_rule": false,
       "by_type_counts": {
         "C4_random_init_2L": {
           "single_job": 0,
@@ -174,8 +242,12 @@
       },
       "rogan_gladen_single": null,
       "rg_denom": 0.0,
+      "retest_k": 4,
+      "retest_n": 4,
       "retest_agreement": 1.0,
+      "passes_nonadjacent_repeat_c0": false,
       "beats_context_free_rule": false,
+      "beats_1tok_neighbor_rule": false,
       "by_type_counts": {
         "C4_random_init_2L": {
           "single_job": 0,
@@ -205,6 +277,111 @@
           "single_job": 6,
           "related_dual": 0,
           "unrelated_multi": 10,
+          "uninterpretable": 0
+        }
+      }
+    },
+    "one_tok_neighbor": {
+      "real_single": {
+        "k": 0,
+        "n": 16,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.2059072142078227
+        ]
+      },
+      "real_single_or_related": {
+        "k": 0,
+        "n": 16,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.2059072142078227
+        ]
+      },
+      "C0_context_single": {
+        "k": 9,
+        "n": 10,
+        "rate": 0.9,
+        "ci": [
+          0.5549838829718047,
+          0.9974714214555382
+        ]
+      },
+      "C2b_caught_multi": {
+        "k": 10,
+        "n": 10,
+        "rate": 1.0,
+        "ci": [
+          0.6915028921812392,
+          1.0
+        ]
+      },
+      "C2b_testable_caught": {
+        "k": 9,
+        "n": 9,
+        "rate": 1.0,
+        "ci": [
+          0.6637328831200572,
+          1.0
+        ]
+      },
+      "C2b_false_unification": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.3084971078187607
+        ]
+      },
+      "C4_2L_non_single": {
+        "k": 6,
+        "n": 6,
+        "rate": 1.0,
+        "ci": [
+          0.5407418735600995,
+          1.0
+        ]
+      },
+      "rogan_gladen_single": 0.0,
+      "rg_denom": 0.8999999999999999,
+      "retest_k": 4,
+      "retest_n": 4,
+      "retest_agreement": 1.0,
+      "passes_nonadjacent_repeat_c0": false,
+      "beats_context_free_rule": true,
+      "beats_1tok_neighbor_rule": false,
+      "by_type_counts": {
+        "C4_random_init_2L": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 6,
+          "uninterpretable": 0
+        },
+        "real_retest": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 4,
+          "uninterpretable": 0
+        },
+        "C2b_context_15_5": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 10,
+          "uninterpretable": 0
+        },
+        "C0_context": {
+          "single_job": 9,
+          "related_dual": 0,
+          "unrelated_multi": 1,
+          "uninterpretable": 0
+        },
+        "real": {
+          "single_job": 0,
+          "related_dual": 0,
+          "unrelated_multi": 16,
           "uninterpretable": 0
         }
       }
@@ -275,8 +452,12 @@
       },
       "rogan_gladen_single": 0.0,
       "rg_denom": 0.10000000000000009,
+      "retest_k": 0,
+      "retest_n": 4,
       "retest_agreement": 0.0,
+      "passes_nonadjacent_repeat_c0": false,
       "beats_context_free_rule": false,
+      "beats_1tok_neighbor_rule": false,
       "by_type_counts": {
         "C4_random_init_2L": {
           "single_job": 2,
@@ -376,8 +557,12 @@
       },
       "rogan_gladen_single": 0.0,
       "rg_denom": 1.0,
+      "retest_k": 4,
+      "retest_n": 4,
       "retest_agreement": 1.0,
+      "passes_nonadjacent_repeat_c0": true,
       "beats_context_free_rule": true,
+      "beats_1tok_neighbor_rule": true,
       "by_type_counts": {
         "C4_random_init_2L": {
           "single_job": 0,
@@ -477,8 +662,12 @@
       },
       "rogan_gladen_single": 0.0,
       "rg_denom": 1.0,
+      "retest_k": 4,
+      "retest_n": 4,
       "retest_agreement": 1.0,
+      "passes_nonadjacent_repeat_c0": true,
       "beats_context_free_rule": true,
+      "beats_1tok_neighbor_rule": true,
       "by_type_counts": {
         "C4_random_init_2L": {
           "single_job": 0,
@@ -524,8 +713,10 @@
       },
       "raw_binary_agree": 0.5,
       "raw_four_label_agree": 0.125,
+      "expected_agree_pe": 0.5,
       "kappa": 0.0,
       "kappa_degenerate": true,
+      "kappa_status": "degenerate_zero_one_constant",
       "mcnemar_exact_p": 0.0078125
     },
     "flash_lite_vs_pro": {
@@ -538,8 +729,10 @@
       },
       "raw_binary_agree": 0.5,
       "raw_four_label_agree": 0.0625,
+      "expected_agree_pe": 0.5,
       "kappa": 0.0,
       "kappa_degenerate": true,
+      "kappa_status": "degenerate_zero_one_constant",
       "mcnemar_exact_p": 0.0078125
     },
     "flash_vs_pro": {
@@ -552,8 +745,10 @@
       },
       "raw_binary_agree": 1.0,
       "raw_four_label_agree": 0.375,
-      "kappa": 1.0,
+      "expected_agree_pe": 1.0,
+      "kappa": null,
       "kappa_degenerate": true,
+      "kappa_status": "undefined_0_over_0",
       "mcnemar_exact_p": 1.0
     }
   },
@@ -568,8 +763,10 @@
       },
       "raw_binary_agree": 0.5652173913043478,
       "raw_four_label_agree": 0.2608695652173913,
+      "expected_agree_pe": 0.5122873345935728,
       "kappa": 0.1085271317829456,
       "kappa_degenerate": false,
+      "kappa_status": "defined",
       "mcnemar_exact_p": 0.01181793212890625
     },
     "flash_lite_vs_pro": {
@@ -582,8 +779,10 @@
       },
       "raw_binary_agree": 0.5652173913043478,
       "raw_four_label_agree": 0.2391304347826087,
+      "expected_agree_pe": 0.5122873345935728,
       "kappa": 0.1085271317829456,
       "kappa_degenerate": false,
+      "kappa_status": "defined",
       "mcnemar_exact_p": 0.01181793212890625
     },
     "flash_vs_pro": {
@@ -596,12 +795,14 @@
       },
       "raw_binary_agree": 1.0,
       "raw_four_label_agree": 0.7608695652173914,
+      "expected_agree_pe": 0.6597353497164462,
       "kappa": 1.0,
       "kappa_degenerate": false,
+      "kappa_status": "defined",
       "mcnemar_exact_p": 1.0
     }
   },
   "_meta": {
-    "note": "Book 4 v2.2 context-defined controls (all len=20) + context-free embed-cos baseline + 2x2 agreement tables"
+    "note": "Book 4 v2.2.1 context controls + 1-tok-neighbor baseline + batch-anchoring drift + exact 0/0 kappa handling"
   }
 }

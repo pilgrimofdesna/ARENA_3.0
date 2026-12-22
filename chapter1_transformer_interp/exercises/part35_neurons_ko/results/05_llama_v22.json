@@ -539,11 +539,16 @@
     "bank": {
       "orig_capital_letter_auc": 0.5,
       "prefix_char_ngram_auc": {
-        "mean": 0.8533333333333332,
+        "mean": 0.8114666666666668,
         "range": [
-          0.7733333333333333,
-          0.9422222222222222
-        ]
+          0.64,
+          0.9111111111111111
+        ],
+        "range_95": [
+          0.6751111111111111,
+          0.9101111111111111
+        ],
+        "fit_mode": "in_fold_50splits_seed17"
       },
       "lowercase_native_50splits": {
         "1": {
@@ -595,11 +600,16 @@
     "python": {
       "orig_capital_letter_auc": 0.8666666666666667,
       "prefix_char_ngram_auc": {
-        "mean": 0.8262222222222222,
+        "mean": 0.7956444444444445,
         "range": [
-          0.7333333333333333,
+          0.6088888888888889,
           0.9244444444444444
-        ]
+        ],
+        "range_95": [
+          0.6361111111111111,
+          0.8977777777777778
+        ],
+        "fit_mode": "in_fold_50splits_seed17"
       },
       "lowercase_native_50splits": {
         "1": {
@@ -651,11 +661,16 @@
     "apple": {
       "orig_capital_letter_auc": 1.0,
       "prefix_char_ngram_auc": {
-        "mean": 0.8937777777777779,
+        "mean": 0.8571555555555556,
         "range": [
-          0.8444444444444444,
+          0.6977777777777778,
           0.9555555555555556
-        ]
+        ],
+        "range_95": [
+          0.7215555555555555,
+          0.9511111111111111
+        ],
+        "fit_mode": "in_fold_50splits_seed17"
       },
       "lowercase_native_50splits": {
         "1": {

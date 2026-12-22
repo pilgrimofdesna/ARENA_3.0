@@ -7,8 +7,7 @@ Fixes ALL remaining GPU-dependent round-2 review items cleanly in ~6 minutes on 
              with 95% bootstrap CIs and paired differences (`relp - |a|`).
      - R5.2: Last-token `LayerNec` using the EXACT same intervention as `eval_community_kl` (not all-pos),
              plus oracle pass rates on all 60 AND restricted to the passable (`LayerNec >= 0.7`) subset.
-     - R5.3: Lowercase natural homonyms (50 splits, 95% range) + capitalization & char 2-4-gram surface baselines
-             + `apple` case-swap diagnostic.
+     - R5.3: Lowercase natural homonyms (50 splits, 95% range) + capitalization & in-fold char 2-4-gram surface baselines.
   2. 06_llama_v22.json:
      - R6.2: Answer-position positive control vector (`d_ans`, read at `Answer (TRUE or FALSE):`) vs bare-statement
              vector (`d_bare`) vs norm-matched random direction at scales x1 and x2 (plus norms & cosine).
@@ -347,7 +346,7 @@ def run_bf16_suite(res_5b: dict):
             n_passable += int(can_pass)
             for k in (32, 128, 512):
                 top_k = [(l, j) for _, l, j in flat[:k]]
-                ev = nl.eval_community_kl(m, ids, top_k, [], token_pos=-1, tau_nec=0.7, tau_suff=0.2)
+                ev = nl.eval_community_kl(m, ids, top_k, [], layer_ids=comm_layers, token_pos=-1, tau_nec=0.7, tau_suff=0.2)
                 for bucket in ([oracle_all[str(k)], oracle_passable[str(k)]] if can_pass else [oracle_all[str(k)]]):
                     bucket["n"] += 1
                     bucket["nec"] += int(ev["nec"] >= 0.7)
@@ -365,8 +364,8 @@ def run_bf16_suite(res_5b: dict):
     print(f"    last-tok LayerNec>=0.7: {n_passable}/60 | med={ {d: round(x,3) for d,x in res_5c_v22['layer_nec_last_tok_median'].items()} }", flush=True)
     print(f"    oracle on passable ({n_passable}): k=32 {oracle_passable['32']['pass_all']}/{n_passable}, k=128 {oracle_passable['128']['pass_all']}/{n_passable}, k=512 {oracle_passable['512']['pass_all']}/{n_passable}", flush=True)
 
-    # --- R5.3: Lowercase natural homonyms (50 splits) + capitalization & char 2-4-gram baselines + apple case-swap ---
-    print("  [R5.3] Lowercase natural homonyms (50 splits) + surface baselines + apple case-swap...", flush=True)
+    # --- R5.3: Lowercase natural homonyms (50 splits) + capitalization & in-fold char 2-4-gram baselines ---
+    print("  [R5.3] Lowercase natural homonyms (50 splits) + surface baselines...", flush=True)
     sae_path = hf_hub_download(repo_id="Goodfire/Llama-3.1-8B-Instruct-SAE-l19", filename="Llama-3.1-8B-Instruct-SAE-l19.pth", token=HF_TOK)
     sd = torch.load(sae_path, map_location="cpu", weights_only=True)
     W_enc = sd["encoder_linear.weight"].T.to(device=dev, dtype=torch.float32)
@@ -407,16 +406,17 @@ def run_bf16_suite(res_5b: dict):
             cap_scores.append(1.0 if mm and mm.group(0)[0].isupper() else 0.0)
             prefixes.append(t[:mm.start()].lower() if mm else t.lower())
         cap_auc = auc(ny, cap_scores)
-        # Surface baseline 2: char 2-4-gram LR on lowercased text BEFORE homonym (10 splits)
-        vec = TfidfVectorizer(analyzer="char", ngram_range=(2, 4), min_df=2)
-        X_ch = vec.fit_transform(prefixes)
-        rs_ch = np.random.default_rng(7)
+        # Surface baseline 2: strictly IN-FOLD char 2-4-gram LR on lowercased text BEFORE homonym (paired 50 splits, seed=17)
+        rs_ch = np.random.default_rng(17)
         ch_aucs = []
-        for _ in range(10):
+        for _ in range(50):
             pi = rs_ch.permutation(30); ni = rs_ch.permutation(30) + 30
             tri = np.concatenate([pi[:15], ni[:15]]); tei = np.concatenate([pi[15:], ni[15:]])
-            clf = LogisticRegression(C=1.0, max_iter=300).fit(X_ch[tri], ny[tri])
-            ch_aucs.append(auc(ny[tei], clf.decision_function(X_ch[tei])))
+            vec = TfidfVectorizer(analyzer="char", ngram_range=(2, 4), min_df=2)
+            X_tr_ch = vec.fit_transform([prefixes[i] for i in tri])
+            X_te_ch = vec.transform([prefixes[i] for i in tei])
+            clf = LogisticRegression(C=1.0, max_iter=300).fit(X_tr_ch, ny[tri])
+            ch_aucs.append(auc(ny[tei], clf.decision_function(X_te_ch)))
 
         # Strictly LOWERCASED sentences (removes all letter-case cues!)
         low_txt = [t.lower() for t in orig_txt]

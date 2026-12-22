@@ -54,7 +54,7 @@
 - `[대수]` SwiGLU 뉴런에서 SiLU 게이트 비율 $s = \sigma(W_{\text{gate}}x)$를 역전파 시 상수로 고정(`detach`)하면, $h(x) = s \odot (W_{\text{gate}}x) \odot (W_{\text{up}}x)$는 입력 $x$에 대해 **2차(쌍선형)** 함수가 된다.
   $$\frac{\partial h}{\partial x} x = \text{diag}(s)\big[\text{diag}(W_{\text{up}}x) W_{\text{gate}} + \text{diag}(W_{\text{gate}}x) W_{\text{up}}\big]x = 2\,h(x)$$
 - **2D 예시:** $f(x) = x \cdot x = x^2$라면 $f'(x) \cdot x = (2x)x = 2f(x)$! 단순 `입력 × 기울기`를 쓰면 실제 기여도의 **2배**가 계산된다.
-- **교재에서 결론을 바꾸는 곳 (`⑤`):** `gate`와 `up` 분기 기울기에 **$\frac{1}{2}$ (LRP Half-Rule)**을 곱해야 층 전체 귀인 합계가 목표 로짓 차이와 맞는 보존성(completeness)이 성립한다.
+- **교재에서 결론을 바꾸는 곳 (`⑤`):** **모든 층(`layer_ids=None`)**에서 SwiGLU `gate`·`up` 분기 기울기에 **$\frac{1}{2}$ (LRP Half-Rule)**을 곱하고 어텐션 softmax 가중치와 RMSNorm 스케일(`rstd`)을 상수로 분리(`detach`)해야, 전체 임베딩 귀인 합계가 목표 로짓 차이와 일치하는 전역 보존성(completeness $\approx 1.0$)이 성립한다.
 
 ---
 

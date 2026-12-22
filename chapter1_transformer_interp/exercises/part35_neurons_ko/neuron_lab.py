@@ -1712,6 +1712,7 @@ def eval_community_kl(
     community: Sequence[tuple[int, int]],
     hubs: Sequence[tuple[int, int]],
     *,
+    layer_ids: Sequence[int] | None = None,
     token_pos: int = -1,
     tau_nec: float = 0.7,
     tau_suff: float = 0.2,
@@ -1722,7 +1723,7 @@ def eval_community_kl(
       Suff = KL(clean || C|S) <= 0.2 (C와 허브만 남기고 나머지 S층 MLP 제거)"""
     device = next(model.parameters()).device
     ids = input_ids.to(device)
-    S_layers = sorted({l for l, _ in community})
+    S_layers = sorted(set(layer_ids)) if layer_ids is not None else sorted({l for l, _ in community})
     comm_by_l = {l: {j for ll, j in community if ll == l} for l in S_layers}
     hub_by_l = {l: {j for ll, j in hubs if ll == l} for l in S_layers}
 
