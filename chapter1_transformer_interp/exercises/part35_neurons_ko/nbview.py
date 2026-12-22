@@ -1,0 +1,99 @@
+"""결과를 접어 두는 표시 도구. notebook에서 읽을 필요는 없는 배관이다.
+
+    with folded("결과 1 · 무엇을 쟀나"):      # 제목만 보이고, 눌러야 표와 그림이 열린다
+        table(["조건", "손실"], [["원래", "3.17"], ...])
+        plt.plot(...)
+
+예측을 적기 전에 숫자가 눈에 들어오지 않게 하려고 쓴다.
+"""
+from __future__ import annotations
+
+import base64
+import contextlib
+import html
+import io
+
+_parts: list | None = None          # folded 블록이 열려 있는 동안 (종류, 내용)을 순서대로 모은다
+
+
+class _Writer(io.TextIOBase):
+    def write(self, s: str) -> int:
+        if _parts and _parts[-1][0] == "text":
+            _parts[-1] = ("text", _parts[-1][1] + s)
+        else:
+            _parts.append(("text", s))
+        return len(s)
+
+
+def table(head: list[str], rows: list[list], note: str = "") -> None:
+    """표 하나. folded 블록 밖에서는 글로 찍는다."""
+    rows = [[str(c) for c in r] for r in rows]
+    if _parts is None:
+        print("\n".join(" | ".join(r) for r in [head, *rows]) + (f"\n{note}" if note else ""))
+    else:
+        _parts.append(("table", (head, rows, note)))
+
+
+def _as_html(kind: str, x) -> str:
+    if kind == "text":
+        return f"<pre style='white-space:pre-wrap;margin:6px 0'>{html.escape(x.strip(chr(10)))}</pre>" if x.strip() else ""
+    if kind == "image":
+        return f"<div><img style='max-width:100%;background:white' src='data:image/png;base64,{x}'></div>"
+    head, rows, note = x
+    cell = lambda tag, c, i: f"<{tag} style='padding:3px 10px;text-align:{'left' if i == 0 else 'right'}'>{html.escape(c)}</{tag}>"
+    line = lambda tag, r: "<tr>" + "".join(cell(tag, c, i) for i, c in enumerate(r)) + "</tr>"
+    tail = f"<div style='margin:4px 0 8px'>{html.escape(note)}</div>" if note else ""
+    return "<table style='margin:6px 0;border-collapse:collapse'>" + line("th", head) + "".join(line("td", r) for r in rows) + "</table>" + tail
+
+
+def _as_text(kind: str, x) -> str:
+    if kind == "table":
+        head, rows, note = x
+        return "\n".join(" | ".join(r) for r in [head, *rows]) + (f"\n{note}" if note else "")
+    return "[그림]" if kind == "image" else x.strip("\n")
+
+
+@contextlib.contextmanager
+def folded(title: str = "결과"):
+    """안에서 찍은 글, 표, 그림을 제목 아래로 접는다. 그림은 마지막에 붙으므로 plt.show()를 부르지 않는다."""
+    global _parts
+    import matplotlib.pyplot as plt
+    from IPython.display import display
+
+    plt.close("all")
+    _parts = []
+    try:
+        with contextlib.redirect_stdout(_Writer()):
+            yield
+        for n in plt.get_fignums():
+            png = io.BytesIO()
+            plt.figure(n).savefig(png, format="png", dpi=110, bbox_inches="tight", metadata={"Software": None})
+            _parts.append(("image", base64.b64encode(png.getvalue()).decode()))
+        parts = _parts
+    except BaseException:                                   # 접힌 채로 오류가 묻히지 않게, 모은 글을 그대로 보인다
+        shown, _parts = _parts, None
+        print("\n".join(_as_text(k, x) for k, x in shown))
+        raise
+    finally:
+        _parts = None
+        plt.close("all")
+    body = "".join(_as_html(k, x) for k, x in parts)
+    page = f"<details><summary style='cursor:pointer'><b>{html.escape(title)}</b> (예측을 적은 뒤에 눌러서 열기)</summary>{body}</details>"
+    display({"text/html": page, "text/plain": f"[{title}]\n" + "\n".join(_as_text(k, x) for k, x in parts)}, raw=True)
+
+
+def check(mine, reference, *cases, same=None) -> None:
+    """빈칸 채점. mine이 빈칸(None을 돌려줌)이면 그렇게 말하고, 아니면 cases마다 reference와 같은지 본다."""
+    import torch
+
+    same = same or (lambda a, b: a.shape == b.shape and (torch.allclose(a, b, atol=1e-4) if a.is_floating_point() else torch.equal(a, b)))
+    for i, case in enumerate(cases, 1):
+        got = mine(*case)
+        if got is None:
+            print(f"{mine.__name__}: 아직 빈칸이다. 한 줄을 채우고 다시 실행한다. 문법이 막히면 문장으로 적어 둔다.")
+            return
+        got, want = torch.as_tensor(got), torch.as_tensor(reference(*case))
+        if not same(got, want):
+            print(f"{mine.__name__}: 시험 {i}에서 기준 구현과 다르다. 처음 다섯 칸: {got.flatten()[:5].tolist()} / 기준 {want.flatten()[:5].tolist()}")
+            return
+    print(f"{mine.__name__}: 시험 {len(cases)}개 모두 기준 구현과 같다.")
