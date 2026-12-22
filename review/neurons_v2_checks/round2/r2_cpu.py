@@ -1,8 +1,9 @@
 """Round 2 checks of part35_neurons_ko v2.1 (branch neurons-v2, commit 7bf5768) that need no GPU. Prints only; `context_controls` also writes packets to OUT_DIR.
-usage: BOOK_DIR=.../exercises/part35_neurons_ko OUT_DIR=out_r2 python r2_cpu.py {audit | homonym | completeness | context_controls}
+usage: BOOK_DIR=.../exercises/part35_neurons_ko OUT_DIR=out_r2 python r2_cpu.py {audit | homonym | completeness | noop_small | context_controls}
 audit             F4.1/F4.3: what a rule that never sees the context scores on the v2.1 controls, packet length, C2b parents, kappa against its floor
 homonym           F5.1: capital letter, and character n-grams before the homonym, on the 30+30 natural sentences
 completeness      F5.6: the live cell's RelP completeness for several layer_ids, half rule on and off (Qwen3-0.6B-Base, fp32)
+noop_small        F4.5: a no-op for the live cell of NB04 that isn't one by construction (same prompt, value stored from a batch of 8)
 context_controls  one way to build positive controls whose single job sits in the context, plus 15:5 mixtures of them, and what the same rules score there"""
 import ast, json, os, re, sys, warnings
 from collections import Counter
@@ -61,6 +62,25 @@ def completeness():
     m, tok = nl.load_model(SMALL, revision=None, dtype=torch.float32); L = m.config.num_hidden_layers; ids = tok("The capital city of France is", return_tensors="pt")["input_ids"].to(next(m.parameters()).device); a, b = (tok.encode(w, add_special_tokens=False)[0] for w in (" Paris", " London"))
     for half in (True, False):
         for n, ls in {"[17], the live cell": [17], "17 and later": list(range(17, L)), "0 to 17": list(range(18)), "all (None)": None}.items(): r = nl.relp_attribution(m, ids, lambda l: l[a] - l[b], layer_ids=ls, use_half_rule=half); print(f"half rule {half!s:5s} layer_ids {n:20s} embedding sum / metric = {r['total_embed_allpos'] / r['metric']:.4f}")
+
+def noop_small(layer=17, neuron=100):
+    import torch, neuron_lab as nl
+    for name, dt in (("bf16", torch.bfloat16), ("fp32", torch.float32)):
+        m, tok = nl.load_model(SMALL, revision=None, dtype=dt); x = tok("The capital city of France is Paris, which sits along the Seine.", return_tensors="pt")["input_ids"].to(next(m.parameters()).device); T = x.shape[1]; dp = nl.layers(m)[layer].mlp.down_proj; box = {}
+        def run(ids, edit=None):                                    # log-probs after the last token of row 0
+            h = dp.register_forward_pre_hook(edit) if edit else None
+            try:
+                with torch.inference_mode(): return m(ids).logits[0, T - 1].float().log_softmax(-1)
+            finally:
+                if h: h.remove()
+        def store(key): return lambda mod, inp: box.__setitem__(key, inp[0][0, T - 1].clone())
+        def write(v, j):
+            def f(mod, inp): a = inp[0].clone(); a[0, T - 1, j] = v; return (a,)
+            return f
+        clean = run(x, store("now")); eight = torch.cat([x, x.flip(1).repeat(7, 1)]); run(eight, store("stored")); kl = lambda z: float((clean.exp() * (clean - z)).sum()); step = lambda v: (v.view(torch.int16) + 1).view(torch.bfloat16)
+        out = dict(own_bits=write(box["now"][neuron], neuron), stored_from_batch_of_8=write(box["stored"][neuron], neuron), zero=write(0., neuron)); print(name, {k: f"{kl(run(x, e)):.2e}" for k, e in out.items()}, "| values that differ between the two passes", f"{float((box['now'] != box['stored']).float().mean()):.0%}", end="")
+        if dt == torch.bfloat16: k = [kl(run(x, write(step(box["now"][j:j + 1])[0], j))) for j in range(0, dp.in_features, dp.in_features // 24)]; print(f" | one bf16 step on one neuron, {len(k)} neurons: median {np.median(k):.2e} max {max(k):.2e}, exactly 0 in {sum(v == 0 for v in k)}", end="")
+        print()
 
 RULES = {  # name -> does token i qualify, given the decoded tokens w (each keeps its leading space). Only w[:i+1] may be used: a neuron cannot see further.
     "after_colon": lambda w, i: w[i - 1].strip() == ":",
