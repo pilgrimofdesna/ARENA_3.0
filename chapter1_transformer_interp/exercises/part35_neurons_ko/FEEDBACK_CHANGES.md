@@ -41,9 +41,9 @@ These are the User's decisions of 2026-12-21 and Neon's structure. They were not
 - Isolated blank Gemini agents as blind judges, the User's idea. Their verdicts are still the main data of ④ §5.
 - Local 5070 Ti first, Vast only for the larger models.
 - ⑤ and ⑥ keep both axes, honesty and sycophancy, and end in the Snowflake checklist.
-- The marks `[정의]` `[대수]` `[측정]` `[근사]` and the one-page bridge to LADR.
+- The one-page bridge to LADR. The marks `[정의]` `[대수]` `[측정]` `[근사]` stay in ①, ② and at the algebra of ⑤ and ⑥. Elsewhere in ③–⑥ the fixed parts of a section (정의, 결과, 범위) say the same.
 - The attribution lines under "User 아이디어 · 의심 기록" in every workbook, word for word.
-- All of Neon's and Carbon's result files. The new books read most of their numbers from them.
+- All result files of v1 and v2. ③ and ④ read most of their numbers from them, ⑤ and ⑥ use them next to the new measurements.
 - The questions that v2 added and v1 did not have: model size, mixture of experts, gate rules, precision, blind judges, SAE comparison, transfer across models, backdoor and penalty experiments.
 
 ## 3. Changes that apply to all of ③–⑥
@@ -88,7 +88,7 @@ These are the User's decisions of 2026-12-21 and Neon's structure. They were not
 
 ### 3.10 Builders and stable cells
 - **Before.** Each builder held a whole notebook as escaped strings, and every build gave all cells new ids, so the `git diff` of a small edit was hard to read.
-- **Now.** `scripts/nbkit.py` takes named cells written as plain text. Cell ids are stable, and `--text-only` rebuilds the prose and keeps the outputs. It refuses bold marks that Markdown would print as literal `**`, which had happened in ④, ⑤ and ⑥.
+- **Now.** `scripts/nbkit.py` takes named cells written as plain text. Cell ids are stable, and `--text-only` rebuilds the prose and keeps the outputs. It refuses bold marks that Markdown would print as literal `**`, which had happened in all four books.
 
 ### 3.11 The guides around the books
 - **Before.** The table in `README.md` described ③–⑥ by lists of methods (`FLAP/MaskedFold`, `LayerNec`, 2×2 tables, LoRA controls). The rule for the cards allowed only rows marked 유지 or 유지*.
