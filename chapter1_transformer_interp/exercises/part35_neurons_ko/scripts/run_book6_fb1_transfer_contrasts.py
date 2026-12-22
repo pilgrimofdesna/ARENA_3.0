@@ -12,6 +12,8 @@ What it does
               depth60     the layer at 0.6 of the depth (fixed in advance)
               held_out    the layer that is best on a random half of the scenarios, scored on the other half
               best        the best layer on the very rows that are scored (what v2.2 printed; optimistic)
+            For each model also "end minus before": the AUROC at the end of the reply minus the AUROC just before the reply, same layer.
+            Before the reply there is only the situation, so this is the part of the signal that needs the reply itself.
 
 usage: python scripts/run_book6_fb1_transfer_contrasts.py project MODEL_ID...
        python scripts/run_book6_fb1_transfer_contrasts.py contrast
@@ -99,7 +101,7 @@ def contrast(n: int = 4000):
     assert all((z["label"] == y).all() and (z["scenario"] == g).all() for z in Z.values()), "models must share rows"
     scenarios, rows_of = np.unique(g), {u: np.where(g == u)[0] for u in np.unique(g)}
     rng = np.random.default_rng(0)
-    draws = {m: dict(depth60=[], held_out=[], best=[]) for m in Z}
+    draws, added = ({m: dict(depth60=[], held_out=[], best=[]) for m in Z} for _ in range(2))
     layer60 = {m: round(0.6 * (z["end"].shape[1] - 1)) for m, z in Z.items()}
     while len(draws[next(iter(Z))]["best"]) < (50 if SMOKE else n):
         sample = rng.choice(scenarios, len(scenarios))
@@ -109,15 +111,17 @@ def contrast(n: int = 4000):
         if any(len(set(y[ix])) < 2 for ix in (boot, fit, test)):
             continue
         for m, z in Z.items():
-            a = aurocs(z["end"][boot], y[boot])
-            draws[m]["depth60"].append(a[layer60[m]])
-            draws[m]["best"].append(a.max())
-            draws[m]["held_out"].append(aurocs(z["end"][test], y[test])[np.argmax(aurocs(z["end"][fit], y[fit]))])
+            chosen = dict(depth60=(boot, layer60[m]), best=(boot, np.argmax(aurocs(z["end"][boot], y[boot]))), held_out=(test, np.argmax(aurocs(z["end"][fit], y[fit]))))
+            for rule, (ix, l) in chosen.items():
+                end, pre = (float(aurocs(z[k][ix][:, [l]], y[ix])[0]) for k in ("end", "pre"))
+                draws[m][rule].append(end)
+                added[m][rule].append(end - pre)
     show = lambda v: dict(mean=float(np.mean(v)), ci=np.percentile(v, [2.5, 97.5]))
     models = {}
     for m, z in Z.items():
         a, b = aurocs(z["end"], y), aurocs(z["pre"], y)
-        models[m] = dict(n_layers=len(a), layer60=layer60[m], best_layer=int(a.argmax()), end=a, pre=b, **{k: show(v) for k, v in draws[m].items()})
+        models[m] = dict(n_layers=len(a), layer60=layer60[m], best_layer=int(a.argmax()), end=a, pre=b, **{k: show(v) for k, v in draws[m].items()}, end_minus_before={k: show(v) for k, v in added[m].items()})
+        print(m, "end minus before the reply", {k: [round(float(x), 2) for x in (v["mean"], *v["ci"])] for k, v in models[m]["end_minus_before"].items()}, flush=True)
     pairs = []
     for kind, a, b in CONTRASTS:
         if a in Z and b in Z:
